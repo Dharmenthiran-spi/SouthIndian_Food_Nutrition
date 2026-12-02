@@ -1,0 +1,536 @@
+version: 4.0
+description: Ingredient Identification & Comprehensive Nutrition Dataset Version 4
+  (198 Visually-Distinct Classes)
+num_foods: 220
+num_ingredients: 293
+total_samples: 880
+train_samples: 440
+val_samples: 220
+test_samples: 220
+nutrition_targets:
+- calories_kcal
+- protein_g
+- carbohydrates_g
+- fat_g
+- fiber_g
+- sugar_g
+- sodium_mg
+- potassium_mg
+- calcium_mg
+- iron_mg
+- vitamin_c_mg
+names:
+  0: Idli
+  1: Dosa
+  2: Masala dosa
+  3: Ragi dosa
+  4: Ragi koozh
+  5: Pongal
+  6: Upma
+  7: Appam
+  8: Puttu
+  9: Idiyappam
+  10: Adai
+  11: Chapati
+  12: Parotta
+  13: Rice
+  14: Lemon rice
+  15: Curd rice
+  16: Tomato rice
+  17: Sambar rice
+  18: Rasam rice
+  19: Pulao
+  20: Kichadi
+  21: Sambar
+  22: Rasam
+  23: Dal
+  24: Kootu
+  25: Poriyal
+  26: Avial
+  27: Kurma
+  28: Paneer butter masala
+  29: Palak paneer
+  30: Chana masala
+  31: Rajma
+  32: Vegetable curry
+  33: Mushroom curry
+  34: Vegetable pulao
+  35: Vegetable fried rice
+  36: Mixed vegetable salad
+  37: Mixed sprouts
+  38: Chickpea salad
+  39: Protein salad
+  40: Black chana
+  41: Horse gram
+  42: Boiled chickpeas
+  43: Kidney beans
+  44: Lentils
+  45: Soybeans
+  46: Green peas
+  47: Sundal
+  48: Chicken curry
+  49: Chicken 65
+  50: Chicken fry
+  51: Chicken biryani
+  52: Tandoori chicken
+  53: Chicken tikka
+  54: Grilled chicken
+  55: Chicken kebab
+  56: Burger
+  57: Pizza
+  58: Mutton curry
+  59: Mutton biryani
+  60: Fish curry
+  61: Fish fry
+  62: Grilled fish
+  63: Prawn masala
+  64: Prawn fry
+  65: Crab curry
+  66: Egg boiled
+  67: Egg omelette
+  68: Egg bhurji
+  69: Egg dosa
+  70: Sandwich
+  71: Wraps
+  72: Shawarma
+  73: Tacos
+  74: Pasta
+  75: Macaroni
+  76: Noodles
+  77: Fried rice
+  78: French fries
+  79: Nachos
+  80: Hot dogs
+  81: Carrot
+  82: Beetroot
+  83: Cucumber
+  84: Tomato
+  85: Onion
+  86: Potato
+  87: Sweet potato
+  88: Broccoli
+  89: Cauliflower
+  90: Spinach
+  91: Amaranth leaves
+  92: Cabbage
+  93: Beans
+  94: Capsicum
+  95: Pumpkin
+  96: Bottle gourd
+  97: Bitter gourd
+  98: Drumstick
+  99: Brinjal
+  100: Mushroom
+  101: Apple
+  102: Banana
+  103: Mango
+  104: Orange
+  105: Papaya
+  106: Pineapple
+  107: Watermelon
+  108: Muskmelon
+  109: Guava
+  110: Grapes
+  111: Pomegranate
+  112: Kiwi
+  113: Dragon fruit
+  114: Strawberry
+  115: Blueberry
+  116: Avocado
+  117: Jackfruit
+  118: Dates
+  119: Fig
+  120: Sapota
+  121: Custard apple
+  122: Coconut
+  123: Mixed fruit salad
+  124: Almonds
+  125: Cashews
+  126: Walnuts
+  127: Pistachios
+  128: Peanuts
+  129: Hazelnuts
+  130: Brazil nuts
+  131: Macadamia nuts
+  132: Pecans
+  133: Chia seeds
+  134: Flax seeds
+  135: Pumpkin seeds
+  136: Sunflower seeds
+  137: Sesame seeds
+  138: Watermelon seeds
+  139: Melon seeds
+  140: Hemp seeds
+  141: Basil seeds
+  142: Poppy seeds
+  143: Milk
+  144: Curd
+  145: Paneer
+  146: Cheese
+  147: Butter
+  148: Ghee
+  149: Oatmeal
+  150: Cornflakes
+  151: Muesli
+  152: Granola
+  153: Peanut butter
+  154: Boiled corn
+  155: Popcorn
+  156: Samosa
+  157: Vada
+  158: Bajji
+  159: Bonda
+  160: Murukku
+  161: Biscuits
+  162: Payasam
+  163: Halwa
+  164: Laddu
+  165: Gulab jamun
+  166: Rasgulla
+  167: Kheer
+  168: Ice cream
+  169: Cake
+  170: Brownies
+  171: Dark chocolate
+  172: Dates-based sweets
+  173: Water
+  174: Tender coconut water
+  175: Buttermilk
+  176: Lassi
+  177: Filter coffee
+  178: Tea
+  179: Green tea
+  180: Lemon juice
+  181: Fresh fruit juices
+  182: Sugarcane juice
+  183: Soft drinks
+  184: Energy drinks
+  185: Creatine
+  186: Protein bars
+  187: Poori
+  188: Chutney
+  189: Momos
+  190: Pani puri
+  191: Jalebi
+  192: Vada pav
+  193: Pav
+  194: Naan
+  195: Cutlet
+  196: Poha
+  197: Appalam
+  198: Beetroot poriyal
+  199: Carrot poriyal
+  200: Coconut chutney
+  201: Tomato chutney
+  202: Mint chutney
+  203: Whey protein
+  204: Egg whites
+  205: Fried egg
+  206: Chicken breast
+  207: Soya chunks
+  208: Tofu
+  209: Greek yogurt
+  210: Brown rice
+  211: Quinoa
+  212: Brown bread
+  213: Ragi mudde
+  214: Pesarattu
+  215: Besan chilla
+  216: Black coffee
+  217: Protein smoothie
+  218: Chicken salad
+  219: Egg salad
+ingredients:
+  0: Ajwain
+  1: Almonds
+  2: Asafoetida
+  3: Banana
+  4: Basmati Rice
+  5: Beans
+  6: Beetroot
+  7: Besan
+  8: Biryani Masala
+  9: Black Pepper
+  10: Boiled Black Chana
+  11: Boiled Boiled Chickpeas
+  12: Boiled Chickpeas
+  13: Boiled Egg
+  14: Boiled Green Peas
+  15: Boiled Horse Gram
+  16: Boiled Kidney Beans
+  17: Boiled Lentils
+  18: Boiled Mixed Sprouts
+  19: Boiled Soybeans
+  20: Boiled White Rice
+  21: Boneless Chicken
+  22: Boneless Chicken Cubes
+  23: Brazil Nuts
+  24: Bread Crumbs
+  25: Bread Slices
+  26: Brewed Tea Leaves
+  27: Broken Raw Rice
+  28: Brown Rice
+  29: Bun
+  30: Butter
+  31: Butter Oil
+  32: Buttermilk
+  33: Button Mushrooms
+  34: Cabbage
+  35: Cardamom
+  36: Carrot
+  37: Cashew Paste
+  38: Cashews
+  39: Chana Dal
+  40: Chana Masala Spice
+  41: Cheese
+  42: Cheese Sauce
+  43: Chicken
+  44: Chicken Breast
+  45: Chicken Leg Breast
+  46: Chicken Pieces
+  47: Chickpea Salad
+  48: Chilli Oil
+  49: Chow Chow
+  50: Chutney
+  51: Clarified Butterfat
+  52: Coagulated Milk Curd
+  53: Coarse Rice Flour
+  54: Cocoa
+  55: Coconut Cashew Paste
+  56: Coconut Curd Paste
+  57: Coconut Milk
+  58: Coconut Oil
+  59: Coconut Paste
+  60: Coffee Powder
+  61: Cooked Rice
+  62: Coriander
+  63: Corn Flour
+  64: Corn Tortilla
+  65: Corn Tortilla Chips
+  66: Crab
+  67: Cream
+  68: Creatine Monohydrate Powder
+  69: Crushed Black Pepper
+  70: Cucumber
+  71: Cumin
+  72: Curd
+  73: Curry Leaves
+  74: Curry Powder
+  75: Dates Or Maltitol
+  76: Dosa Batter
+  77: Dried Watermelon Seeds
+  78: Drumstick
+  79: Dry Red Chilli
+  80: Durum Wheat Pasta
+  81: Egg
+  82: Egg Or Vegetables
+  83: Egg White
+  84: Eggs
+  85: Energy Drinks
+  86: Fennel
+  87: Fenugreek
+  88: Fenugreek Seeds
+  89: Fermented Milk Cultures
+  90: Filling
+  91: Filter Coffee
+  92: Finger Millet Flour
+  93: Fish Fillet
+  94: Fish Slice
+  95: Flattened Rice Poha
+  96: Flour Crust
+  97: Frankfurter Sausage
+  98: French Beans
+  99: Fresh Amaranth Leaves
+  100: Fresh Apple
+  101: Fresh Avocado
+  102: Fresh Banana
+  103: Fresh Beans
+  104: Fresh Beetroot
+  105: Fresh Bitter Gourd
+  106: Fresh Blueberry
+  107: Fresh Bottle Gourd
+  108: Fresh Brinjal
+  109: Fresh Broccoli
+  110: Fresh Cabbage
+  111: Fresh Capsicum
+  112: Fresh Carrot
+  113: Fresh Cauliflower
+  114: Fresh Coconut
+  115: Fresh Cucumber
+  116: Fresh Curd
+  117: Fresh Custard Apple
+  118: Fresh Dates
+  119: Fresh Dragon Fruit
+  120: Fresh Drumstick
+  121: Fresh Fig
+  122: Fresh Fish
+  123: Fresh Fresh Fruit Juices
+  124: Fresh Grapes
+  125: Fresh Grated Coconut
+  126: Fresh Guava
+  127: Fresh Jackfruit
+  128: Fresh Kiwi
+  129: Fresh Lemon Juice
+  130: Fresh Mango
+  131: Fresh Mushroom
+  132: Fresh Muskmelon
+  133: Fresh Onion
+  134: Fresh Orange
+  135: Fresh Papaya
+  136: Fresh Pineapple
+  137: Fresh Pomegranate
+  138: Fresh Potato
+  139: Fresh Pumpkin
+  140: Fresh Sapota
+  141: Fresh Spinach
+  142: Fresh Strawberry
+  143: Fresh Sugarcane Juice
+  144: Fresh Sweet Potato
+  145: Fresh Tomato
+  146: Fresh Watermelon
+  147: Fried Onions
+  148: Garam Masala
+  149: Garlic
+  150: Ghee
+  151: Ginger
+  152: Ginger Garlic
+  153: Ginger Garlic Paste
+  154: Gram Flour Besan
+  155: Gram Flour Or Cereal
+  156: Grated Coconut
+  157: Green Chilli
+  158: Green Moong Dal
+  159: Green Peas
+  160: Greens
+  161: Hazelnuts
+  162: Herbs
+  163: Hot Dog Bun
+  164: Hulled Hemp Hearts
+  165: Hulled Sunflower Seeds
+  166: Hung Curd
+  167: Jalapenos
+  168: Kashmiri Chilli
+  169: Kashmiri Mirch
+  170: Kasuri Methi
+  171: Ketchup
+  172: Khus Khus Poppy Seeds
+  173: Lassi
+  174: Lemon
+  175: Lemon Juice
+  176: Lettuce
+  177: Macadamia Nuts
+  178: Macaroni Elbows
+  179: Maida Refined Flour
+  180: Marinated Meat
+  181: Melon Seeds Magaz
+  182: Melted Cheese
+  183: Milk
+  184: Milk Solid Or Flour
+  185: Minced Chicken
+  186: Mint
+  187: Mixed Fruit Salad
+  188: Mixed Vegetable Salad
+  189: Mixed Vegetables
+  190: Moong Dal
+  191: Mozzarella Cheese
+  192: Mustard
+  193: Mustard Oil
+  194: Mustard Seeds
+  195: Mutton Goat Meat
+  196: Oats
+  197: Oil
+  198: Olive Oil
+  199: Onion
+  200: Onion Tomato Gravy
+  201: Paneer
+  202: Paneer Cottage Cheese
+  203: Parboiled Rice
+  204: Patty
+  205: Peanut Butter
+  206: Peanuts
+  207: Peas
+  208: Pecan Nuts
+  209: Pepita Pumpkin Seeds
+  210: Pepper
+  211: Pepper Powder
+  212: Pickles
+  213: Pistachio Nuts
+  214: Pita Flatbread
+  215: Pizza Sauce
+  216: Pomegranate
+  217: Poppy Seeds
+  218: Potato
+  219: Potato Strips
+  220: Prawns
+  221: Protein Blend
+  222: Protein Salad
+  223: Pure Water
+  224: Quinoa
+  225: Ragi Flour
+  226: Raw Banana
+  227: Raw Rice
+  228: Red Chilli Paste
+  229: Red Kidney Beans
+  230: Rice
+  231: Rice Flour
+  232: Ripe Tomatoes
+  233: Roasted Peanuts
+  234: Roasted Rice Flour
+  235: Roasted Semolina
+  236: Sabja Sweet Basil Seeds
+  237: Saffron
+  238: Salsa
+  239: Salt
+  240: Sambar Powder
+  241: Sauce
+  242: Scallions
+  243: Seasoned Filling
+  244: Seeraga Samba Rice
+  245: Sesame Seeds
+  246: Shallots
+  247: Shelled Walnuts
+  248: Shredded Veggies
+  249: Soft Drinks
+  250: Soy Sauce
+  251: Soya Chunks
+  252: Spices
+  253: Spring Onion
+  254: Steamed Rice
+  255: Sugar
+  256: Tahini Garlic Sauce
+  257: Tamarind
+  258: Tamarind Extract
+  259: Tamarind Water
+  260: Tandoori Spices
+  261: Tender Coconut Water
+  262: Tender Mutton
+  263: Tofu
+  264: Tomato
+  265: Tomato Puree
+  266: Tomato Rasam
+  267: Tomato Sauce
+  268: Toor Dal
+  269: Tortilla Flatbread
+  270: Turmeric
+  271: Urad Dal
+  272: Vegetable Oil
+  273: Vegetables
+  274: Water
+  275: Wheat Noodles
+  276: Whey Protein Concentrate
+  277: Whey Protein Concentrate Powder
+  278: Whole Almonds
+  279: Whole Cashews
+  280: Whole Chia Seeds
+  281: Whole Cow Milk
+  282: Whole Egg
+  283: Whole Flax Seeds
+  284: Whole Garam Masala
+  285: Whole Hen Egg
+  286: Whole Spices
+  287: Whole Wheat Flour
+  288: Yam
+  289: Yeast
+  290: Yellow Lentils
+  291: Yellow Moong Dal
+  292: Yogurt
