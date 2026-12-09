@@ -18,6 +18,11 @@ try:
         calculate_custom_nutrition,
         calculate_hotel_proportional
     )
+    from Food_Detection.stage2_crop_classifier import (
+        load_crop_classifier_with_status,
+        classify_crop_stage2,
+        fuse_stage1_stage2,
+    )
 except ImportError:
     import sys
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +34,11 @@ except ImportError:
         calculate_custom_nutrition,
         calculate_hotel_proportional
     )
+    from Food_Detection.stage2_crop_classifier import (
+        load_crop_classifier_with_status,
+        classify_crop_stage2,
+        fuse_stage1_stage2,
+    )
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -39,6 +49,15 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+@st.cache_resource
+def load_crop_classifier_state(model_path=None):
+    return load_crop_classifier_with_status(model_path)
+
+
+def load_crop_classifier(model_path=None):
+    return load_crop_classifier_state(model_path)[0]
 
 # ==========================================
 # CUSTOM STYLING
@@ -104,8 +123,10 @@ st.markdown("""
 # ==========================================
 st.sidebar.title("⚙️ AI Model Settings")
 
-# Model paths to search (prioritize Version 3, then Version 2 - 221 classes)
+# Model paths to search (prioritize Version 4, then Version 3, Version 2, Version 1)
 candidate_models = [
+    "Food_Detection/Models/Food Detection/Version4/food_detection_v4_best.pt",
+    "Food_Detection/Models/Food Detection/Version4/best.pt",
     "Food_Detection/Models/Food Detection/Version3/food_detection_v3_best.pt",
     "Food_Detection/Models/Food Detection/Version2/food_detection_v2_best.pt",
     "Food_Detection/Models/food_detection_v2_best.pt",
@@ -128,6 +149,34 @@ selected_model_path = st.sidebar.selectbox(
     help="Select the trained Food Detection model."
 )
 
+if "Version4" in selected_model_path:
+    st.sidebar.caption("🚀 Version 4 active: YOLO11m @ 800px across 203 visually-distinct classes (multi-dish leaf/thali boosted).")
+elif "Version3" in selected_model_path:
+    with st.sidebar.expander("📊 Version 3 Model Metrics (Epoch 77 Best)", expanded=False):
+        mc1, mc2 = st.columns(2)
+        mc1.metric("Precision", "65.2%")
+        mc2.metric("Recall", "57.6%")
+        mc1.metric("mAP@50", "63.6%")
+        mc2.metric("mAP@50-95", "62.4%")
+        st.caption("Evaluated across 231 classes (early-stopped at Ep 97; peak at Ep 77).")
+
+crop_classifier, s2_status, s2_msg = load_crop_classifier_state()
+if s2_status == "loaded":
+    val_acc = crop_classifier.get("val_acc")
+    if val_acc is not None:
+        acc_pct = val_acc * 100.0 if val_acc <= 1.0 else val_acc
+        acc_str = f", val_acc={acc_pct:.1f}%"
+    else:
+        acc_str = ""
+    st.sidebar.success(
+        f"✅ Stage-2 Crop Classifier Loaded:\n"
+        f"`{os.path.basename(crop_classifier['model_path'])}` ({crop_classifier['arch']}{acc_str})"
+    )
+elif s2_status == "error":
+    st.sidebar.warning(f"⚠️ Stage-2 Crop Classifier load error ({s2_msg}) — using single-stage YOLO.")
+else:
+    st.sidebar.info("ℹ️ Stage-2 Crop Classifier weights not found — using single-stage YOLO.")
+
 # Interactive detection parameters for single & multi-food plates
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🍽️ Multi-Food & Detection Tuning")
@@ -145,9 +194,9 @@ CONF_THRESHOLD = st.sidebar.slider(
     "Confidence Threshold:",
     min_value=0.05,
     max_value=0.80,
-    value=0.22,
-    step=0.03,
-    help="Lower this (e.g. 0.12 - 0.20) to catch smaller or partially hidden dishes on a multi-food plate."
+    value=0.29,
+    step=0.01,
+    help="Lower this (e.g. 0.15 - 0.25) to catch smaller side dishes, or keep around 0.29 to filter false positives."
 )
 IOU_THRESHOLD = st.sidebar.slider(
     "Overlap Suppression (IoU):",
@@ -161,13 +210,24 @@ IOU_THRESHOLD = st.sidebar.slider(
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🥗 Model 2 Checkpoint Status")
 candidate_m2 = [
+    "Incredient_Identification/Models/Ingredient Identification/Version4/ingredient_identification_v4_best.pt",
+    "Incredient_Identification/Models/Ingredient Identification/Version4/best.pt",
+    "Incredient_Identification/Models/Ingredient Identification/Version3/ingredient_identification_v3_best.pt",
+    "Incredient_Identification/Models/Ingredient Identification/Version3/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version2/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version2/ingredient_identification_v2_best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version1/ingredient_identification_v1_best.pt"
 ]
 loaded_m2 = next((p for p in candidate_m2 if os.path.exists(p)), None)
 if loaded_m2:
-    v_tag = "Version 2 (221 classes)" if "Version2" in loaded_m2 else "Version 1 (31 classes)"
+    if "Version4" in loaded_m2:
+        v_tag = "Version 4 (203 classes)"
+    elif "Version3" in loaded_m2:
+        v_tag = "Version 3 (231 classes)"
+    elif "Version2" in loaded_m2:
+        v_tag = "Version 2 (221 classes)"
+    else:
+        v_tag = "Version 1 (31 classes)"
     st.sidebar.success(f"✅ Model 2 Loaded:\n`{os.path.basename(loaded_m2)}` ({v_tag})")
 else:
     st.sidebar.info("ℹ️ Model 2 using Knowledge Base lookup.")
@@ -273,6 +333,8 @@ def render_home_hotel_section(food_name, key_prefix="text"):
         hotel_calc = calculate_hotel_proportional(food_name, typed_hotel_weight)
         
         banner_scale_text = f" (Scaled {hotel_calc['scale_factor']}x from standard {hotel['total_weight_g']}g)" if hotel_calc['scale_factor'] != 1.0 else ""
+        hotel_note = hotel.get("note", "")
+        hotel_note_html = f'<p style="margin: 8px 0 0 0; color: #455A64; font-size: 0.9rem;"><i>💡 {hotel_note}</i></p>' if hotel_note else ""
         st.markdown(
             f'<div style="background-color: #EBF3FB; border-left: 5px solid #1E88E5; padding: 14px 18px; border-radius: 6px; margin: 12px 0;">'
             f'<h4 style="color: #0D47A1; margin: 0 0 6px 0;">🏨 Commercial Restaurant / Hotel Analysis</h4>'
@@ -281,7 +343,7 @@ def render_home_hotel_section(food_name, key_prefix="text"):
             f'<b>Overall Serving Weight:</b> <span style="background:#BBDEFB; padding:3px 10px; border-radius:12px; font-weight:bold; color:#0D47A1;">{hotel_calc["total_weight_g"]} g</span>'
             f'{banner_scale_text}'
             f'</p>'
-            f'<p style="margin: 8px 0 0 0; color: #455A64; font-size: 0.9rem;"><i>💡 {hotel["note"]}</i></p>'
+            f'{hotel_note_html}'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -307,6 +369,8 @@ def render_home_hotel_section(food_name, key_prefix="text"):
         with col_sel2:
             st.info(f"📌 **Standard Home Portion:** {home['portion_desc']}\n*Baseline Cooked Weight: {home['total_weight_g']}g*")
             
+        home_note = home.get("note", "")
+        home_note_html = f'<p style="margin: 6px 0 0 0; color: #388E3C; font-size: 0.9rem;"><i>💡 {home_note}</i></p>' if home_note else ""
         st.markdown(
             f'<div style="background-color: #E8F5E9; border-left: 5px solid #43A047; padding: 14px 18px; border-radius: 6px; margin: 12px 0;">'
             f'<h4 style="color: #1B5E20; margin: 0 0 6px 0;">🏠 Traditional Home Cooked Recipe (Customizable)</h4>'
@@ -314,7 +378,7 @@ def render_home_hotel_section(food_name, key_prefix="text"):
             f'<b>Standard Recipe:</b> {home["portion_desc"]} &nbsp;|&nbsp; '
             f'<i>Type exact ingredient weights below or add additional ingredients.</i>'
             f'</p>'
-            f'<p style="margin: 6px 0 0 0; color: #388E3C; font-size: 0.9rem;"><i>💡 {home["note"]}</i></p>'
+            f'{home_note_html}'
             f'</div>',
             unsafe_allow_html=True
         )
@@ -403,7 +467,40 @@ def render_home_hotel_section(food_name, key_prefix="text"):
 def load_sam_model():
     return SAM("mobile_sam.pt")
 
-def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=True, shape_seg=True):
+def _is_empty_surface(crop_bgr):
+    """Returns True if a detected box looks like empty table, plate rim, or plain green banana leaf."""
+    if crop_bgr is None or crop_bgr.size == 0 or crop_bgr.shape[0] < 12 or crop_bgr.shape[1] < 12:
+        return True
+    # Sample inner 70% to avoid plate/bowl border skewing stats
+    ch, cw = crop_bgr.shape[:2]
+    y1, y2 = max(0, int(ch * 0.15)), min(ch, int(ch * 0.85))
+    x1, x2 = max(0, int(cw * 0.15)), min(cw, int(cw * 0.85))
+    inner = crop_bgr[y1:y2, x1:x2]
+    if inner.size == 0:
+        inner = crop_bgr
+
+    lab = cv2.cvtColor(inner, cv2.COLOR_BGR2LAB)
+    l_std = float(np.std(lab[:, :, 0]))
+    a_std = float(np.std(lab[:, :, 1]))
+    b_std = float(np.std(lab[:, :, 2]))
+    gray = cv2.cvtColor(inner, cv2.COLOR_BGR2GRAY)
+    lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+
+    # 1. Flat / uniform background (plain wall, white/dark table, empty steel plate)
+    if l_std < 11.0 and (a_std + b_std) < 10.0 and lap_var < 60.0:
+        return True
+
+    # 2. Empty green banana leaf (uniform green hue, low color & texture variation)
+    hsv = cv2.cvtColor(inner, cv2.COLOR_BGR2HSV)
+    green_mask = (hsv[:, :, 0] >= 32) & (hsv[:, :, 0] <= 90) & (hsv[:, :, 1] >= 45) & (hsv[:, :, 2] >= 35)
+    green_ratio = float(np.mean(green_mask))
+    if green_ratio > 0.85 and (a_std + b_std) < 16.0 and l_std < 20.0:
+        return True
+
+    return False
+
+
+def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=True, shape_seg=True, imgsz=640, crop_classifier=None):
     """
     Runs YOLO on full image and (optionally) 5 overlapping zoomed plate regions
     so smaller bowls, side dishes, and combo items on a multi-food plate are detected.
@@ -413,16 +510,34 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
     all_scores = []
     all_clses = []
     names = yolo_model.names
+    img_bgr = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+
+    def _valid_box(x1, y1, x2, y2):
+        bw, bh = x2 - x1, y2 - y1
+        if bw < max(16.0, 0.025 * w) or bh < max(16.0, 0.025 * h):
+            return False
+        aspect = max(bw / max(1.0, bh), bh / max(1.0, bw))
+        if aspect > 5.0:
+            return False
+        ix1, iy1 = max(0, int(x1)), max(0, int(y1))
+        ix2, iy2 = min(w, int(x2)), min(h, int(y2))
+        if _is_empty_surface(img_bgr[iy1:iy2, ix1:ix2]):
+            return False
+        return True
 
     # 1. Full image pass
-    full_res = yolo_model.predict(source=pil_img, conf=conf_thresh, iou=iou_thresh, verbose=False)[0]
+    full_res = yolo_model.predict(source=pil_img, conf=conf_thresh, iou=iou_thresh, imgsz=imgsz, verbose=False)[0]
     if len(full_res.boxes) > 0:
         for b in full_res.boxes:
-            all_boxes.append(b.xyxy[0].cpu())
-            all_scores.append(float(b.conf[0].cpu()))
-            all_clses.append(int(b.cls[0].cpu()))
+            xyxy = b.xyxy[0].cpu()
+            if _valid_box(*xyxy.tolist()):
+                all_boxes.append(xyxy)
+                all_scores.append(float(b.conf[0].cpu()))
+                all_clses.append(int(b.cls[0].cpu()))
 
     # 2. Overlapping quadrant + center tiles for Multi-Food Plates
+    #    Require slightly higher confidence on zoomed tiles to prevent false positives on empty leaf/table edges
+    tile_conf = max(conf_thresh + 0.10, 0.40) if imgsz >= 800 else conf_thresh
     if multi_food and w >= 120 and h >= 120:
         crop_specs = [
             (0, 0, int(w * 0.60), int(h * 0.60)),                  # Top-Left
@@ -432,20 +547,29 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
             (int(w * 0.20), int(h * 0.20), int(w * 0.80), int(h * 0.80)),  # Center
         ]
         crops = [pil_img.crop(box) for box in crop_specs]
-        tile_results = yolo_model.predict(source=crops, conf=conf_thresh, iou=iou_thresh, verbose=False)
-        for res, (ox, oy, _, _) in zip(tile_results, crop_specs):
+        tile_results = yolo_model.predict(source=crops, conf=tile_conf, iou=iou_thresh, imgsz=imgsz, verbose=False)
+        for res, (ox, oy, cx2, cy2) in zip(tile_results, crop_specs):
+            cw, ch = cx2 - ox, cy2 - oy
             if len(res.boxes) > 0:
                 for b in res.boxes:
+                    lx1, ly1, lx2, ly2 = b.xyxy[0].cpu().tolist()
+                    # Skip thin edge slivers clipped at an internal crop cut
+                    on_internal_cut = (
+                        (ox > 0 and lx1 <= 3) or (oy > 0 and ly1 <= 3) or
+                        (cx2 < w and lx2 >= cw - 3) or (cy2 < h and ly2 >= ch - 3)
+                    )
+                    if on_internal_cut and ((lx2 - lx1) < 0.18 * cw or (ly2 - ly1) < 0.18 * ch):
+                        continue
                     xyxy = b.xyxy[0].cpu().clone()
                     xyxy[0] += ox
                     xyxy[1] += oy
                     xyxy[2] += ox
                     xyxy[3] += oy
-                    all_boxes.append(xyxy)
-                    all_scores.append(float(b.conf[0].cpu()))
-                    all_clses.append(int(b.cls[0].cpu()))
+                    if _valid_box(*xyxy.tolist()):
+                        all_boxes.append(xyxy)
+                        all_scores.append(float(b.conf[0].cpu()))
+                        all_clses.append(int(b.cls[0].cpu()))
 
-    img_bgr = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
     if not all_boxes:
         return cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB), []
 
@@ -459,63 +583,220 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
     scores_t = scores_t[keep_idx]
     cls_t = cls_t[keep_idx]
 
-    # High-IoU cross-class NMS so the exact same bowl isn't labeled twice with two dishes
-    keep_cross = torchvision.ops.nms(boxes_t, scores_t, iou_threshold=0.72)
+    # Cross-class NMS so a single food item only keeps its highest-confidence prediction
+    keep_cross = torchvision.ops.nms(boxes_t, scores_t, iou_threshold=0.45)
     boxes_t = boxes_t[keep_cross]
     scores_t = scores_t[keep_cross]
     cls_t = cls_t[keep_cross]
 
-    # Draw shape-based segmentation masks (MobileSAM) or fallback to boxes
+    # Containment & single-item winner suppression (same-class OR similar-size cross-class overlap)
+    order = torch.argsort(scores_t, descending=True).tolist()
+    kept_indices = []
+    for i in order:
+        bx1, by1, bx2, by2 = boxes_t[i].tolist()
+        b_area = max(1.0, (bx2 - bx1) * (by2 - by1))
+        cid_i = int(cls_t[i].item())
+        contained = False
+        for j in kept_indices:
+            kx1, ky1, kx2, ky2 = boxes_t[j].tolist()
+            ix1, iy1 = max(bx1, kx1), max(by1, ky1)
+            ix2, iy2 = min(bx2, kx2), min(by2, ky2)
+            if ix2 > ix1 and iy2 > iy1:
+                inter = (ix2 - ix1) * (iy2 - iy1)
+                k_area = max(1.0, (kx2 - kx1) * (ky2 - ky1))
+                overlap_min = inter / min(b_area, k_area)
+                area_ratio = max(b_area, k_area) / min(b_area, k_area)
+                if int(cls_t[j].item()) == cid_i and overlap_min >= 0.55:
+                    contained = True
+                    break
+                if int(cls_t[j].item()) != cid_i and overlap_min >= 0.70 and area_ratio <= 5.0:
+                    contained = True
+                    break
+        if not contained:
+            kept_indices.append(i)
+    boxes_t = boxes_t[kept_indices]
+    scores_t = scores_t[kept_indices]
+    cls_t = cls_t[kept_indices]
+
+    # Stage-2 Crop Classification & Confidence Fusion (Version 4)
+    fused_names = None
+    if crop_classifier is not None and len(names) == len(crop_classifier["class_names"]):
+        new_scores = []
+        new_clses = []
+        fused_names = []
+        for box, score, cid in zip(boxes_t, scores_t, cls_t):
+            x1_f, y1_f, x2_f, y2_f = box.tolist()
+            cid_int = int(cid.item())
+            yolo_conf = float(score.item())
+            yolo_name = names.get(cid_int, f"Class {cid_int}")
+            s2_res = classify_crop_stage2(crop_classifier, pil_img, (x1_f, y1_f, x2_f, y2_f), pad_frac=0.10)
+            final_cid, final_name, fused_conf, _ = fuse_stage1_stage2(
+                cid_int,
+                yolo_name,
+                yolo_conf,
+                s2_res,
+                bundle=crop_classifier,
+                yolo_names=names,
+            )
+            new_clses.append(final_cid)
+            new_scores.append(fused_conf)
+            fused_names.append(final_name)
+        cls_t = torch.tensor(new_clses, dtype=torch.int64)
+        scores_t = torch.tensor(new_scores, dtype=torch.float32)
+
+    # Draw clean, non-overlapping shape-based segmentation masks (MobileSAM) or fallback to boxes
     palette = [
         (255, 87, 34), (46, 125, 50), (30, 136, 229), (156, 39, 176),
         (245, 124, 0), (0, 150, 136), (194, 24, 91), (93, 64, 55)
     ]
-    detected_items = []
-    thickness = max(2, int(min(w, h) / 250))
-    font_scale = max(0.5, min(w, h) / 900.0)
+    thickness = max(2, int(min(w, h) / 260))
+    font_scale = max(0.52, min(w, h) / 950.0)
 
-    sam_polys = None
+    sam_masks = None
     if shape_seg:
         try:
             sam_model = load_sam_model()
             sam_res = sam_model.predict(source=img_bgr, bboxes=boxes_t.tolist(), verbose=False)[0]
-            if sam_res.masks is not None and len(sam_res.masks.xyn) == len(boxes_t):
-                sam_polys = sam_res.masks.xyn
+            if sam_res.masks is not None and len(sam_res.masks.data) == len(boxes_t):
+                sam_masks = sam_res.masks.data.cpu().numpy()
         except Exception:
-            sam_polys = None
+            sam_masks = None
 
-    overlay = img_bgr.copy()
+    # Build cleaned per-detection masks and sort largest-first so smaller items render cleanly on top
+    items_data = []
+    morph_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     for idx, (box, score, cid) in enumerate(zip(boxes_t, scores_t, cls_t)):
         x1, y1, x2, y2 = [int(v) for v in box.tolist()]
         cid_int = int(cid.item())
         conf_pct = float(score.item()) * 100.0
-        food_name = names.get(cid_int, f"Class {cid_int}")
-        detected_items.append((food_name, conf_pct))
+        food_name = fused_names[idx] if fused_names is not None else names.get(cid_int, f"Class {cid_int}")
+        box_area = max(1, (x2 - x1) * (y2 - y1))
 
-        rgb_col = palette[cid_int % len(palette)]
+        clean_mask = None
+        mask_area = box_area
+        if sam_masks is not None:
+            m = cv2.resize((sam_masks[idx] > 0.5).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+            m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, morph_kernel)
+            m = cv2.morphologyEx(m, cv2.MORPH_OPEN, morph_kernel)
+            area_px = int(m.sum())
+            if area_px > max(100, int(0.05 * box_area)):
+                clean_mask = m
+                mask_area = area_px
+
+        items_data.append({
+            "box": (x1, y1, x2, y2),
+            "cid": cid_int,
+            "conf": conf_pct,
+            "name": food_name,
+            "mask": clean_mask,
+            "area": mask_area,
+        })
+
+    # Mask-level deduplication & same-place pile merging (prevents 2-3x labels on stacked Idli/Chapati/Rice)
+    img_area = max(1, w * h)
+    dedup_items = []
+    for it in sorted(items_data, key=lambda x: -x["conf"]):
+        # Drop tiny low-confidence divider/edge artifacts (e.g., < 1% of image & < 30% conf)
+        if it["conf"] < 30.0 and it["area"] < 0.01 * img_area:
+            continue
+        bx1, by1, bx2, by2 = it["box"]
+        bcx, bcy = (bx1 + bx2) / 2.0, (by1 + by2) / 2.0
+        b_area = max(1.0, (bx2 - bx1) * (by2 - by1))
+        merged_or_dup = False
+        for kept in dedup_items:
+            kx1, ky1, kx2, ky2 = kept["box"]
+            kcx, kcy = (kx1 + kx2) / 2.0, (ky1 + ky2) / 2.0
+            k_area = max(1.0, (kx2 - kx1) * (ky2 - ky1))
+            ix1, iy1 = max(bx1, kx1), max(by1, ky1)
+            ix2, iy2 = min(bx2, kx2), min(by2, ky2)
+            box_inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+            box_iomin = box_inter / min(b_area, k_area)
+            center_inside = (kx1 <= bcx <= kx2 and ky1 <= bcy <= ky2) or (bx1 <= kcx <= bx2 and by1 <= kcy <= by2)
+
+            mask_iomin = 0.0
+            mask_iou = 0.0
+            if it["mask"] is not None and kept["mask"] is not None:
+                m_it = it["mask"] > 0
+                m_k = kept["mask"] > 0
+                m_inter = int(np.logical_and(m_it, m_k).sum())
+                m_union = int(np.logical_or(m_it, m_k).sum())
+                mask_iomin = m_inter / max(1, min(it["area"], kept["area"]))
+                mask_iou = m_inter / max(1, m_union)
+
+            if kept["cid"] == it["cid"] and (box_iomin >= 0.20 or center_inside or mask_iomin >= 0.15):
+                # Merge touching/overlapping same-class pile into the highest-confidence detection
+                if it["mask"] is not None and kept["mask"] is not None:
+                    kept["mask"] = np.logical_or(kept["mask"] > 0, it["mask"] > 0).astype(np.uint8)
+                    kept["area"] = int(kept["mask"].sum())
+                merged_or_dup = True
+                break
+            if kept["cid"] != it["cid"] and (mask_iou >= 0.35 or mask_iomin >= 0.50):
+                merged_or_dup = True
+                break
+        if merged_or_dup:
+            continue
+        dedup_items.append(it)
+    items_data = dedup_items
+
+    # Keep return order by confidence, but render masks largest-to-smallest
+    detected_items = [(it["name"], it["conf"]) for it in items_data]
+    render_order = sorted(items_data, key=lambda it: -it["area"])
+
+    overlay = img_bgr.copy()
+    label_specs = []
+    for idx_r, it in enumerate(render_order):
+        rgb_col = palette[idx_r % len(palette)]
         bgr_col = (rgb_col[2], rgb_col[1], rgb_col[0])
-        label = f"{food_name} {conf_pct:.0f}%"
+        x1, y1, x2, y2 = it["box"]
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
 
-        if sam_polys is not None and len(sam_polys[idx]) >= 3:
-            pts = np.round(sam_polys[idx] * np.array([w, h])).astype(np.int32)
-            cv2.fillPoly(overlay, [pts], bgr_col)
-            cv2.polylines(img_bgr, [pts], True, bgr_col, thickness)
-            cx = int(np.mean(pts[:, 0]))
-            cy = int(np.mean(pts[:, 1]))
-            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 2)
-            lx = max(0, min(w - tw - 8, cx - tw // 2))
-            ly = max(th + 8, min(h - 4, cy))
-            cv2.rectangle(img_bgr, (lx, ly - th - 6), (lx + tw + 8, ly + 4), bgr_col, -1)
-            cv2.putText(img_bgr, label, (lx + 4, ly - 2), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 2)
+        if it["mask"] is not None:
+            m = it["mask"]
+            overlay[m > 0] = bgr_col
+            contours, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            # Filter tiny speckle contours and smooth slightly
+            valid_cnts = []
+            for cnt in contours:
+                if cv2.contourArea(cnt) >= max(80.0, 0.03 * it["area"]):
+                    eps = 0.004 * cv2.arcLength(cnt, True)
+                    valid_cnts.append(cv2.approxPolyDP(cnt, eps, True))
+            if valid_cnts:
+                cv2.drawContours(img_bgr, valid_cnts, -1, bgr_col, thickness, lineType=cv2.LINE_AA)
+                largest_cnt = max(valid_cnts, key=cv2.contourArea)
+                mom = cv2.moments(largest_cnt)
+                if mom["m00"] > 0:
+                    cx = int(mom["m10"] / mom["m00"])
+                    cy = int(mom["m01"] / mom["m00"])
         else:
             cv2.rectangle(img_bgr, (x1, y1), (x2, y2), bgr_col, thickness)
-            (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 2)
-            ty1 = max(y1 - th - 8, 0)
-            cv2.rectangle(img_bgr, (x1, ty1), (x1 + tw + 8, ty1 + th + 8), bgr_col, -1)
-            cv2.putText(img_bgr, label, (x1 + 4, ty1 + th + 3), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 2)
 
-    if sam_polys is not None:
-        img_bgr = cv2.addWeighted(overlay, 0.30, img_bgr, 0.70, 0)
+        label_specs.append((f"{it['name']} {it['conf']:.0f}%", bgr_col, cx, cy))
+
+    if any(it["mask"] is not None for it in render_order):
+        img_bgr = cv2.addWeighted(overlay, 0.28, img_bgr, 0.72, 0)
+
+    # Draw crisp, collision-avoiding label pills AFTER blending so text stays sharp
+    placed_rects = []
+    for label, bgr_col, cx, cy in label_specs:
+        (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 2)
+        pad_x, pad_y = 8, 6
+        bw, bh = tw + pad_x * 2, th + pad_y * 2
+        lx = max(4, min(w - bw - 4, cx - bw // 2))
+        ly = max(4, min(h - bh - 4, cy - bh // 2))
+
+        # Nudge vertically if overlapping an already-placed label pill
+        for step in range(8):
+            cand = (lx, ly, lx + bw, ly + bh)
+            overlap = any(not (cand[2] < r[0] or cand[0] > r[2] or cand[3] < r[1] or cand[1] > r[3]) for r in placed_rects)
+            if not overlap:
+                break
+            offset = ((step // 2) + 1) * (bh + 6) * (1 if step % 2 == 0 else -1)
+            ly = max(4, min(h - bh - 4, (cy - bh // 2) + offset))
+
+        placed_rects.append((lx, ly, lx + bw, ly + bh))
+        cv2.rectangle(img_bgr, (lx, ly), (lx + bw, ly + bh), (20, 20, 20), -1)
+        cv2.rectangle(img_bgr, (lx, ly), (lx + bw, ly + bh), bgr_col, 2)
+        cv2.putText(img_bgr, label, (lx + pad_x, ly + pad_y + th), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 2, cv2.LINE_AA)
 
     annotated_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
     return annotated_rgb, detected_items
@@ -542,14 +823,19 @@ POPULAR_DISHES = [
     "Poorna kolukattai", "Pidi kolukattai", "Satham"
 ]
 
-# Dynamic Dishes List: Prioritize all 221 classes from Version 2
-v2_dish_map = "Incredient_Identification/DataSet/Version2 Used Data/dishes_ingredients_map_v2.json"
-if os.path.exists(v2_dish_map):
+# Dynamic Dishes List: Prioritize all 203 classes from Version 4, fallback to Version 3 / Version 2
+dish_map_candidates = [
+    "Incredient_Identification/DataSet/Version4 Used Data/dishes_ingredients_map_v4.json",
+    "Incredient_Identification/DataSet/Version3 Used Data/dishes_ingredients_map_v3.json",
+    "Incredient_Identification/DataSet/Version2 Used Data/dishes_ingredients_map_v2.json",
+]
+active_dish_map = next((p for p in dish_map_candidates if os.path.exists(p)), None)
+if active_dish_map:
     try:
         import json
-        with open(v2_dish_map, "r", encoding="utf-8") as f:
-            v2_dict = json.load(f)
-        ALL_DISHES = sorted(list(v2_dict.keys()))
+        with open(active_dish_map, "r", encoding="utf-8") as f:
+            dish_dict = json.load(f)
+        ALL_DISHES = sorted(list(dish_dict.keys()))
     except Exception:
         ALL_DISHES = POPULAR_DISHES
 else:
@@ -573,8 +859,10 @@ with tab_image:
         st.error(f"Error loading YOLO model: {e}")
         yolo_model = None
 
-    # Sample Images Selector (Supports Version 2 with 1,105 test images and Version 1)
+    # Sample Images Selector (Prioritize Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
     sample_dirs = [
+        "Food_Detection/DataSet/Version4 Used Data/images/test",
+        "Food_Detection/DataSet/Version3 Used Data/images/test",
         "Food_Detection/DataSet/Version2 Used Data/images/test",
         "Food_Detection/DataSet/Version1 Used Data/images/test"
     ]
@@ -582,7 +870,9 @@ with tab_image:
     active_sample_dir = None
     for sd in sample_dirs:
         if os.path.exists(sd):
-            f_list = glob.glob(os.path.join(sd, "*.jpg"))
+            v3_multi = sorted(glob.glob(os.path.join(sd, "v3_*.jpg")))
+            other_jpg = sorted(glob.glob(os.path.join(sd, "*.jpg")))
+            f_list = v3_multi[:15] + [f for f in other_jpg if f not in v3_multi[:15]][:10]
             if f_list:
                 sample_files = f_list[:25]
                 active_sample_dir = sd
@@ -610,13 +900,16 @@ with tab_image:
     if image_to_process is not None and yolo_model is not None:
         st.markdown("---")
         with st.spinner("🔍 Scanning plate for single & multiple food items..."):
+            infer_imgsz = 800 if "Version4" in selected_model_path else 640
             annotated_rgb, detected_items = run_food_detection(
                 yolo_model,
                 image_to_process,
                 CONF_THRESHOLD,
                 IOU_THRESHOLD,
                 multi_food=multi_food_mode,
-                shape_seg=shape_seg_mode
+                shape_seg=shape_seg_mode,
+                imgsz=infer_imgsz,
+                crop_classifier=crop_classifier if "Version4" in selected_model_path else None,
             )
 
         col1, col2 = st.columns([1, 1])
@@ -773,8 +1066,8 @@ with tab_text:
         typed_food = st.text_input(
             "⌨️ Enter Food Name:",
             value="",
-            placeholder="e.g. Masala dosa, Idli, Chicken briyani, Appam, Paneer butter masala...",
-            help="Type any food name from the 221 food categories."
+            placeholder="e.g. Masala dosa, Poori, Momos, Pani puri, Vada pav, Chicken biryani...",
+            help=f"Type any food name from the {len(ALL_DISHES)} food categories."
         )
     with col_input2:
         selected_dish = st.selectbox(
@@ -791,9 +1084,10 @@ with tab_text:
         run_prediction = st.button("🔍 Predict Ingredients & Nutrition", type="primary", width="stretch")
 
     with col_mode:
+        m2_label = os.path.basename(loaded_m2) if loaded_m2 else "ingredient_identification_v4_best.pt"
         model_mode = st.radio(
             "Inference Engine:",
-            ["🧠 PyTorch Model (ingredient_identification_v1_best.pt)", "📚 Ground Truth Database"],
+            [f"🧠 PyTorch Model ({m2_label})", "📚 Ground Truth Database"],
             horizontal=True
         )
 

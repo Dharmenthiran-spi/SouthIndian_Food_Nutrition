@@ -18,18 +18,22 @@ import numpy as np
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Prioritize Version 3 datasets (231 classes), fallback to Version 2 (221) and Version 1 (31)
+# Prioritize Version 4 datasets (203 classes), fallback to Version 3 (231), Version 2 (221) and Version 1 (31)
+V4_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "dishes_ingredients_map_v4.json")
 V3_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "dishes_ingredients_map_v3.json")
 V2_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "dishes_ingredients_map_v2.json")
 V1_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "dishes_ingredients_map.json")
-JSON_PATH = next((p for p in (V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
+JSON_PATH = next((p for p in (V4_JSON_PATH, V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
 
+V4_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "home_hotel_recipes_v4.json")
 V3_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "home_hotel_recipes_v3.json")
 V2_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "home_hotel_recipes_v2.json")
 V1_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "home_hotel_recipes.json")
-HOME_HOTEL_PATH = next((p for p in (V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
+HOME_HOTEL_PATH = next((p for p in (V4_HOME_HOTEL, V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
 
 MODEL_PATHS = [
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version4", "ingredient_identification_v4_best.pt"),
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version4", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version3", "ingredient_identification_v3_best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version3", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version2", "ingredient_identification_v2_best.pt"),
@@ -153,7 +157,8 @@ class IngredientNutritionPredictor:
                 break
         if chosen_path:
             try:
-                ckpt = torch.load(chosen_path, map_location="cpu")
+                self.model_name = os.path.basename(chosen_path)
+                ckpt = torch.load(chosen_path, map_location="cpu", weights_only=False)
                 num_foods = len(ckpt.get("food2idx", {})) or ckpt.get("num_foods", 221)
                 num_ings = len(ckpt.get("ing2idx", {})) or ckpt.get("num_ingredients", 324)
                 nut_cols = ckpt.get("nut_cols", ["calories_kcal", "protein_g", "carbs_g", "fat_g", "fiber_g"])
@@ -288,7 +293,7 @@ class IngredientNutritionPredictor:
         })
 
         return {
-            "source": "Neural Network (ingredient_identification_v2_best.pt)",
+            "source": f"Neural Network ({getattr(self, 'model_name', 'ingredient_identification_v4_best.pt')})",
             "food_name": canonical_name,
             "regional_name": reg_name,
             "category": info.get("category", "South Indian"),
