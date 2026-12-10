@@ -22,6 +22,8 @@ logger = logging.getLogger(__name__)
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
 CROP_CLASSIFIER_CANDIDATES: list[str] = [
+    "Food_Detection/Models/Food Detection/Version6/food_crop_classifier_v6_best.pt",
+    "food_crop_classifier_v6_best.pt",
     "Food_Detection/Models/Food Detection/Version4/food_crop_classifier_v4_best.pt",
     "food_crop_classifier_v4_best.pt",
 ]
@@ -50,6 +52,37 @@ CONFUSED_DISH_CLASSES: set[str] = {
     "Mint chutney",
     "Beetroot poriyal",
     "Carrot poriyal",
+    # Version 6 South Indian & Banana-Leaf classes (203..232)
+    "Pickle",
+    "Inji puli",
+    "Banana chips",
+    "Sharkara varatti",
+    "Pachadi",
+    "Pulissery",
+    "Vathal kuzhambu",
+    "Erissery",
+    "Olan",
+    "Keerai poriyal",
+    "Potato poriyal",
+    "Vazhakkai varuval",
+    "Podi",
+    "Uttapam",
+    "Paniyaram",
+    "Rava dosa",
+    "Pesarattu",
+    "Tamarind rice",
+    "Coconut rice",
+    "Bisibelebath",
+    "Kothu parotta",
+    "Curd vada",
+    "Set dosa",
+    "Mirchi bajji",
+    "Punugulu",
+    "Pappu",
+    "Rava kesari",
+    "Mysore pak",
+    "Unniyappam",
+    "Kozhukattai",
 }
 
 
@@ -174,7 +207,10 @@ def load_crop_classifier_with_status(
         return None, "absent", "Stage-2 weights file not found."
 
     try:
-        ckpt = torch.load(str(existing_path), map_location=device, weights_only=False)
+        try:
+            ckpt = torch.load(str(existing_path), map_location=device, weights_only=False, mmap=(device == "cpu"))
+        except TypeError:
+            ckpt = torch.load(str(existing_path), map_location=device, weights_only=False)
         if not isinstance(ckpt, dict):
             raise ValueError("Checkpoint root object must be a dictionary.")
 
@@ -209,14 +245,33 @@ def load_crop_classifier_with_status(
         val_acc_raw = ckpt.get("val_acc")
         val_acc = float(val_acc_raw) if val_acc_raw is not None else None
 
-        model = build_classifier_model(
-            backend=backend,
-            arch=arch,
-            num_classes=num_classes,
-            pretrained=False,
-        )
-        model.load_state_dict(ckpt["state_dict"], strict=True)
-        model.to(device)
+        if device == "cpu":
+            try:
+                with torch.device("meta"):
+                    model = build_classifier_model(
+                        backend=backend,
+                        arch=arch,
+                        num_classes=num_classes,
+                        pretrained=False,
+                    )
+                model.load_state_dict(ckpt["state_dict"], strict=True, assign=True)
+            except Exception:
+                model = build_classifier_model(
+                    backend=backend,
+                    arch=arch,
+                    num_classes=num_classes,
+                    pretrained=False,
+                )
+                model.load_state_dict(ckpt["state_dict"], strict=True)
+        else:
+            model = build_classifier_model(
+                backend=backend,
+                arch=arch,
+                num_classes=num_classes,
+                pretrained=False,
+            )
+            model.load_state_dict(ckpt["state_dict"], strict=True)
+            model.to(device)
         model.eval()
 
         bundle = {

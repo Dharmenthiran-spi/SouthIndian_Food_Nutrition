@@ -59,6 +59,36 @@ def load_crop_classifier_state(model_path=None):
 def load_crop_classifier(model_path=None):
     return load_crop_classifier_state(model_path)[0]
 
+
+def resolve_stage2_candidates_for_yolo(yolo_model_path: str) -> list[str]:
+    """Return version-matched Stage-2 candidate paths for the selected YOLO model."""
+    path_str = str(yolo_model_path or "")
+    if "Version6" in path_str:
+        return [
+            "Food_Detection/Models/Food Detection/Version6/food_crop_classifier_v6_best.pt",
+            "food_crop_classifier_v6_best.pt",
+        ]
+    if "Version4" in path_str:
+        return [
+            "Food_Detection/Models/Food Detection/Version4/food_crop_classifier_v4_best.pt",
+            "food_crop_classifier_v4_best.pt",
+        ]
+    return []
+
+
+def load_stage2_for_yolo(yolo_model_path: str):
+    """Load Stage-2 crop classifier strictly paired with the selected YOLO version."""
+    path_str = str(yolo_model_path or "")
+    candidates = resolve_stage2_candidates_for_yolo(path_str)
+    if not candidates:
+        return None, "disabled", "Stage-2 Crop Classifier is only paired with Version 6 or Version 4 YOLO."
+    existing = next((p for p in candidates if os.path.exists(p)), None)
+    if existing is None:
+        if "Version6" in path_str:
+            return None, "absent_v6", "Stage-2 Crop Classifier weights for Version 6 not found."
+        return None, "absent", "Stage-2 Crop Classifier weights file not found."
+    return load_crop_classifier_state(existing)
+
 # ==========================================
 # CUSTOM STYLING
 # ==========================================
@@ -123,8 +153,10 @@ st.markdown("""
 # ==========================================
 st.sidebar.title("⚙️ AI Model Settings")
 
-# Model paths to search (prioritize Version 4, then Version 3, Version 2, Version 1)
+# Model paths to search (prioritize Version 6, then Version 4, Version 3, Version 2, Version 1)
 candidate_models = [
+    "Food_Detection/Models/Food Detection/Version6/food_detection_v6_best.pt",
+    "Food_Detection/Models/Food Detection/Version6/best.pt",
     "Food_Detection/Models/Food Detection/Version4/food_detection_v4_best.pt",
     "Food_Detection/Models/Food Detection/Version4/best.pt",
     "Food_Detection/Models/Food Detection/Version3/food_detection_v3_best.pt",
@@ -149,7 +181,9 @@ selected_model_path = st.sidebar.selectbox(
     help="Select the trained Food Detection model."
 )
 
-if "Version4" in selected_model_path:
+if "Version6" in selected_model_path:
+    st.sidebar.caption("🚀 Version 6 active: YOLO11m @ 800px across 233 classes (South Indian & banana-leaf expanded).")
+elif "Version4" in selected_model_path:
     st.sidebar.caption("🚀 Version 4 active: YOLO11m @ 800px across 203 visually-distinct classes (multi-dish leaf/thali boosted).")
 elif "Version3" in selected_model_path:
     with st.sidebar.expander("📊 Version 3 Model Metrics (Epoch 77 Best)", expanded=False):
@@ -160,7 +194,7 @@ elif "Version3" in selected_model_path:
         mc2.metric("mAP@50-95", "62.4%")
         st.caption("Evaluated across 231 classes (early-stopped at Ep 97; peak at Ep 77).")
 
-crop_classifier, s2_status, s2_msg = load_crop_classifier_state()
+crop_classifier, s2_status, s2_msg = load_stage2_for_yolo(selected_model_path)
 if s2_status == "loaded":
     val_acc = crop_classifier.get("val_acc")
     if val_acc is not None:
@@ -174,6 +208,10 @@ if s2_status == "loaded":
     )
 elif s2_status == "error":
     st.sidebar.warning(f"⚠️ Stage-2 Crop Classifier load error ({s2_msg}) — using single-stage YOLO.")
+elif s2_status == "absent_v6":
+    st.sidebar.info("ℹ️ Stage-2 Crop Classifier weights for Version 6 not found — using single-stage YOLO.")
+elif s2_status == "disabled":
+    st.sidebar.info("ℹ️ Stage-2 Crop Classifier disabled for selected YOLO version — using single-stage YOLO.")
 else:
     st.sidebar.info("ℹ️ Stage-2 Crop Classifier weights not found — using single-stage YOLO.")
 
@@ -210,6 +248,8 @@ IOU_THRESHOLD = st.sidebar.slider(
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🥗 Model 2 Checkpoint Status")
 candidate_m2 = [
+    "Incredient_Identification/Models/Ingredient Identification/Version6/ingredient_identification_v6_best.pt",
+    "Incredient_Identification/Models/Ingredient Identification/Version6/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version4/ingredient_identification_v4_best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version4/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version3/ingredient_identification_v3_best.pt",
@@ -220,7 +260,9 @@ candidate_m2 = [
 ]
 loaded_m2 = next((p for p in candidate_m2 if os.path.exists(p)), None)
 if loaded_m2:
-    if "Version4" in loaded_m2:
+    if "Version6" in loaded_m2:
+        v_tag = "Version 6 (233 classes)"
+    elif "Version4" in loaded_m2:
         v_tag = "Version 4 (203 classes)"
     elif "Version3" in loaded_m2:
         v_tag = "Version 3 (231 classes)"
@@ -823,8 +865,9 @@ POPULAR_DISHES = [
     "Poorna kolukattai", "Pidi kolukattai", "Satham"
 ]
 
-# Dynamic Dishes List: Prioritize all 203 classes from Version 4, fallback to Version 3 / Version 2
+# Dynamic Dishes List: Prioritize all 233 classes from Version 6, fallback to Version 4 / Version 3 / Version 2
 dish_map_candidates = [
+    "Incredient_Identification/DataSet/Version6 Used Data/dishes_ingredients_map_v6.json",
     "Incredient_Identification/DataSet/Version4 Used Data/dishes_ingredients_map_v4.json",
     "Incredient_Identification/DataSet/Version3 Used Data/dishes_ingredients_map_v3.json",
     "Incredient_Identification/DataSet/Version2 Used Data/dishes_ingredients_map_v2.json",
@@ -859,8 +902,10 @@ with tab_image:
         st.error(f"Error loading YOLO model: {e}")
         yolo_model = None
 
-    # Sample Images Selector (Prioritize Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
+    # Sample Images Selector (Prioritize Version 6 / Version 5 / Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
     sample_dirs = [
+        "Food_Detection/DataSet/Version6 Used Data/images/test",
+        "Food_Detection/DataSet/Version5 Used Data/images/test",
         "Food_Detection/DataSet/Version4 Used Data/images/test",
         "Food_Detection/DataSet/Version3 Used Data/images/test",
         "Food_Detection/DataSet/Version2 Used Data/images/test",
@@ -900,17 +945,29 @@ with tab_image:
     if image_to_process is not None and yolo_model is not None:
         st.markdown("---")
         with st.spinner("🔍 Scanning plate for single & multiple food items..."):
-            infer_imgsz = 800 if "Version4" in selected_model_path else 640
-            annotated_rgb, detected_items = run_food_detection(
-                yolo_model,
-                image_to_process,
-                CONF_THRESHOLD,
-                IOU_THRESHOLD,
-                multi_food=multi_food_mode,
-                shape_seg=shape_seg_mode,
-                imgsz=infer_imgsz,
-                crop_classifier=crop_classifier if "Version4" in selected_model_path else None,
-            )
+            infer_imgsz = 800 if ("Version6" in selected_model_path or "Version4" in selected_model_path) else 640
+            if "Version6" in selected_model_path:
+                annotated_rgb, detected_items = run_food_detection(
+                    yolo_model,
+                    image_to_process,
+                    CONF_THRESHOLD,
+                    IOU_THRESHOLD,
+                    multi_food=multi_food_mode,
+                    shape_seg=shape_seg_mode,
+                    imgsz=infer_imgsz,
+                    crop_classifier=crop_classifier,
+                )
+            else:
+                annotated_rgb, detected_items = run_food_detection(
+                    yolo_model,
+                    image_to_process,
+                    CONF_THRESHOLD,
+                    IOU_THRESHOLD,
+                    multi_food=multi_food_mode,
+                    shape_seg=shape_seg_mode,
+                    imgsz=infer_imgsz,
+                    crop_classifier=crop_classifier if "Version4" in selected_model_path else None,
+                )
 
         col1, col2 = st.columns([1, 1])
         with col1:
@@ -1084,7 +1141,7 @@ with tab_text:
         run_prediction = st.button("🔍 Predict Ingredients & Nutrition", type="primary", width="stretch")
 
     with col_mode:
-        m2_label = os.path.basename(loaded_m2) if loaded_m2 else "ingredient_identification_v4_best.pt"
+        m2_label = os.path.basename(loaded_m2) if loaded_m2 else "ingredient_identification_v6_best.pt"
         model_mode = st.radio(
             "Inference Engine:",
             [f"🧠 PyTorch Model ({m2_label})", "📚 Ground Truth Database"],
@@ -1106,7 +1163,7 @@ with tab_text:
                         "regional_name": raw_info.get("regional_name", target_food),
                         "category": raw_info.get("category", "South Indian"),
                         "portion_size": raw_info.get("portion_size", "~150g"),
-                        "predicted_ingredients": [(ing.replace('_', ' ').title(), 1.0) for ing in raw_info.get("main_ingredients", [])],
+                        "predicted_ingredients": [(ing.replace('_', ' ').title(), 1.0) for ing in (raw_info.get("main_ingredients") or raw_info.get("ingredients") or [])],
                         "nutrition": raw_info.get("nutrition", {}),
                         "health_benefits": raw_info.get("health_benefits", f"{raw_info.get('diet_type', '')} | {raw_info.get('fitness_goal', '')}"),
                         "cooking_method": raw_info.get("cooking_method", raw_info.get("food_state", "Traditional Preparation"))

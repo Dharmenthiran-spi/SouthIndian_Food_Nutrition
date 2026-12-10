@@ -1,0 +1,467 @@
+food_id,food_name,category,recipe_type,ingredients_tokens,ingredients_display,calories_kcal,protein_g,carbohydrates_g,fat_g,fiber_g,sugar_g,sodium_mg,potassium_mg,calcium_mg,iron_mg,vitamin_c_mg
+0,Idli,South Indian,home_style,parboiled_rice;urad_dal;fenugreek_seeds;salt,"Parboiled Rice, Urad Dal, Fenugreek Seeds, Salt",123.5,4.0,28.0,0.3,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+0,Idli,South Indian,hotel_style,parboiled_rice;urad_dal;fenugreek_seeds;salt,"Parboiled Rice, Urad Dal, Fenugreek Seeds, Salt",153.4,4.0,29.4,0.5,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+1,Dosa,South Indian,home_style,raw_rice;urad_dal;oil;salt,"Raw Rice, Urad Dal, Oil, Salt",159.6,3.9,29.0,3.1,1.1,1.2,240.0,140.0,30.0,1.6,2.0
+1,Dosa,South Indian,hotel_style,raw_rice;urad_dal;oil;salt,"Raw Rice, Urad Dal, Oil, Salt",198.2,3.9,30.5,5.0,1.1,1.2,240.0,140.0,30.0,1.6,2.0
+2,Masala dosa,South Indian,home_style,dosa_batter;potato;onion;mustard_seeds;green_chilli;turmeric;oil,"Dosa Batter, Potato, Onion, Mustard Seeds, Green Chilli, Turmeric, Oil",209.0,4.8,34.0,6.1,2.4,1.2,240.0,140.0,30.0,1.6,2.0
+2,Masala dosa,South Indian,hotel_style,dosa_batter;potato;onion;mustard_seeds;green_chilli;turmeric;oil,"Dosa Batter, Potato, Onion, Mustard Seeds, Green Chilli, Turmeric, Oil",259.6,4.8,35.7,9.7,2.4,1.2,240.0,140.0,30.0,1.6,2.0
+3,Ragi dosa,South Indian,home_style,finger_millet_flour;rice_flour;curd;cumin;green_chilli;oil,"Finger Millet Flour, Rice Flour, Curd, Cumin, Green Chilli, Oil",147.2,4.2,30.0,1.8,3.8,1.2,240.0,140.0,344.0,3.9,2.0
+3,Ragi dosa,South Indian,hotel_style,finger_millet_flour;rice_flour;curd;cumin;green_chilli;oil,"Finger Millet Flour, Rice Flour, Curd, Cumin, Green Chilli, Oil",182.9,4.2,31.5,2.8,3.8,1.2,240.0,140.0,344.0,3.9,2.0
+4,Ragi koozh,South Indian,home_style,ragi_flour;broken_raw_rice;buttermilk;shallots;salt,"Ragi Flour, Broken Raw Rice, Buttermilk, Shallots, Salt",104.5,2.8,22.0,0.8,3.2,1.2,240.0,140.0,344.0,3.9,2.0
+4,Ragi koozh,South Indian,hotel_style,ragi_flour;broken_raw_rice;buttermilk;shallots;salt,"Ragi Flour, Broken Raw Rice, Buttermilk, Shallots, Salt",129.8,2.8,23.1,1.4,3.2,1.2,240.0,140.0,344.0,3.9,2.0
+5,Pongal,South Indian,home_style,raw_rice;yellow_moong_dal;ghee;black_pepper;cumin;ginger;cashews;curry_leaves,"Raw Rice, Yellow Moong Dal, Ghee, Black Pepper, Cumin, Ginger, Cashews, Curry Leaves",185.2,5.2,31.0,4.9,1.8,1.2,240.0,140.0,30.0,1.6,2.0
+5,Pongal,South Indian,hotel_style,raw_rice;yellow_moong_dal;ghee;black_pepper;cumin;ginger;cashews;curry_leaves,"Raw Rice, Yellow Moong Dal, Ghee, Black Pepper, Cumin, Ginger, Cashews, Curry Leaves",230.1,5.2,32.6,7.8,1.8,1.2,240.0,140.0,30.0,1.6,2.0
+6,Upma,South Indian,home_style,roasted_semolina;mustard_seeds;urad_dal;ginger;green_chilli;curry_leaves;vegetables;oil,"Roasted Semolina, Mustard Seeds, Urad Dal, Ginger, Green Chilli, Curry Leaves, Vegetables, Oil",161.5,4.1,28.0,3.8,2.0,1.2,240.0,140.0,30.0,1.6,2.0
+6,Upma,South Indian,hotel_style,roasted_semolina;mustard_seeds;urad_dal;ginger;green_chilli;curry_leaves;vegetables;oil,"Roasted Semolina, Mustard Seeds, Urad Dal, Ginger, Green Chilli, Curry Leaves, Vegetables, Oil",200.6,4.1,29.4,6.1,2.0,1.2,240.0,140.0,30.0,1.6,2.0
+7,Appam,South Indian,home_style,raw_rice;coconut_milk;sugar;yeast;salt,"Raw Rice, Coconut Milk, Sugar, Yeast, Salt",152.0,2.8,32.0,2.0,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+7,Appam,South Indian,hotel_style,raw_rice;coconut_milk;sugar;yeast;salt,"Raw Rice, Coconut Milk, Sugar, Yeast, Salt",188.8,2.8,33.6,3.1,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+8,Puttu,South Indian,home_style,coarse_rice_flour;fresh_grated_coconut;water;salt,"Coarse Rice Flour, Fresh Grated Coconut, Water, Salt",171.0,3.6,38.0,1.3,2.5,1.2,240.0,140.0,30.0,1.6,2.0
+8,Puttu,South Indian,hotel_style,coarse_rice_flour;fresh_grated_coconut;water;salt,"Coarse Rice Flour, Fresh Grated Coconut, Water, Salt",212.4,3.6,39.9,2.0,2.5,1.2,240.0,140.0,30.0,1.6,2.0
+9,Idiyappam,South Indian,home_style,roasted_rice_flour;water;salt;grated_coconut,"Roasted Rice Flour, Water, Salt, Grated Coconut",133.0,2.5,31.0,0.4,1.0,1.2,240.0,140.0,30.0,1.6,2.0
+9,Idiyappam,South Indian,hotel_style,roasted_rice_flour;water;salt;grated_coconut,"Roasted Rice Flour, Water, Salt, Grated Coconut",165.2,2.5,32.6,0.7,1.0,1.2,240.0,140.0,30.0,1.6,2.0
+10,Adai,South Indian,home_style,raw_rice;toor_dal;chana_dal;urad_dal;dry_red_chilli;asafoetida;oil,"Raw Rice, Toor Dal, Chana Dal, Urad Dal, Dry Red Chilli, Asafoetida, Oil",199.5,8.5,34.0,3.8,4.5,1.2,240.0,140.0,30.0,1.6,2.0
+10,Adai,South Indian,hotel_style,raw_rice;toor_dal;chana_dal;urad_dal;dry_red_chilli;asafoetida;oil,"Raw Rice, Toor Dal, Chana Dal, Urad Dal, Dry Red Chilli, Asafoetida, Oil",247.8,8.5,35.7,6.1,4.5,1.2,240.0,140.0,30.0,1.6,2.0
+11,Chapati,South Indian,home_style,whole_wheat_flour;water;salt;oil,"Whole Wheat Flour, Water, Salt, Oil",247.0,8.2,52.0,1.7,7.0,1.2,240.0,140.0,30.0,1.6,2.0
+11,Chapati,South Indian,hotel_style,whole_wheat_flour;water;salt;oil,"Whole Wheat Flour, Water, Salt, Oil",306.8,8.2,54.6,2.7,7.0,1.2,240.0,140.0,30.0,1.6,2.0
+12,Parotta,South Indian,home_style,maida_refined_flour;oil;sugar;salt;water,"Maida Refined Flour, Oil, Sugar, Salt, Water",308.8,6.8,48.0,10.2,1.8,1.2,240.0,140.0,30.0,1.6,2.0
+12,Parotta,South Indian,hotel_style,maida_refined_flour;oil;sugar;salt;water,"Maida Refined Flour, Oil, Sugar, Salt, Water",383.5,6.8,50.4,16.2,1.8,1.2,240.0,140.0,30.0,1.6,2.0
+13,Rice,South Indian,home_style,boiled_white_rice;water,"Boiled White Rice, Water",123.5,2.7,28.0,0.3,0.4,1.2,240.0,140.0,30.0,1.6,2.0
+13,Rice,South Indian,hotel_style,boiled_white_rice;water,"Boiled White Rice, Water",153.4,2.7,29.4,0.4,0.4,1.2,240.0,140.0,30.0,1.6,2.0
+14,Lemon rice,South Indian,home_style,cooked_rice;fresh_lemon_juice;peanuts;mustard_seeds;turmeric;curry_leaves;oil,"Cooked Rice, Fresh Lemon Juice, Peanuts, Mustard Seeds, Turmeric, Curry Leaves, Oil",175.8,3.2,32.0,4.2,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+14,Lemon rice,South Indian,hotel_style,cooked_rice;fresh_lemon_juice;peanuts;mustard_seeds;turmeric;curry_leaves;oil,"Cooked Rice, Fresh Lemon Juice, Peanuts, Mustard Seeds, Turmeric, Curry Leaves, Oil",218.3,3.2,33.6,6.8,1.2,1.2,240.0,140.0,30.0,1.6,2.0
+15,Curd rice,South Indian,home_style,cooked_rice;fresh_curd;milk;mustard_seeds;green_chilli;ginger;pomegranate;oil,"Cooked Rice, Fresh Curd, Milk, Mustard Seeds, Green Chilli, Ginger, Pomegranate, Oil",156.8,4.5,24.0,4.7,0.8,21.6,50.0,160.0,150.0,1.0,2.0
+15,Curd rice,South Indian,hotel_style,cooked_rice;fresh_curd;milk;mustard_seeds;green_chilli;ginger;pomegranate;oil,"Cooked Rice, Fresh Curd, Milk, Mustard Seeds, Green Chilli, Ginger, Pomegranate, Oil",194.7,4.5,25.2,7.4,0.8,22.7,50.0,160.0,150.0,1.0,2.0
+16,Tomato rice,South Indian,home_style,cooked_rice;ripe_tomatoes;onion;garlic;sambar_powder;spices;oil,"Cooked Rice, Ripe Tomatoes, Onion, Garlic, Sambar Powder, Spices, Oil",166.2,3.4,30.0,4.1,1.6,1.2,240.0,140.0,30.0,1.6,2.0
+16,Tomato rice,South Indian,hotel_style,cooked_rice;ripe_tomatoes;onion;garlic;sambar_powder;spices;oil,"Cooked Rice, Ripe Tomatoes, Onion, Garlic, Sambar Powder, Spices, Oil",206.5,3.4,31.5,6.5,1.6,1.2,240.0,140.0,30.0,1.6,2.0
+17,Sambar rice,South Indian,home_style,cooked_rice;toor_dal;mixed_vegetables;tamarind;sambar_powder;ghee,"Cooked Rice, Toor Dal, Mixed Vegetables, Tamarind, Sambar Powder, Ghee",152.0,4.8,29.0,2.7,2.8,2.5,180.0,380.0,55.0,3.2,2.0
+17,Sambar rice,South Indian,hotel_style,cooked_rice;toor_dal;mixed_vegetables;tamarind;sambar_powder;ghee,"Cooked Rice, Toor Dal, Mixed Vegetables, Tamarind, Sambar Powder, Ghee",188.8,4.8,30.5,4.3,2.8,2.5,180.0,380.0,55.0,3.2,2.0
+18,Rasam rice,South Indian,home_style,cooked_rice;tomato_rasam;black_pepper;cumin;garlic;ghee,"Cooked Rice, Tomato Rasam, Black Pepper, Cumin, Garlic, Ghee",133.0,3.2,27.0,1.7,1.4,1.2,240.0,140.0,30.0,1.6,2.0
+18,Rasam rice,South Indian,hotel_style,cooked_rice;tomato_rasam;black_pepper;cumin;garlic;ghee,"Cooked Rice, Tomato Rasam, Black Pepper, Cumin, Garlic, Ghee",165.2,3.2,28.4,2.7,1.4,1.2,240.0,140.0,30.0,1.6,2.0
+19,Pulao,South Indian,home_style,basmati_rice;mixed_vegetables;onion;whole_spices;ghee;mint,"Basmati Rice, Mixed Vegetables, Onion, Whole Spices, Ghee, Mint",180.5,4.2,33.0,4.2,2.2,1.2,240.0,140.0,30.0,1.6,2.0
+19,Pulao,South Indian,hotel_style,basmati_rice;mixed_vegetables;onion;whole_spices;ghee;mint,"Basmati Rice, Mixed Vegetables, Onion, Whole Spices, Ghee, Mint",224.2,4.2,34.6,6.8,2.2,1.2,240.0,140.0,30.0,1.6,2.0
+20,Kichadi,South Indian,home_style,rice;moong_dal;cumin;black_pepper;ginger;ghee,"Rice, Moong Dal, Cumin, Black Pepper, Ginger, Ghee",142.5,5.0,26.0,2.4,2.0,1.2,240.0,140.0,30.0,1.6,2.0
+20,Kichadi,South Indian,hotel_style,rice;moong_dal;cumin;black_pepper;ginger;ghee,"Rice, Moong Dal, Cumin, Black Pepper, Ginger, Ghee",177.0,5.0,27.3,3.8,2.0,1.2,240.0,140.0,30.0,1.6,2.0
+21,Sambar,Vegetarian Curries & Sides,home_style,toor_dal;shallots;drumstick;tomato;tamarind;sambar_powder;oil,"Toor Dal, Shallots, Drumstick, Tomato, Tamarind, Sambar Powder, Oil",90.2,3.8,14.5,2.1,3.2,5.1,30.0,280.0,40.0,1.2,14.0
+21,Sambar,Vegetarian Curries & Sides,hotel_style,toor_dal;shallots;drumstick;tomato;tamarind;sambar_powder;oil,"Toor Dal, Shallots, Drumstick, Tomato, Tamarind, Sambar Powder, Oil",112.1,3.8,15.2,3.4,3.2,5.3,30.0,280.0,40.0,1.2,14.0
+22,Rasam,Vegetarian Curries & Sides,home_style,tomato;tamarind_water;crushed_black_pepper;cumin;garlic;coriander;ghee,"Tomato, Tamarind Water, Crushed Black Pepper, Cumin, Garlic, Coriander, Ghee",42.8,1.2,7.0,1.0,0.8,2.4,30.0,280.0,40.0,1.2,14.0
+22,Rasam,Vegetarian Curries & Sides,hotel_style,tomato;tamarind_water;crushed_black_pepper;cumin;garlic;coriander;ghee,"Tomato, Tamarind Water, Crushed Black Pepper, Cumin, Garlic, Coriander, Ghee",53.1,1.2,7.4,1.6,0.8,2.6,30.0,280.0,40.0,1.2,14.0
+23,Dal,Vegetarian Curries & Sides,home_style,yellow_lentils;tomato;onion;garlic;turmeric;cumin;ghee,"Yellow Lentils, Tomato, Onion, Garlic, Turmeric, Cumin, Ghee",114.0,6.5,17.0,2.5,3.5,5.9,30.0,280.0,40.0,1.2,14.0
+23,Dal,Vegetarian Curries & Sides,hotel_style,yellow_lentils;tomato;onion;garlic;turmeric;cumin;ghee,"Yellow Lentils, Tomato, Onion, Garlic, Turmeric, Cumin, Ghee",141.6,6.5,17.9,4.1,3.5,6.3,30.0,280.0,40.0,1.2,14.0
+24,Kootu,Vegetarian Curries & Sides,home_style,chana_dal;cabbage;chow_chow;coconut_paste;cumin;curry_leaves,"Chana Dal, Cabbage, Chow Chow, Coconut Paste, Cumin, Curry Leaves",99.8,4.5,15.0,2.5,3.8,5.2,30.0,280.0,40.0,1.2,14.0
+24,Kootu,Vegetarian Curries & Sides,hotel_style,chana_dal;cabbage;chow_chow;coconut_paste;cumin;curry_leaves,"Chana Dal, Cabbage, Chow Chow, Coconut Paste, Cumin, Curry Leaves",123.9,4.5,15.8,4.1,3.8,5.5,30.0,280.0,40.0,1.2,14.0
+25,Poriyal,Vegetarian Curries & Sides,home_style,beans;carrot;grated_coconut;mustard_seeds;urad_dal;curry_leaves;oil,"Beans, Carrot, Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Oil",80.8,2.4,12.0,2.5,3.5,4.2,30.0,280.0,40.0,1.2,14.0
+25,Poriyal,Vegetarian Curries & Sides,hotel_style,beans;carrot;grated_coconut;mustard_seeds;urad_dal;curry_leaves;oil,"Beans, Carrot, Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Oil",100.3,2.4,12.6,4.1,3.5,4.4,30.0,280.0,40.0,1.2,14.0
+26,Avial,Vegetarian Curries & Sides,home_style,raw_banana;carrot;drumstick;yam;coconut_curd_paste;coconut_oil;curry_leaves,"Raw Banana, Carrot, Drumstick, Yam, Coconut Curd Paste, Coconut Oil, Curry Leaves",109.2,2.8,14.0,4.4,3.8,4.9,30.0,280.0,40.0,1.2,14.0
+26,Avial,Vegetarian Curries & Sides,hotel_style,raw_banana;carrot;drumstick;yam;coconut_curd_paste;coconut_oil;curry_leaves,"Raw Banana, Carrot, Drumstick, Yam, Coconut Curd Paste, Coconut Oil, Curry Leaves",135.7,2.8,14.7,7.0,3.8,5.1,30.0,280.0,40.0,1.2,14.0
+27,Kurma,Vegetarian Curries & Sides,home_style,mixed_vegetables;coconut_cashew_paste;poppy_seeds;onion;garlic;spices;oil,"Mixed Vegetables, Coconut Cashew Paste, Poppy Seeds, Onion, Garlic, Spices, Oil",133.0,3.5,16.0,6.0,3.2,5.6,30.0,280.0,40.0,1.2,14.0
+27,Kurma,Vegetarian Curries & Sides,hotel_style,mixed_vegetables;coconut_cashew_paste;poppy_seeds;onion;garlic;spices;oil,"Mixed Vegetables, Coconut Cashew Paste, Poppy Seeds, Onion, Garlic, Spices, Oil",165.2,3.5,16.8,9.5,3.2,5.9,30.0,280.0,40.0,1.2,14.0
+28,Paneer butter masala,Vegetarian Curries & Sides,home_style,paneer_cottage_cheese;butter;cream;tomato_puree;cashew_paste;kasuri_methi;spices,"Paneer Cottage Cheese, Butter, Cream, Tomato Puree, Cashew Paste, Kasuri Methi, Spices",228.0,9.5,12.0,14.9,1.8,0.5,570.0,150.0,5.0,1.0,2.0
+28,Paneer butter masala,Vegetarian Curries & Sides,hotel_style,paneer_cottage_cheese;butter;cream;tomato_puree;cashew_paste;kasuri_methi;spices,"Paneer Cottage Cheese, Butter, Cream, Tomato Puree, Cashew Paste, Kasuri Methi, Spices",283.2,9.5,12.6,23.6,1.8,0.5,570.0,150.0,5.0,1.0,2.0
+29,Palak paneer,Vegetarian Curries & Sides,home_style,fresh_spinach;paneer;garlic;onion;green_chilli;cream;ghee,"Fresh Spinach, Paneer, Garlic, Onion, Green Chilli, Cream, Ghee",175.8,9.0,8.0,11.0,2.8,0.5,280.0,150.0,480.0,1.0,2.0
+29,Palak paneer,Vegetarian Curries & Sides,hotel_style,fresh_spinach;paneer;garlic;onion;green_chilli;cream;ghee,"Fresh Spinach, Paneer, Garlic, Onion, Green Chilli, Cream, Ghee",218.3,9.0,8.4,17.6,2.8,0.5,280.0,150.0,480.0,1.0,2.0
+30,Chana masala,Vegetarian Curries & Sides,home_style,boiled_chickpeas;onion;tomato_puree;ginger_garlic;chana_masala_spice;oil,"Boiled Chickpeas, Onion, Tomato Puree, Ginger Garlic, Chana Masala Spice, Oil",152.0,7.2,22.0,4.1,5.5,7.7,30.0,280.0,40.0,1.2,14.0
+30,Chana masala,Vegetarian Curries & Sides,hotel_style,boiled_chickpeas;onion;tomato_puree;ginger_garlic;chana_masala_spice;oil,"Boiled Chickpeas, Onion, Tomato Puree, Ginger Garlic, Chana Masala Spice, Oil",188.8,7.2,23.1,6.5,5.5,8.1,30.0,280.0,40.0,1.2,14.0
+31,Rajma,Vegetarian Curries & Sides,home_style,red_kidney_beans;onion_tomato_gravy;ginger_garlic;coriander;spices;oil,"Red Kidney Beans, Onion Tomato Gravy, Ginger Garlic, Coriander, Spices, Oil",147.2,7.5,23.0,3.2,6.0,8.0,30.0,280.0,40.0,1.2,14.0
+31,Rajma,Vegetarian Curries & Sides,hotel_style,red_kidney_beans;onion_tomato_gravy;ginger_garlic;coriander;spices;oil,"Red Kidney Beans, Onion Tomato Gravy, Ginger Garlic, Coriander, Spices, Oil",182.9,7.5,24.2,5.1,6.0,8.5,30.0,280.0,40.0,1.2,14.0
+32,Vegetable curry,Vegetarian Curries & Sides,home_style,mixed_vegetables;onion;tomato;curry_powder;coriander;oil,"Mixed Vegetables, Onion, Tomato, Curry Powder, Coriander, Oil",104.5,3.0,15.0,3.8,3.0,5.2,30.0,280.0,40.0,1.2,14.0
+32,Vegetable curry,Vegetarian Curries & Sides,hotel_style,mixed_vegetables;onion;tomato;curry_powder;coriander;oil,"Mixed Vegetables, Onion, Tomato, Curry Powder, Coriander, Oil",129.8,3.0,15.8,6.1,3.0,5.5,30.0,280.0,40.0,1.2,14.0
+33,Mushroom curry,Vegetarian Curries & Sides,home_style,button_mushrooms;onion;tomato;garlic;coconut_milk;spices;oil,"Button Mushrooms, Onion, Tomato, Garlic, Coconut Milk, Spices, Oil",90.2,3.8,9.0,4.2,2.0,3.1,30.0,280.0,40.0,1.2,14.0
+33,Mushroom curry,Vegetarian Curries & Sides,hotel_style,button_mushrooms;onion;tomato;garlic;coconut_milk;spices;oil,"Button Mushrooms, Onion, Tomato, Garlic, Coconut Milk, Spices, Oil",112.1,3.8,9.5,6.8,2.0,3.3,30.0,280.0,40.0,1.2,14.0
+34,Vegetable pulao,Vegetarian Curries & Sides,home_style,basmati_rice;carrot;peas;french_beans;whole_garam_masala;ghee,"Basmati Rice, Carrot, Peas, French Beans, Whole Garam Masala, Ghee",175.8,3.8,32.0,4.1,2.2,11.2,30.0,280.0,40.0,1.2,14.0
+34,Vegetable pulao,Vegetarian Curries & Sides,hotel_style,basmati_rice;carrot;peas;french_beans;whole_garam_masala;ghee,"Basmati Rice, Carrot, Peas, French Beans, Whole Garam Masala, Ghee",218.3,3.8,33.6,6.5,2.2,11.8,30.0,280.0,40.0,1.2,14.0
+35,Vegetable fried rice,Vegetarian Curries & Sides,home_style,cooked_rice;cabbage;carrot;spring_onion;soy_sauce;pepper;oil,"Cooked Rice, Cabbage, Carrot, Spring Onion, Soy Sauce, Pepper, Oil",180.5,3.5,34.0,3.8,1.8,11.9,30.0,280.0,40.0,1.2,14.0
+35,Vegetable fried rice,Vegetarian Curries & Sides,hotel_style,cooked_rice;cabbage;carrot;spring_onion;soy_sauce;pepper;oil,"Cooked Rice, Cabbage, Carrot, Spring Onion, Soy Sauce, Pepper, Oil",224.2,3.5,35.7,6.1,1.8,12.5,30.0,280.0,40.0,1.2,14.0
+36,Mixed vegetable salad,Salads,home_style,mixed_vegetable_salad,Mixed Vegetable Salad,142.5,5.0,22.0,3.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+36,Mixed vegetable salad,Salads,hotel_style,mixed_vegetable_salad,Mixed Vegetable Salad,177.0,5.0,23.1,5.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+37,Mixed sprouts,Sprouts & Legumes,home_style,boiled_mixed_sprouts,Boiled Mixed Sprouts,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+37,Mixed sprouts,Sprouts & Legumes,hotel_style,boiled_mixed_sprouts,Boiled Mixed Sprouts,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+38,Chickpea salad,Salads,home_style,chickpea_salad,Chickpea Salad,142.5,5.0,22.0,3.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+38,Chickpea salad,Salads,hotel_style,chickpea_salad,Chickpea Salad,177.0,5.0,23.1,5.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+39,Protein salad,Salads,home_style,protein_salad,Protein Salad,142.5,5.0,22.0,3.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+39,Protein salad,Salads,hotel_style,protein_salad,Protein Salad,177.0,5.0,23.1,5.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+40,Black chana,Sprouts & Legumes,home_style,boiled_black_chana,Boiled Black Chana,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+40,Black chana,Sprouts & Legumes,hotel_style,boiled_black_chana,Boiled Black Chana,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+41,Horse gram,Sprouts & Legumes,home_style,boiled_horse_gram,Boiled Horse Gram,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+41,Horse gram,Sprouts & Legumes,hotel_style,boiled_horse_gram,Boiled Horse Gram,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+42,Boiled chickpeas,Sprouts & Legumes,home_style,boiled_boiled_chickpeas,Boiled Boiled Chickpeas,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+42,Boiled chickpeas,Sprouts & Legumes,hotel_style,boiled_boiled_chickpeas,Boiled Boiled Chickpeas,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+43,Kidney beans,Sprouts & Legumes,home_style,boiled_kidney_beans,Boiled Kidney Beans,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+43,Kidney beans,Sprouts & Legumes,hotel_style,boiled_kidney_beans,Boiled Kidney Beans,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+44,Lentils,Sprouts & Legumes,home_style,boiled_lentils,Boiled Lentils,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+44,Lentils,Sprouts & Legumes,hotel_style,boiled_lentils,Boiled Lentils,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+45,Soybeans,Sprouts & Legumes,home_style,boiled_soybeans,Boiled Soybeans,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+45,Soybeans,Sprouts & Legumes,hotel_style,boiled_soybeans,Boiled Soybeans,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+46,Green peas,Sprouts & Legumes,home_style,boiled_green_peas,Boiled Green Peas,133.0,9.5,22.0,1.0,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+46,Green peas,Sprouts & Legumes,hotel_style,boiled_green_peas,Boiled Green Peas,165.2,9.5,23.1,1.6,6.5,2.5,180.0,380.0,55.0,3.2,2.0
+47,Sundal,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,2.5,180.0,380.0,55.0,3.2,2.0
+47,Sundal,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,2.5,180.0,380.0,55.0,3.2,2.0
+48,Chicken curry,Non-Vegetarian,home_style,chicken_pieces;onion;tomato;ginger_garlic;curry_powder;coriander;oil,"Chicken Pieces, Onion, Tomato, Ginger Garlic, Curry Powder, Coriander, Oil",166.2,16.5,5.0,8.5,1.2,0.5,220.0,280.0,25.0,1.3,2.0
+48,Chicken curry,Non-Vegetarian,hotel_style,chicken_pieces;onion;tomato;ginger_garlic;curry_powder;coriander;oil,"Chicken Pieces, Onion, Tomato, Ginger Garlic, Curry Powder, Coriander, Oil",206.5,16.5,5.2,13.5,1.2,0.5,220.0,280.0,25.0,1.3,2.0
+49,Chicken 65,Non-Vegetarian,home_style,boneless_chicken;curd;kashmiri_chilli;corn_flour;ginger_garlic;curry_leaves;oil,"Boneless Chicken, Curd, Kashmiri Chilli, Corn Flour, Ginger Garlic, Curry Leaves, Oil",247.0,22.0,9.0,12.8,0.8,0.5,220.0,280.0,25.0,1.3,2.0
+49,Chicken 65,Non-Vegetarian,hotel_style,boneless_chicken;curd;kashmiri_chilli;corn_flour;ginger_garlic;curry_leaves;oil,"Boneless Chicken, Curd, Kashmiri Chilli, Corn Flour, Ginger Garlic, Curry Leaves, Oil",306.8,22.0,9.5,20.2,0.8,0.5,220.0,280.0,25.0,1.3,2.0
+50,Chicken fry,Non-Vegetarian,home_style,chicken;shallots;black_pepper;garlic;curry_leaves;oil,"Chicken, Shallots, Black Pepper, Garlic, Curry Leaves, Oil",237.5,21.0,6.0,13.6,0.5,0.5,220.0,280.0,25.0,1.3,2.0
+50,Chicken fry,Non-Vegetarian,hotel_style,chicken;shallots;black_pepper;garlic;curry_leaves;oil,"Chicken, Shallots, Black Pepper, Garlic, Curry Leaves, Oil",295.0,21.0,6.3,21.6,0.5,0.5,220.0,280.0,25.0,1.3,2.0
+51,Chicken biryani,Non-Vegetarian,home_style,basmati_rice;chicken;yogurt;fried_onions;biryani_masala;mint;ghee,"Basmati Rice, Chicken, Yogurt, Fried Onions, Biryani Masala, Mint, Ghee",204.2,14.5,24.0,5.8,1.2,0.5,220.0,280.0,25.0,1.3,2.0
+51,Chicken biryani,Non-Vegetarian,hotel_style,basmati_rice;chicken;yogurt;fried_onions;biryani_masala;mint;ghee,"Basmati Rice, Chicken, Yogurt, Fried Onions, Biryani Masala, Mint, Ghee",253.7,14.5,25.2,9.2,1.2,0.5,220.0,280.0,25.0,1.3,2.0
+52,Tandoori chicken,Non-Vegetarian,home_style,chicken_leg_breast;hung_curd;lemon_juice;tandoori_spices;mustard_oil,"Chicken Leg Breast, Hung Curd, Lemon Juice, Tandoori Spices, Mustard Oil",185.2,24.0,3.0,8.1,0.5,0.5,220.0,280.0,25.0,1.3,2.0
+52,Tandoori chicken,Non-Vegetarian,hotel_style,chicken_leg_breast;hung_curd;lemon_juice;tandoori_spices;mustard_oil,"Chicken Leg Breast, Hung Curd, Lemon Juice, Tandoori Spices, Mustard Oil",230.1,24.0,3.2,12.8,0.5,0.5,220.0,280.0,25.0,1.3,2.0
+53,Chicken tikka,Non-Vegetarian,home_style,boneless_chicken_cubes;yogurt;garlic;kashmiri_mirch;lemon;butter,"Boneless Chicken Cubes, Yogurt, Garlic, Kashmiri Mirch, Lemon, Butter",175.8,23.5,3.5,7.2,0.4,0.5,220.0,280.0,25.0,1.3,2.0
+53,Chicken tikka,Non-Vegetarian,hotel_style,boneless_chicken_cubes;yogurt;garlic;kashmiri_mirch;lemon;butter,"Boneless Chicken Cubes, Yogurt, Garlic, Kashmiri Mirch, Lemon, Butter",218.3,23.5,3.7,11.5,0.4,0.5,220.0,280.0,25.0,1.3,2.0
+54,Grilled chicken,Non-Vegetarian,home_style,chicken_breast;olive_oil;black_pepper;herbs;lemon_juice;salt,"Chicken Breast, Olive Oil, Black Pepper, Herbs, Lemon Juice, Salt",156.8,28.0,0.0,4.7,0.0,0.5,220.0,280.0,25.0,1.3,2.0
+54,Grilled chicken,Non-Vegetarian,hotel_style,chicken_breast;olive_oil;black_pepper;herbs;lemon_juice;salt,"Chicken Breast, Olive Oil, Black Pepper, Herbs, Lemon Juice, Salt",194.7,28.0,0.0,7.4,0.0,0.5,220.0,280.0,25.0,1.3,2.0
+55,Chicken kebab,Non-Vegetarian,home_style,minced_chicken;onion;egg;green_chilli;garam_masala;coriander,"Minced Chicken, Onion, Egg, Green Chilli, Garam Masala, Coriander",194.8,22.0,5.0,9.3,0.6,0.5,220.0,280.0,25.0,1.3,2.0
+55,Chicken kebab,Non-Vegetarian,hotel_style,minced_chicken;onion;egg;green_chilli;garam_masala;coriander,"Minced Chicken, Onion, Egg, Green Chilli, Garam Masala, Coriander",241.9,22.0,5.2,14.9,0.6,0.5,220.0,280.0,25.0,1.3,2.0
+56,Burger,Fast Foods & International,home_style,bun;patty;lettuce;onion;tomato;sauce,"Bun, Patty, Lettuce, Onion, Tomato, Sauce",247.0,12.0,28.0,9.8,1.6,4.5,480.0,210.0,85.0,1.8,2.0
+56,Burger,Fast Foods & International,hotel_style,bun;patty;lettuce;onion;tomato;sauce,"Bun, Patty, Lettuce, Onion, Tomato, Sauce",306.8,12.0,29.4,15.5,1.6,4.5,480.0,210.0,85.0,1.8,2.0
+57,Pizza,Fast Foods & International,home_style,flour_crust;pizza_sauce;mozzarella_cheese;olive_oil;herbs,"Flour Crust, Pizza Sauce, Mozzarella Cheese, Olive Oil, Herbs",251.8,11.0,32.0,8.5,2.0,4.5,480.0,210.0,85.0,1.8,2.0
+57,Pizza,Fast Foods & International,hotel_style,flour_crust;pizza_sauce;mozzarella_cheese;olive_oil;herbs,"Flour Crust, Pizza Sauce, Mozzarella Cheese, Olive Oil, Herbs",312.7,11.0,33.6,13.5,2.0,4.5,480.0,210.0,85.0,1.8,2.0
+58,Mutton curry,Non-Vegetarian,home_style,mutton_goat_meat;onion;tomato;ginger_garlic;spices;oil,"Mutton Goat Meat, Onion, Tomato, Ginger Garlic, Spices, Oil",218.5,18.0,4.5,13.2,1.0,0.5,220.0,280.0,25.0,2.4,2.0
+58,Mutton curry,Non-Vegetarian,hotel_style,mutton_goat_meat;onion;tomato;ginger_garlic;spices;oil,"Mutton Goat Meat, Onion, Tomato, Ginger Garlic, Spices, Oil",271.4,18.0,4.7,20.9,1.0,0.5,220.0,280.0,25.0,2.4,2.0
+59,Mutton biryani,Non-Vegetarian,home_style,seeraga_samba_rice;tender_mutton;ghee;curd;spices;mint;coriander,"Seeraga Samba Rice, Tender Mutton, Ghee, Curd, Spices, Mint, Coriander",232.8,13.5,25.0,8.9,1.1,0.5,220.0,280.0,25.0,2.4,2.0
+59,Mutton biryani,Non-Vegetarian,hotel_style,seeraga_samba_rice;tender_mutton;ghee;curd;spices;mint;coriander,"Seeraga Samba Rice, Tender Mutton, Ghee, Curd, Spices, Mint, Coriander",289.1,13.5,26.2,14.2,1.1,0.5,220.0,280.0,25.0,2.4,2.0
+60,Fish curry,Non-Vegetarian,home_style,fresh_fish;tamarind_extract;shallots;tomato;fenugreek;curry_powder;oil,"Fresh Fish, Tamarind Extract, Shallots, Tomato, Fenugreek, Curry Powder, Oil",133.0,15.0,4.0,6.0,0.8,0.5,220.0,280.0,25.0,1.2,2.0
+60,Fish curry,Non-Vegetarian,hotel_style,fresh_fish;tamarind_extract;shallots;tomato;fenugreek;curry_powder;oil,"Fresh Fish, Tamarind Extract, Shallots, Tomato, Fenugreek, Curry Powder, Oil",165.2,15.0,4.2,9.5,0.8,0.5,220.0,280.0,25.0,1.2,2.0
+61,Fish fry,Non-Vegetarian,home_style,fish_slice;red_chilli_paste;lemon_juice;turmeric;rice_flour;oil,"Fish Slice, Red Chilli Paste, Lemon Juice, Turmeric, Rice Flour, Oil",213.8,19.5,5.5,11.9,0.5,0.5,220.0,280.0,25.0,1.2,2.0
+61,Fish fry,Non-Vegetarian,hotel_style,fish_slice;red_chilli_paste;lemon_juice;turmeric;rice_flour;oil,"Fish Slice, Red Chilli Paste, Lemon Juice, Turmeric, Rice Flour, Oil",265.5,19.5,5.8,18.9,0.5,0.5,220.0,280.0,25.0,1.2,2.0
+62,Grilled fish,Non-Vegetarian,home_style,fish_fillet;olive_oil;lemon;garlic;herbs;black_pepper,"Fish Fillet, Olive Oil, Lemon, Garlic, Herbs, Black Pepper",142.5,22.0,0.5,5.5,0.0,0.5,220.0,280.0,25.0,1.2,2.0
+62,Grilled fish,Non-Vegetarian,hotel_style,fish_fillet;olive_oil;lemon;garlic;herbs;black_pepper,"Fish Fillet, Olive Oil, Lemon, Garlic, Herbs, Black Pepper",177.0,22.0,0.5,8.8,0.0,0.5,220.0,280.0,25.0,1.2,2.0
+63,Prawn masala,Non-Vegetarian,home_style,prawns;onion;tomato;ginger_garlic;curry_powder;fennel;oil,"Prawns, Onion, Tomato, Ginger Garlic, Curry Powder, Fennel, Oil",147.2,17.5,5.0,6.4,1.0,0.5,220.0,280.0,25.0,1.2,2.0
+63,Prawn masala,Non-Vegetarian,hotel_style,prawns;onion;tomato;ginger_garlic;curry_powder;fennel;oil,"Prawns, Onion, Tomato, Ginger Garlic, Curry Powder, Fennel, Oil",182.9,17.5,5.2,10.1,1.0,0.5,220.0,280.0,25.0,1.2,2.0
+64,Prawn fry,Non-Vegetarian,home_style,prawns;kashmiri_chilli;pepper;curry_leaves;coconut_oil,"Prawns, Kashmiri Chilli, Pepper, Curry Leaves, Coconut Oil",199.5,20.0,6.0,10.2,0.5,0.5,220.0,280.0,25.0,1.2,2.0
+64,Prawn fry,Non-Vegetarian,hotel_style,prawns;kashmiri_chilli;pepper;curry_leaves;coconut_oil,"Prawns, Kashmiri Chilli, Pepper, Curry Leaves, Coconut Oil",247.8,20.0,6.3,16.2,0.5,0.5,220.0,280.0,25.0,1.2,2.0
+65,Crab curry,Non-Vegetarian,home_style,crab;shallots;coconut_paste;fennel;garlic;curry_powder;oil,"Crab, Shallots, Coconut Paste, Fennel, Garlic, Curry Powder, Oil",123.5,16.0,4.2,4.7,0.8,0.5,220.0,280.0,25.0,1.2,2.0
+65,Crab curry,Non-Vegetarian,hotel_style,crab;shallots;coconut_paste;fennel;garlic;curry_powder;oil,"Crab, Shallots, Coconut Paste, Fennel, Garlic, Curry Powder, Oil",153.4,16.0,4.4,7.4,0.8,0.5,220.0,280.0,25.0,1.2,2.0
+66,Egg boiled,Non-Vegetarian,home_style,whole_hen_egg;water,"Whole Hen Egg, Water",147.2,12.6,1.1,9.0,0.0,0.8,140.0,138.0,56.0,1.75,0.0
+66,Egg boiled,Non-Vegetarian,hotel_style,whole_hen_egg;water,"Whole Hen Egg, Water",182.9,12.6,1.2,14.3,0.0,0.8,140.0,138.0,56.0,1.75,0.0
+67,Egg omelette,Non-Vegetarian,home_style,eggs;onion;green_chilli;black_pepper;salt;oil,"Eggs, Onion, Green Chilli, Black Pepper, Salt, Oil",175.8,12.0,2.5,11.9,0.4,0.8,140.0,138.0,56.0,1.75,0.0
+67,Egg omelette,Non-Vegetarian,hotel_style,eggs;onion;green_chilli;black_pepper;salt;oil,"Eggs, Onion, Green Chilli, Black Pepper, Salt, Oil",218.3,12.0,2.6,18.9,0.4,0.8,140.0,138.0,56.0,1.75,0.0
+68,Egg bhurji,Non-Vegetarian,home_style,eggs;onion;tomato;green_chilli;coriander;butter_oil,"Eggs, Onion, Tomato, Green Chilli, Coriander, Butter Oil",180.5,11.8,3.8,12.1,0.6,0.8,140.0,138.0,56.0,1.75,0.0
+68,Egg bhurji,Non-Vegetarian,hotel_style,eggs;onion;tomato;green_chilli;coriander;butter_oil,"Eggs, Onion, Tomato, Green Chilli, Coriander, Butter Oil",224.2,11.8,4.0,19.2,0.6,0.8,140.0,138.0,56.0,1.75,0.0
+69,Egg dosa,Non-Vegetarian,home_style,dosa_batter;whole_egg;pepper_powder;oil,"Dosa Batter, Whole Egg, Pepper Powder, Oil",185.2,7.5,24.0,6.6,1.0,0.8,140.0,138.0,56.0,1.75,0.0
+69,Egg dosa,Non-Vegetarian,hotel_style,dosa_batter;whole_egg;pepper_powder;oil,"Dosa Batter, Whole Egg, Pepper Powder, Oil",230.1,7.5,25.2,10.5,1.0,0.8,140.0,138.0,56.0,1.75,0.0
+70,Sandwich,Fast Foods & International,home_style,bread_slices;cucumber;tomato;butter;chutney,"Bread Slices, Cucumber, Tomato, Butter, Chutney",199.5,7.0,30.0,6.0,2.0,4.5,480.0,210.0,85.0,1.8,2.0
+70,Sandwich,Fast Foods & International,hotel_style,bread_slices;cucumber;tomato;butter;chutney,"Bread Slices, Cucumber, Tomato, Butter, Chutney",247.8,7.0,31.5,9.5,2.0,4.5,480.0,210.0,85.0,1.8,2.0
+71,Wraps,Fast Foods & International,home_style,tortilla_flatbread;filling;sauce;greens,"Tortilla Flatbread, Filling, Sauce, Greens",209.0,8.0,30.0,6.8,2.5,4.5,480.0,210.0,85.0,1.8,2.0
+71,Wraps,Fast Foods & International,hotel_style,tortilla_flatbread;filling;sauce;greens,"Tortilla Flatbread, Filling, Sauce, Greens",259.6,8.0,31.5,10.8,2.5,4.5,480.0,210.0,85.0,1.8,2.0
+72,Shawarma,Fast Foods & International,home_style,pita_flatbread;marinated_meat;tahini_garlic_sauce;pickles,"Pita Flatbread, Marinated Meat, Tahini Garlic Sauce, Pickles",228.0,14.0,22.0,9.3,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+72,Shawarma,Fast Foods & International,hotel_style,pita_flatbread;marinated_meat;tahini_garlic_sauce;pickles,"Pita Flatbread, Marinated Meat, Tahini Garlic Sauce, Pickles",283.2,14.0,23.1,14.9,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+73,Tacos,Fast Foods & International,home_style,corn_tortilla;seasoned_filling;lettuce;cheese;salsa,"Corn Tortilla, Seasoned Filling, Lettuce, Cheese, Salsa",199.5,9.5,21.0,8.5,2.4,4.5,480.0,210.0,85.0,1.8,2.0
+73,Tacos,Fast Foods & International,hotel_style,corn_tortilla;seasoned_filling;lettuce;cheese;salsa,"Corn Tortilla, Seasoned Filling, Lettuce, Cheese, Salsa",247.8,9.5,22.1,13.5,2.4,4.5,480.0,210.0,85.0,1.8,2.0
+74,Pasta,Fast Foods & International,home_style,durum_wheat_pasta;tomato_sauce;garlic;herbs;olive_oil,"Durum Wheat Pasta, Tomato Sauce, Garlic, Herbs, Olive Oil",152.0,5.5,28.0,2.5,1.8,4.5,480.0,210.0,85.0,1.8,2.0
+74,Pasta,Fast Foods & International,hotel_style,durum_wheat_pasta;tomato_sauce;garlic;herbs;olive_oil,"Durum Wheat Pasta, Tomato Sauce, Garlic, Herbs, Olive Oil",188.8,5.5,29.4,4.1,1.8,4.5,480.0,210.0,85.0,1.8,2.0
+75,Macaroni,Fast Foods & International,home_style,macaroni_elbows;cheese_sauce;butter;milk,"Macaroni Elbows, Cheese Sauce, Butter, Milk",166.2,6.0,29.0,3.4,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+75,Macaroni,Fast Foods & International,hotel_style,macaroni_elbows;cheese_sauce;butter;milk,"Macaroni Elbows, Cheese Sauce, Butter, Milk",206.5,6.0,30.5,5.4,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+76,Noodles,Fast Foods & International,home_style,wheat_noodles;shredded_veggies;soy_sauce;chilli_oil,"Wheat Noodles, Shredded Veggies, Soy Sauce, Chilli Oil",171.0,4.5,32.0,3.4,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+76,Noodles,Fast Foods & International,hotel_style,wheat_noodles;shredded_veggies;soy_sauce;chilli_oil,"Wheat Noodles, Shredded Veggies, Soy Sauce, Chilli Oil",212.4,4.5,33.6,5.4,1.5,4.5,480.0,210.0,85.0,1.8,2.0
+77,Fried rice,Fast Foods & International,home_style,steamed_rice;egg_or_vegetables;soy_sauce;scallions;oil,"Steamed Rice, Egg Or Vegetables, Soy Sauce, Scallions, Oil",185.2,4.0,34.0,4.2,1.4,4.5,480.0,210.0,85.0,1.8,2.0
+77,Fried rice,Fast Foods & International,hotel_style,steamed_rice;egg_or_vegetables;soy_sauce;scallions;oil,"Steamed Rice, Egg Or Vegetables, Soy Sauce, Scallions, Oil",230.1,4.0,35.7,6.8,1.4,4.5,480.0,210.0,85.0,1.8,2.0
+78,French fries,Fast Foods & International,home_style,potato_strips;vegetable_oil;salt,"Potato Strips, Vegetable Oil, Salt",294.5,3.4,41.0,12.8,3.8,4.5,480.0,210.0,85.0,1.8,2.0
+78,French fries,Fast Foods & International,hotel_style,potato_strips;vegetable_oil;salt,"Potato Strips, Vegetable Oil, Salt",365.8,3.4,43.1,20.2,3.8,4.5,480.0,210.0,85.0,1.8,2.0
+79,Nachos,Fast Foods & International,home_style,corn_tortilla_chips;melted_cheese;jalapenos;salsa,"Corn Tortilla Chips, Melted Cheese, Jalapenos, Salsa",289.8,5.0,38.0,12.8,3.0,4.5,480.0,210.0,85.0,1.8,2.0
+79,Nachos,Fast Foods & International,hotel_style,corn_tortilla_chips;melted_cheese;jalapenos;salsa,"Corn Tortilla Chips, Melted Cheese, Jalapenos, Salsa",359.9,5.0,39.9,20.2,3.0,4.5,480.0,210.0,85.0,1.8,2.0
+80,Hot dogs,Fast Foods & International,home_style,hot_dog_bun;frankfurter_sausage;mustard;ketchup,"Hot Dog Bun, Frankfurter Sausage, Mustard, Ketchup",256.5,10.0,24.0,12.8,1.0,4.5,480.0,210.0,85.0,1.8,2.0
+80,Hot dogs,Fast Foods & International,hotel_style,hot_dog_bun;frankfurter_sausage;mustard;ketchup,"Hot Dog Bun, Frankfurter Sausage, Mustard, Ketchup",318.6,10.0,25.2,20.2,1.0,4.5,480.0,210.0,85.0,1.8,2.0
+81,Carrot,Vegetables,home_style,fresh_carrot,Fresh Carrot,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+81,Carrot,Vegetables,hotel_style,fresh_carrot,Fresh Carrot,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+82,Beetroot,Vegetables,home_style,fresh_beetroot,Fresh Beetroot,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+82,Beetroot,Vegetables,hotel_style,fresh_beetroot,Fresh Beetroot,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+83,Cucumber,Vegetables,home_style,fresh_cucumber,Fresh Cucumber,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+83,Cucumber,Vegetables,hotel_style,fresh_cucumber,Fresh Cucumber,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+84,Tomato,Vegetables,home_style,fresh_tomato,Fresh Tomato,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+84,Tomato,Vegetables,hotel_style,fresh_tomato,Fresh Tomato,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+85,Onion,Vegetables,home_style,fresh_onion,Fresh Onion,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+85,Onion,Vegetables,hotel_style,fresh_onion,Fresh Onion,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+86,Potato,Vegetables,home_style,fresh_potato,Fresh Potato,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+86,Potato,Vegetables,hotel_style,fresh_potato,Fresh Potato,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+87,Sweet potato,Vegetables,home_style,fresh_sweet_potato,Fresh Sweet Potato,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+87,Sweet potato,Vegetables,hotel_style,fresh_sweet_potato,Fresh Sweet Potato,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+88,Broccoli,Vegetables,home_style,fresh_broccoli,Fresh Broccoli,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,89.0
+88,Broccoli,Vegetables,hotel_style,fresh_broccoli,Fresh Broccoli,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,89.0
+89,Cauliflower,Vegetables,home_style,fresh_cauliflower,Fresh Cauliflower,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+89,Cauliflower,Vegetables,hotel_style,fresh_cauliflower,Fresh Cauliflower,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+90,Spinach,Vegetables,home_style,fresh_spinach,Fresh Spinach,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,99.0,2.71,14.0
+90,Spinach,Vegetables,hotel_style,fresh_spinach,Fresh Spinach,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,99.0,2.71,14.0
+91,Amaranth leaves,Vegetables,home_style,fresh_amaranth_leaves,Fresh Amaranth Leaves,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+91,Amaranth leaves,Vegetables,hotel_style,fresh_amaranth_leaves,Fresh Amaranth Leaves,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+92,Cabbage,Vegetables,home_style,fresh_cabbage,Fresh Cabbage,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,48.0
+92,Cabbage,Vegetables,hotel_style,fresh_cabbage,Fresh Cabbage,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,48.0
+93,Beans,Vegetables,home_style,fresh_beans,Fresh Beans,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+93,Beans,Vegetables,hotel_style,fresh_beans,Fresh Beans,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+94,Capsicum,Vegetables,home_style,fresh_capsicum,Fresh Capsicum,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+94,Capsicum,Vegetables,hotel_style,fresh_capsicum,Fresh Capsicum,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+95,Pumpkin,Vegetables,home_style,fresh_pumpkin,Fresh Pumpkin,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+95,Pumpkin,Vegetables,hotel_style,fresh_pumpkin,Fresh Pumpkin,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+96,Bottle gourd,Vegetables,home_style,fresh_bottle_gourd,Fresh Bottle Gourd,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+96,Bottle gourd,Vegetables,hotel_style,fresh_bottle_gourd,Fresh Bottle Gourd,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+97,Bitter gourd,Vegetables,home_style,fresh_bitter_gourd,Fresh Bitter Gourd,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+97,Bitter gourd,Vegetables,hotel_style,fresh_bitter_gourd,Fresh Bitter Gourd,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+98,Drumstick,Vegetables,home_style,fresh_drumstick,Fresh Drumstick,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+98,Drumstick,Vegetables,hotel_style,fresh_drumstick,Fresh Drumstick,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+99,Brinjal,Vegetables,home_style,fresh_brinjal,Fresh Brinjal,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+99,Brinjal,Vegetables,hotel_style,fresh_brinjal,Fresh Brinjal,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+100,Mushroom,Vegetables,home_style,fresh_mushroom,Fresh Mushroom,33.2,1.8,7.0,0.2,2.8,2.4,30.0,280.0,40.0,1.2,14.0
+100,Mushroom,Vegetables,hotel_style,fresh_mushroom,Fresh Mushroom,41.3,1.8,7.4,0.3,2.8,2.6,30.0,280.0,40.0,1.2,14.0
+101,Apple,Fruits,home_style,fresh_apple,Fresh Apple,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+101,Apple,Fruits,hotel_style,fresh_apple,Fresh Apple,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+102,Banana,Fruits,home_style,fresh_banana,Fresh Banana,49.4,0.6,13.5,0.2,2.4,10.5,2.0,358.0,18.0,0.4,18.0
+102,Banana,Fruits,hotel_style,fresh_banana,Fresh Banana,61.4,0.6,14.2,0.3,2.4,11.1,2.0,358.0,18.0,0.4,18.0
+103,Mango,Fruits,home_style,fresh_mango,Fresh Mango,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+103,Mango,Fruits,hotel_style,fresh_mango,Fresh Mango,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+104,Orange,Fruits,home_style,fresh_orange,Fresh Orange,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,53.0
+104,Orange,Fruits,hotel_style,fresh_orange,Fresh Orange,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,53.0
+105,Papaya,Fruits,home_style,fresh_papaya,Fresh Papaya,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+105,Papaya,Fruits,hotel_style,fresh_papaya,Fresh Papaya,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+106,Pineapple,Fruits,home_style,fresh_pineapple,Fresh Pineapple,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+106,Pineapple,Fruits,hotel_style,fresh_pineapple,Fresh Pineapple,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+107,Watermelon,Fruits,home_style,fresh_watermelon,Fresh Watermelon,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+107,Watermelon,Fruits,hotel_style,fresh_watermelon,Fresh Watermelon,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+108,Muskmelon,Fruits,home_style,fresh_muskmelon,Fresh Muskmelon,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+108,Muskmelon,Fruits,hotel_style,fresh_muskmelon,Fresh Muskmelon,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+109,Guava,Fruits,home_style,fresh_guava,Fresh Guava,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,228.0
+109,Guava,Fruits,hotel_style,fresh_guava,Fresh Guava,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,228.0
+110,Grapes,Fruits,home_style,fresh_grapes,Fresh Grapes,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+110,Grapes,Fruits,hotel_style,fresh_grapes,Fresh Grapes,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+111,Pomegranate,Fruits,home_style,fresh_pomegranate,Fresh Pomegranate,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+111,Pomegranate,Fruits,hotel_style,fresh_pomegranate,Fresh Pomegranate,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+112,Kiwi,Fruits,home_style,fresh_kiwi,Fresh Kiwi,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+112,Kiwi,Fruits,hotel_style,fresh_kiwi,Fresh Kiwi,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+113,Dragon fruit,Fruits,home_style,fresh_dragon_fruit,Fresh Dragon Fruit,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+113,Dragon fruit,Fruits,hotel_style,fresh_dragon_fruit,Fresh Dragon Fruit,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+114,Strawberry,Fruits,home_style,fresh_strawberry,Fresh Strawberry,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+114,Strawberry,Fruits,hotel_style,fresh_strawberry,Fresh Strawberry,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+115,Blueberry,Fruits,home_style,fresh_blueberry,Fresh Blueberry,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+115,Blueberry,Fruits,hotel_style,fresh_blueberry,Fresh Blueberry,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+116,Avocado,Fruits,home_style,fresh_avocado,Fresh Avocado,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+116,Avocado,Fruits,hotel_style,fresh_avocado,Fresh Avocado,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+117,Jackfruit,Fruits,home_style,fresh_jackfruit,Fresh Jackfruit,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+117,Jackfruit,Fruits,hotel_style,fresh_jackfruit,Fresh Jackfruit,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+118,Dates,Fruits,home_style,fresh_dates,Fresh Dates,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+118,Dates,Fruits,hotel_style,fresh_dates,Fresh Dates,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+119,Fig,Fruits,home_style,fresh_fig,Fresh Fig,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+119,Fig,Fruits,hotel_style,fresh_fig,Fresh Fig,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+120,Sapota,Fruits,home_style,fresh_sapota,Fresh Sapota,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+120,Sapota,Fruits,hotel_style,fresh_sapota,Fresh Sapota,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+121,Custard apple,Fruits,home_style,fresh_custard_apple,Fresh Custard Apple,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+121,Custard apple,Fruits,hotel_style,fresh_custard_apple,Fresh Custard Apple,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+122,Coconut,Fruits,home_style,fresh_coconut,Fresh Coconut,49.4,0.6,13.5,0.2,2.4,10.5,2.0,220.0,18.0,0.4,18.0
+122,Coconut,Fruits,hotel_style,fresh_coconut,Fresh Coconut,61.4,0.6,14.2,0.3,2.4,11.1,2.0,220.0,18.0,0.4,18.0
+123,Mixed fruit salad,Salads,home_style,mixed_fruit_salad,Mixed Fruit Salad,142.5,5.0,22.0,3.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+123,Mixed fruit salad,Salads,hotel_style,mixed_fruit_salad,Mixed Fruit Salad,177.0,5.0,23.1,5.4,2.0,0.5,120.0,150.0,25.0,1.0,2.0
+124,Almonds,Nuts,home_style,whole_almonds,Whole Almonds,550.0,21.2,21.6,42.4,12.5,4.2,5.0,680.0,160.0,4.5,2.0
+124,Almonds,Nuts,hotel_style,whole_almonds,Whole Almonds,683.2,21.2,22.7,67.4,12.5,4.2,5.0,680.0,160.0,4.5,2.0
+125,Cashews,Nuts,home_style,whole_cashews,Whole Cashews,525.4,18.2,30.2,37.2,3.3,4.2,5.0,680.0,160.0,4.5,2.0
+125,Cashews,Nuts,hotel_style,whole_cashews,Whole Cashews,652.5,18.2,31.7,59.1,3.3,4.2,5.0,680.0,160.0,4.5,2.0
+126,Walnuts,Nuts,home_style,shelled_walnuts,Shelled Walnuts,621.3,15.2,13.7,55.4,6.7,4.2,5.0,680.0,160.0,4.5,2.0
+126,Walnuts,Nuts,hotel_style,shelled_walnuts,Shelled Walnuts,771.7,15.2,14.4,88.0,6.7,4.2,5.0,680.0,160.0,4.5,2.0
+127,Pistachios,Nuts,home_style,pistachio_nuts,Pistachio Nuts,533.9,20.2,27.5,38.5,10.6,4.2,5.0,680.0,160.0,4.5,2.0
+127,Pistachios,Nuts,hotel_style,pistachio_nuts,Pistachio Nuts,663.2,20.2,28.9,61.2,10.6,4.2,5.0,680.0,160.0,4.5,2.0
+128,Peanuts,Nuts,home_style,roasted_peanuts,Roasted Peanuts,538.6,25.8,16.1,41.8,8.5,4.2,5.0,680.0,160.0,4.5,2.0
+128,Peanuts,Nuts,hotel_style,roasted_peanuts,Roasted Peanuts,669.1,25.8,16.9,66.4,8.5,4.2,5.0,680.0,160.0,4.5,2.0
+129,Hazelnuts,Nuts,home_style,hazelnuts,Hazelnuts,596.6,15.0,16.7,51.7,9.7,4.2,5.0,680.0,160.0,4.5,2.0
+129,Hazelnuts,Nuts,hotel_style,hazelnuts,Hazelnuts,741.0,15.0,17.5,82.1,9.7,4.2,5.0,680.0,160.0,4.5,2.0
+130,Brazil nuts,Nuts,home_style,brazil_nuts,Brazil Nuts,626.0,14.3,12.3,57.0,7.5,4.2,5.0,680.0,160.0,4.5,2.0
+130,Brazil nuts,Nuts,hotel_style,brazil_nuts,Brazil Nuts,777.6,14.3,12.9,90.6,7.5,4.2,5.0,680.0,160.0,4.5,2.0
+131,Macadamia nuts,Nuts,home_style,macadamia_nuts,Macadamia Nuts,682.1,7.9,13.8,64.4,8.6,4.2,5.0,680.0,160.0,4.5,2.0
+131,Macadamia nuts,Nuts,hotel_style,macadamia_nuts,Macadamia Nuts,847.2,7.9,14.5,102.3,8.6,4.2,5.0,680.0,160.0,4.5,2.0
+132,Pecans,Nuts,home_style,pecan_nuts,Pecan Nuts,656.4,9.2,13.9,61.2,9.6,4.2,5.0,680.0,160.0,4.5,2.0
+132,Pecans,Nuts,hotel_style,pecan_nuts,Pecan Nuts,815.4,9.2,14.6,97.2,9.6,4.2,5.0,680.0,160.0,4.5,2.0
+133,Chia seeds,Seeds,home_style,whole_chia_seeds,Whole Chia Seeds,461.7,16.5,42.1,26.1,34.4,4.2,5.0,680.0,631.0,4.5,2.0
+133,Chia seeds,Seeds,hotel_style,whole_chia_seeds,Whole Chia Seeds,573.5,16.5,44.2,41.4,34.4,4.2,5.0,680.0,631.0,4.5,2.0
+134,Flax seeds,Seeds,home_style,whole_flax_seeds,Whole Flax Seeds,507.3,18.3,28.9,35.9,27.3,4.2,5.0,680.0,160.0,4.5,2.0
+134,Flax seeds,Seeds,hotel_style,whole_flax_seeds,Whole Flax Seeds,630.1,18.3,30.3,57.0,27.3,4.2,5.0,680.0,160.0,4.5,2.0
+135,Pumpkin seeds,Seeds,home_style,pepita_pumpkin_seeds,Pepita Pumpkin Seeds,531.0,30.2,10.7,41.7,6.0,4.2,5.0,680.0,160.0,4.5,2.0
+135,Pumpkin seeds,Seeds,hotel_style,pepita_pumpkin_seeds,Pepita Pumpkin Seeds,659.6,30.2,11.2,66.3,6.0,4.2,5.0,680.0,160.0,4.5,2.0
+136,Sunflower seeds,Seeds,home_style,hulled_sunflower_seeds,Hulled Sunflower Seeds,554.8,20.8,20.0,43.8,8.6,4.2,5.0,680.0,160.0,4.5,2.0
+136,Sunflower seeds,Seeds,hotel_style,hulled_sunflower_seeds,Hulled Sunflower Seeds,689.1,20.8,21.0,69.5,8.6,4.2,5.0,680.0,160.0,4.5,2.0
+137,Sesame seeds,Seeds,home_style,sesame_seeds,Sesame Seeds,544.4,17.7,23.4,42.2,11.8,4.2,5.0,680.0,160.0,4.5,2.0
+137,Sesame seeds,Seeds,hotel_style,sesame_seeds,Sesame Seeds,676.1,17.7,24.6,67.1,11.8,4.2,5.0,680.0,160.0,4.5,2.0
+138,Watermelon seeds,Seeds,home_style,dried_watermelon_seeds,Dried Watermelon Seeds,529.1,28.3,15.3,40.3,5.0,4.2,5.0,680.0,160.0,4.5,2.0
+138,Watermelon seeds,Seeds,hotel_style,dried_watermelon_seeds,Dried Watermelon Seeds,657.3,28.3,16.1,64.0,5.0,4.2,5.0,680.0,160.0,4.5,2.0
+139,Melon seeds,Seeds,home_style,melon_seeds_magaz,Melon Seeds Magaz,522.5,26.0,18.0,39.1,6.0,4.2,5.0,680.0,160.0,4.5,2.0
+139,Melon seeds,Seeds,hotel_style,melon_seeds_magaz,Melon Seeds Magaz,649.0,26.0,18.9,62.1,6.0,4.2,5.0,680.0,160.0,4.5,2.0
+140,Hemp seeds,Seeds,home_style,hulled_hemp_hearts,Hulled Hemp Hearts,525.4,31.6,8.7,41.5,4.0,4.2,5.0,680.0,160.0,4.5,2.0
+140,Hemp seeds,Seeds,hotel_style,hulled_hemp_hearts,Hulled Hemp Hearts,652.5,31.6,9.1,65.9,4.0,4.2,5.0,680.0,160.0,4.5,2.0
+141,Basil seeds,Seeds,home_style,sabja_sweet_basil_seeds,Sabja Sweet Basil Seeds,427.5,14.8,43.0,21.2,37.0,4.2,5.0,680.0,160.0,4.5,2.0
+141,Basil seeds,Seeds,hotel_style,sabja_sweet_basil_seeds,Sabja Sweet Basil Seeds,531.0,14.8,45.1,33.8,37.0,4.2,5.0,680.0,160.0,4.5,2.0
+142,Poppy seeds,Seeds,home_style,khus_khus_poppy_seeds,Khus Khus Poppy Seeds,498.8,18.0,28.1,35.4,19.5,4.2,5.0,680.0,160.0,4.5,2.0
+142,Poppy seeds,Seeds,hotel_style,khus_khus_poppy_seeds,Khus Khus Poppy Seeds,619.5,18.0,29.5,56.2,19.5,4.2,5.0,680.0,160.0,4.5,2.0
+143,Milk,Drinks & Beverages,home_style,whole_cow_milk,Whole Cow Milk,58.9,3.2,4.8,3.1,0.0,4.3,50.0,160.0,130.0,1.0,2.0
+143,Milk,Drinks & Beverages,hotel_style,whole_cow_milk,Whole Cow Milk,73.2,3.2,5.0,4.9,0.0,4.5,50.0,160.0,130.0,1.0,2.0
+144,Curd,Dairy Products,home_style,fermented_milk_cultures,Fermented Milk Cultures,57.0,4.0,4.5,2.7,0.0,4.0,50.0,160.0,150.0,1.0,2.0
+144,Curd,Dairy Products,hotel_style,fermented_milk_cultures,Fermented Milk Cultures,70.8,4.0,4.7,4.3,0.0,4.2,50.0,160.0,150.0,1.0,2.0
+145,Paneer,Dairy Products,home_style,coagulated_milk_curd,Coagulated Milk Curd,275.5,18.0,4.0,18.7,0.0,0.5,280.0,150.0,480.0,1.0,2.0
+145,Paneer,Dairy Products,hotel_style,coagulated_milk_curd,Coagulated Milk Curd,342.2,18.0,4.2,29.7,0.0,0.5,280.0,150.0,480.0,1.0,2.0
+146,Cheese,Dairy Products,home_style,coagulated_milk_curd,Coagulated Milk Curd,275.5,18.0,4.0,18.7,0.0,0.5,280.0,150.0,480.0,1.0,2.0
+146,Cheese,Dairy Products,hotel_style,coagulated_milk_curd,Coagulated Milk Curd,342.2,18.0,4.2,29.7,0.0,0.5,280.0,150.0,480.0,1.0,2.0
+147,Butter,Dairy Products,home_style,clarified_butterfat,Clarified Butterfat,836.0,0.5,0.0,84.1,0.0,0.5,570.0,150.0,5.0,1.0,2.0
+147,Butter,Dairy Products,hotel_style,clarified_butterfat,Clarified Butterfat,1038.4,0.5,0.0,133.7,0.0,0.5,570.0,150.0,5.0,1.0,2.0
+148,Ghee,Dairy Products,home_style,clarified_butterfat,Clarified Butterfat,836.0,0.5,0.0,84.1,0.0,0.5,10.0,150.0,5.0,1.0,2.0
+148,Ghee,Dairy Products,hotel_style,clarified_butterfat,Clarified Butterfat,1038.4,0.5,0.0,133.7,0.0,0.5,10.0,150.0,5.0,1.0,2.0
+149,Oatmeal,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+149,Oatmeal,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+150,Cornflakes,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+150,Cornflakes,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+151,Muesli,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+151,Muesli,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+152,Granola,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+152,Granola,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+153,Peanut butter,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,570.0,150.0,5.0,1.0,2.0
+153,Peanut butter,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,570.0,150.0,5.0,1.0,2.0
+154,Boiled corn,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+154,Boiled corn,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+155,Popcorn,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+155,Popcorn,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+156,Samosa,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+156,Samosa,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+157,Vada,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+157,Vada,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+158,Bajji,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+158,Bajji,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+159,Bonda,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+159,Bonda,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+160,Murukku,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+160,Murukku,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+161,Biscuits,Breakfast & Snacks,home_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",266.0,6.0,42.0,9.3,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+161,Biscuits,Breakfast & Snacks,hotel_style,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",330.4,6.0,44.1,14.9,3.0,0.5,120.0,150.0,25.0,1.0,2.0
+162,Payasam,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+162,Payasam,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+163,Halwa,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+163,Halwa,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+164,Laddu,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+164,Laddu,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+165,Gulab jamun,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+165,Gulab jamun,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+166,Rasgulla,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+166,Rasgulla,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+167,Kheer,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+167,Kheer,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+168,Ice cream,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+168,Ice cream,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+169,Cake,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+169,Cake,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+170,Brownies,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+170,Brownies,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+171,Dark chocolate,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+171,Dark chocolate,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+172,Dates-based sweets,Desserts & Sweets,home_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",304.0,4.0,55.0,8.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+172,Dates-based sweets,Desserts & Sweets,hotel_style,milk_solid_or_flour;sugar;ghee;cardamom,"Milk Solid Or Flour, Sugar, Ghee, Cardamom",377.6,4.0,57.8,13.5,1.0,0.5,120.0,150.0,25.0,1.0,2.0
+173,Water,Drinks & Beverages,home_style,pure_water,Pure Water,0.0,0.0,0.0,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+173,Water,Drinks & Beverages,hotel_style,pure_water,Pure Water,0.0,0.0,0.0,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+174,Tender coconut water,Drinks & Beverages,home_style,tender_coconut_water,Tender Coconut Water,38.0,0.5,9.5,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+174,Tender coconut water,Drinks & Beverages,hotel_style,tender_coconut_water,Tender Coconut Water,47.2,0.5,10.0,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+175,Buttermilk,Drinks & Beverages,home_style,buttermilk,Buttermilk,38.0,0.5,9.5,0.1,0.0,0.5,570.0,150.0,5.0,1.0,2.0
+175,Buttermilk,Drinks & Beverages,hotel_style,buttermilk,Buttermilk,47.2,0.5,10.0,0.1,0.0,0.5,570.0,150.0,5.0,1.0,2.0
+176,Lassi,Drinks & Beverages,home_style,lassi,Lassi,38.0,0.5,9.5,0.1,0.0,8.6,50.0,160.0,150.0,1.0,2.0
+176,Lassi,Drinks & Beverages,hotel_style,lassi,Lassi,47.2,0.5,10.0,0.1,0.0,9.0,50.0,160.0,150.0,1.0,2.0
+177,Filter coffee,Drinks & Beverages,home_style,filter_coffee,Filter Coffee,38.0,0.5,9.5,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+177,Filter coffee,Drinks & Beverages,hotel_style,filter_coffee,Filter Coffee,47.2,0.5,10.0,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+178,Tea,Drinks & Beverages,home_style,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",1.9,0.2,0.3,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+178,Tea,Drinks & Beverages,hotel_style,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",2.4,0.2,0.3,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+179,Green tea,Drinks & Beverages,home_style,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",1.9,0.2,0.3,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+179,Green tea,Drinks & Beverages,hotel_style,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",2.4,0.2,0.3,0.0,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+180,Lemon juice,Drinks & Beverages,home_style,fresh_lemon_juice,Fresh Lemon Juice,42.8,0.7,10.5,0.2,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+180,Lemon juice,Drinks & Beverages,hotel_style,fresh_lemon_juice,Fresh Lemon Juice,53.1,0.7,11.0,0.3,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+181,Fresh fruit juices,Drinks & Beverages,home_style,fresh_fresh_fruit_juices,Fresh Fresh Fruit Juices,42.8,0.7,10.5,0.2,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+181,Fresh fruit juices,Drinks & Beverages,hotel_style,fresh_fresh_fruit_juices,Fresh Fresh Fruit Juices,53.1,0.7,11.0,0.3,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+182,Sugarcane juice,Drinks & Beverages,home_style,fresh_sugarcane_juice,Fresh Sugarcane Juice,42.8,0.7,10.5,0.2,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+182,Sugarcane juice,Drinks & Beverages,hotel_style,fresh_sugarcane_juice,Fresh Sugarcane Juice,53.1,0.7,11.0,0.3,0.4,0.5,120.0,150.0,25.0,1.0,2.0
+183,Soft drinks,Drinks & Beverages,home_style,soft_drinks,Soft Drinks,38.0,0.5,9.5,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+183,Soft drinks,Drinks & Beverages,hotel_style,soft_drinks,Soft Drinks,47.2,0.5,10.0,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+184,Energy drinks,Drinks & Beverages,home_style,energy_drinks,Energy Drinks,38.0,0.5,9.5,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+184,Energy drinks,Drinks & Beverages,hotel_style,energy_drinks,Energy Drinks,47.2,0.5,10.0,0.1,0.0,0.5,120.0,150.0,25.0,1.0,2.0
+185,Creatine,Gym & Sports Nutrition,home_style,creatine_monohydrate_powder,Creatine Monohydrate Powder,0.0,0.0,0.0,0.0,0.0,4.2,5.0,680.0,160.0,4.5,2.0
+185,Creatine,Gym & Sports Nutrition,hotel_style,creatine_monohydrate_powder,Creatine Monohydrate Powder,0.0,0.0,0.0,0.0,0.0,4.2,5.0,680.0,160.0,4.5,2.0
+186,Protein bars,Gym & Sports Nutrition,home_style,protein_blend;dates_or_maltitol;oats;almonds;cocoa,"Protein Blend, Dates Or Maltitol, Oats, Almonds, Cocoa",365.8,30.0,38.0,10.2,8.0,4.2,5.0,680.0,160.0,4.5,2.0
+186,Protein bars,Gym & Sports Nutrition,hotel_style,protein_blend;dates_or_maltitol;oats;almonds;cocoa,"Protein Blend, Dates Or Maltitol, Oats, Almonds, Cocoa",454.3,30.0,39.9,16.2,8.0,4.2,5.0,680.0,160.0,4.5,2.0
+187,Poori,Indian Breads,home_style,whole_wheat_flour;oil;salt;water,"Whole Wheat Flour, Oil, Salt, Water",281.2,6.9,40.2,9.8,3.6,0.8,189.0,135.0,18.0,1.9,0.0
+187,Poori,Indian Breads,hotel_style,whole_wheat_flour;oil;salt;water,"Whole Wheat Flour, Oil, Salt, Water",340.4,6.7,43.1,14.4,3.2,0.9,241.5,135.0,18.0,1.9,0.0
+188,Chutney,South Indian,home_style,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",175.8,4.3,10.8,11.9,4.7,2.3,288.0,210.0,28.0,1.4,4.5
+188,Chutney,South Indian,hotel_style,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",212.7,4.1,11.6,17.5,4.3,2.6,368.0,210.0,28.0,1.4,4.5
+189,Momos,Snacks & Street Food,home_style,maida_refined_flour;cabbage;carrot;onion;garlic;ginger;soy_sauce;black_pepper;oil;salt,"Maida Refined Flour, Cabbage, Carrot, Onion, Garlic, Ginger, Soy Sauce, Black Pepper, Oil, Salt",166.2,5.3,26.9,4.1,2.3,2.0,369.0,165.0,24.0,1.3,8.0
+189,Momos,Snacks & Street Food,hotel_style,maida_refined_flour;cabbage;carrot;onion;garlic;ginger;soy_sauce;black_pepper;oil;salt,"Maida Refined Flour, Cabbage, Carrot, Onion, Garlic, Ginger, Soy Sauce, Black Pepper, Oil, Salt",201.2,5.1,28.9,6.0,2.1,2.3,471.5,165.0,24.0,1.3,8.0
+190,Pani puri,Snacks & Street Food,home_style,roasted_semolina;maida_refined_flour;potato;boiled_chickpeas;tamarind;mint;coriander;green_chilli;cumin;salt,"Roasted Semolina, Maida Refined Flour, Potato, Boiled Chickpeas, Tamarind, Mint, Coriander, Green Chilli, Cumin, Salt",172.9,4.2,30.4,3.8,3.2,3.6,441.0,220.0,26.0,1.7,7.5
+190,Pani puri,Snacks & Street Food,hotel_style,roasted_semolina;maida_refined_flour;potato;boiled_chickpeas;tamarind;mint;coriander;green_chilli;cumin;salt,"Roasted Semolina, Maida Refined Flour, Potato, Boiled Chickpeas, Tamarind, Mint, Coriander, Green Chilli, Cumin, Salt",209.3,4.0,32.6,5.6,2.8,4.2,563.5,220.0,26.0,1.7,7.5
+191,Jalebi,Sweets & Desserts,home_style,maida_refined_flour;curd;sugar;ghee;cardamom;saffron;water,"Maida Refined Flour, Curd, Sugar, Ghee, Cardamom, Saffron, Water",359.1,2.7,60.8,11.5,0.6,39.9,40.5,55.0,22.0,0.9,0.0
+191,Jalebi,Sweets & Desserts,hotel_style,maida_refined_flour;curd;sugar;ghee;cardamom;saffron;water,"Maida Refined Flour, Curd, Sugar, Ghee, Cardamom, Saffron, Water",434.7,2.5,65.1,16.9,0.6,46.2,51.7,55.0,22.0,0.9,0.0
+192,Vada pav,Snacks & Street Food,home_style,bun;potato;gram_flour_besan;garlic;green_chilli;mustard_seeds;curry_leaves;turmeric;oil;salt,"Bun, Potato, Gram Flour Besan, Garlic, Green Chilli, Mustard Seeds, Curry Leaves, Turmeric, Oil, Salt",254.6,6.3,37.7,8.3,2.9,2.5,414.0,240.0,34.0,1.8,5.0
+192,Vada pav,Snacks & Street Food,hotel_style,bun;potato;gram_flour_besan;garlic;green_chilli;mustard_seeds;curry_leaves;turmeric;oil;salt,"Bun, Potato, Gram Flour Besan, Garlic, Green Chilli, Mustard Seeds, Curry Leaves, Turmeric, Oil, Salt",308.2,6.1,40.4,12.2,2.7,2.9,529.0,240.0,34.0,1.8,5.0
+193,Pav,Indian Breads,home_style,maida_refined_flour;yeast;milk;butter;sugar;salt;water,"Maida Refined Flour, Yeast, Milk, Butter, Sugar, Salt, Water",251.8,7.8,48.0,3.6,2.2,4.3,351.0,115.0,42.0,2.0,0.0
+193,Pav,Indian Breads,hotel_style,maida_refined_flour;yeast;milk;butter;sugar;salt;water,"Maida Refined Flour, Yeast, Milk, Butter, Sugar, Salt, Water",304.8,7.4,51.5,5.2,2.0,5.0,448.5,115.0,42.0,2.0,0.0
+194,Naan,Indian Breads,home_style,maida_refined_flour;curd;butter;yeast;garlic;milk;sugar;salt,"Maida Refined Flour, Curd, Butter, Yeast, Garlic, Milk, Sugar, Salt",275.5,8.6,47.0,5.8,2.3,3.2,369.0,130.0,58.0,2.1,0.5
+194,Naan,Indian Breads,hotel_style,maida_refined_flour;curd;butter;yeast;garlic;milk;sugar;salt,"Maida Refined Flour, Curd, Butter, Yeast, Garlic, Milk, Sugar, Salt",333.5,8.2,50.4,8.5,2.1,3.7,471.5,130.0,58.0,2.1,0.5
+195,Cutlet,Snacks & Street Food,home_style,potato;carrot;green_peas;beans;onion;bread_crumbs;garam_masala;ginger;coriander;oil;salt,"Potato, Carrot, Green Peas, Beans, Onion, Bread Crumbs, Garam Masala, Ginger, Coriander, Oil, Salt",220.4,5.5,28.4,9.0,3.8,2.7,342.0,270.0,28.0,1.6,9.0
+195,Cutlet,Snacks & Street Food,hotel_style,potato;carrot;green_peas;beans;onion;bread_crumbs;garam_masala;ginger;coriander;oil;salt,"Potato, Carrot, Green Peas, Beans, Onion, Bread Crumbs, Garam Masala, Ginger, Coriander, Oil, Salt",266.8,5.3,30.5,13.2,3.4,3.1,437.0,270.0,28.0,1.6,9.0
+196,Poha,Breakfast,home_style,flattened_rice_poha;onion;peanuts;mustard_seeds;curry_leaves;turmeric;green_chilli;lemon_juice;coriander;oil;salt,"Flattened Rice Poha, Onion, Peanuts, Mustard Seeds, Curry Leaves, Turmeric, Green Chilli, Lemon Juice, Coriander, Oil, Salt",150.1,3.6,26.9,3.3,2.2,1.3,252.0,145.0,20.0,2.4,6.0
+196,Poha,Breakfast,hotel_style,flattened_rice_poha;onion;peanuts;mustard_seeds;curry_leaves;turmeric;green_chilli;lemon_juice;coriander;oil;salt,"Flattened Rice Poha, Onion, Peanuts, Mustard Seeds, Curry Leaves, Turmeric, Green Chilli, Lemon Juice, Coriander, Oil, Salt",181.7,3.4,28.9,4.9,2.0,1.5,322.0,145.0,20.0,2.4,6.0
+197,Appalam,South Indian,home_style,urad_dal;rice_flour;asafoetida;oil;salt,"Urad Dal, Rice Flour, Asafoetida, Oil, Salt",352.4,18.9,45.0,10.6,6.0,1.2,850.0,420.0,70.0,3.5,0.0
+197,Appalam,South Indian,hotel_style,urad_dal;rice_flour;asafoetida;oil;salt,"Urad Dal, Rice Flour, Asafoetida, Oil, Salt",426.6,18.1,45.0,15.6,6.0,1.2,850.0,420.0,70.0,3.5,0.0
+198,Beetroot poriyal,South Indian,home_style,beetroot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Beetroot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",83.6,2.4,12.5,2.9,3.5,6.5,240.0,310.0,26.0,1.1,6.5
+198,Beetroot poriyal,South Indian,hotel_style,beetroot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Beetroot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",101.2,2.4,12.5,4.2,3.5,6.5,240.0,310.0,26.0,1.1,6.5
+199,Carrot poriyal,South Indian,home_style,carrot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Carrot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",80.8,1.9,11.8,3.0,3.4,4.8,230.0,295.0,34.0,0.7,5.5
+199,Carrot poriyal,South Indian,hotel_style,carrot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Carrot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",97.7,1.9,11.8,4.4,3.4,4.8,230.0,295.0,34.0,0.7,5.5
+200,Coconut chutney,South Indian,home_style,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",185.2,4.1,9.5,13.6,4.8,2.2,310.0,215.0,24.0,1.3,3.0
+200,Coconut chutney,South Indian,hotel_style,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",224.2,3.9,9.5,20.0,4.8,2.2,310.0,215.0,24.0,1.3,3.0
+201,Tomato chutney,South Indian,home_style,tomato;onion;dry_red_chilli;garlic;urad_dal;mustard_seeds;curry_leaves;oil;salt,"Tomato, Onion, Dry Red Chilli, Garlic, Urad Dal, Mustard Seeds, Curry Leaves, Oil, Salt",106.4,2.4,11.5,5.4,2.3,4.8,360.0,265.0,22.0,1.0,16.0
+201,Tomato chutney,South Indian,hotel_style,tomato;onion;dry_red_chilli;garlic;urad_dal;mustard_seeds;curry_leaves;oil;salt,"Tomato, Onion, Dry Red Chilli, Garlic, Urad Dal, Mustard Seeds, Curry Leaves, Oil, Salt",128.8,2.4,11.5,8.0,2.3,4.8,360.0,265.0,22.0,1.0,16.0
+202,Mint chutney,South Indian,home_style,mint;coriander;green_chilli;ginger;lemon_juice;cumin;salt,"Mint, Coriander, Green Chilli, Ginger, Lemon Juice, Cumin, Salt",58.9,2.7,9.2,1.2,4.2,1.5,290.0,340.0,85.0,3.2,22.0
+202,Mint chutney,South Indian,hotel_style,mint;coriander;green_chilli;ginger;lemon_juice;cumin;salt,"Mint, Coriander, Green Chilli, Ginger, Lemon Juice, Cumin, Salt",71.3,2.5,9.2,1.8,4.2,1.5,290.0,340.0,85.0,3.2,22.0
+203,Pickle,South Indian,home_style,raw_mango;sesame_oil;chilli_powder;mustard_seeds;fenugreek_seeds;garlic;asafoetida;turmeric;salt,"Raw Mango, Sesame Oil, Chilli Powder, Mustard Seeds, Fenugreek Seeds, Garlic, Asafoetida, Turmeric, Salt",178.6,2.2,11.2,12.6,2.6,3.8,1518.0,210.0,38.0,2.1,12.0
+203,Pickle,South Indian,hotel_style,raw_mango;sesame_oil;chilli_powder;mustard_seeds;fenugreek_seeds;garlic;asafoetida;turmeric;salt,"Raw Mango, Sesame Oil, Chilli Powder, Mustard Seeds, Fenugreek Seeds, Garlic, Asafoetida, Turmeric, Salt",216.2,2.2,12.0,18.5,2.6,3.8,1848.0,210.0,38.0,2.1,12.0
+204,Inji puli,South Indian,home_style,ginger;tamarind;jaggery;green_chilli;coconut_oil;curry_leaves;mustard_seeds;fenugreek_seeds;salt,"Ginger, Tamarind, Jaggery, Green Chilli, Coconut Oil, Curry Leaves, Mustard Seeds, Fenugreek Seeds, Salt",204.2,1.9,35.3,6.1,2.8,24.5,533.6,340.0,52.0,2.4,6.5
+204,Inji puli,South Indian,hotel_style,ginger;tamarind;jaggery;green_chilli;coconut_oil;curry_leaves;mustard_seeds;fenugreek_seeds;salt,"Ginger, Tamarind, Jaggery, Green Chilli, Coconut Oil, Curry Leaves, Mustard Seeds, Fenugreek Seeds, Salt",247.2,1.9,37.8,9.0,2.8,24.5,649.6,340.0,52.0,2.4,6.5
+205,Banana chips,South Indian,home_style,raw_banana;coconut_oil;turmeric;salt,"Raw Banana, Coconut Oil, Turmeric, Salt",493.0,2.3,57.2,26.9,4.9,1.8,294.4,536.0,18.0,1.3,7.0
+205,Banana chips,South Indian,hotel_style,raw_banana;coconut_oil;turmeric;salt,"Raw Banana, Coconut Oil, Turmeric, Salt",596.8,2.3,61.3,39.5,4.9,1.8,358.4,536.0,18.0,1.3,7.0
+206,Sharkara varatti,South Indian,home_style,raw_banana;jaggery;coconut_oil;rice_flour;ginger;cardamom;cumin,"Raw Banana, Jaggery, Coconut Oil, Rice Flour, Ginger, Cardamom, Cumin",444.6,2.1,67.1,17.7,3.6,26.0,78.2,440.0,34.0,2.2,4.5
+206,Sharkara varatti,South Indian,hotel_style,raw_banana;jaggery;coconut_oil;rice_flour;ginger;cardamom;cumin,"Raw Banana, Jaggery, Coconut Oil, Rice Flour, Ginger, Cardamom, Cumin",538.2,2.1,71.9,26.0,3.6,26.0,95.2,440.0,34.0,2.2,4.5
+207,Pachadi,South Indian,home_style,curd;cucumber;fresh_grated_coconut;pineapple;green_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Curd, Cucumber, Fresh Grated Coconut, Pineapple, Green Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",93.1,3.3,7.4,5.3,1.8,4.4,193.2,195.0,86.0,0.7,9.5
+207,Pachadi,South Indian,hotel_style,curd;cucumber;fresh_grated_coconut;pineapple;green_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Curd, Cucumber, Fresh Grated Coconut, Pineapple, Green Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",112.7,3.1,8.0,7.8,1.8,4.4,235.2,195.0,86.0,0.7,9.5
+208,Pulissery,South Indian,home_style,buttermilk;curd;ash_gourd;fresh_grated_coconut;green_chilli;cumin;turmeric;mustard_seeds;fenugreek_seeds;curry_leaves;coconut_oil;salt,"Buttermilk, Curd, Ash Gourd, Fresh Grated Coconut, Green Chilli, Cumin, Turmeric, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Coconut Oil, Salt",87.4,3.0,6.1,5.4,1.4,3.1,225.4,185.0,82.0,0.8,5.2
+208,Pulissery,South Indian,hotel_style,buttermilk;curd;ash_gourd;fresh_grated_coconut;green_chilli;cumin;turmeric;mustard_seeds;fenugreek_seeds;curry_leaves;coconut_oil;salt,"Buttermilk, Curd, Ash Gourd, Fresh Grated Coconut, Green Chilli, Cumin, Turmeric, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Coconut Oil, Salt",105.8,2.8,6.5,8.0,1.4,3.1,274.4,185.0,82.0,0.8,5.2
+209,Vathal kuzhambu,South Indian,home_style,tamarind;shallots;sun_dried_turkey_berry;sambar_powder;sesame_oil;jaggery;mustard_seeds;fenugreek_seeds;curry_leaves;asafoetida;salt,"Tamarind, Shallots, Sun Dried Turkey Berry, Sambar Powder, Sesame Oil, Jaggery, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Asafoetida, Salt",165.3,2.9,16.2,9.5,3.6,6.4,478.4,295.0,46.0,2.3,6.0
+209,Vathal kuzhambu,South Indian,hotel_style,tamarind;shallots;sun_dried_turkey_berry;sambar_powder;sesame_oil;jaggery;mustard_seeds;fenugreek_seeds;curry_leaves;asafoetida;salt,"Tamarind, Shallots, Sun Dried Turkey Berry, Sambar Powder, Sesame Oil, Jaggery, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Asafoetida, Salt",200.1,2.7,17.3,14.0,3.6,6.4,582.4,295.0,46.0,2.3,6.0
+210,Erissery,South Indian,home_style,pumpkin;cowpeas;fresh_grated_coconut;cumin;turmeric;dry_red_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Pumpkin, Cowpeas, Fresh Grated Coconut, Cumin, Turmeric, Dry Red Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",131.1,4.5,13.9,6.3,4.1,2.8,207.0,315.0,36.0,1.8,6.5
+210,Erissery,South Indian,hotel_style,pumpkin;cowpeas;fresh_grated_coconut;cumin;turmeric;dry_red_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Pumpkin, Cowpeas, Fresh Grated Coconut, Cumin, Turmeric, Dry Red Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",158.7,4.3,14.9,9.2,4.1,2.8,252.0,315.0,36.0,1.8,6.5
+211,Olan,South Indian,home_style,ash_gourd;cowpeas;coconut_milk;green_chilli;curry_leaves;coconut_oil;salt,"Ash Gourd, Cowpeas, Coconut Milk, Green Chilli, Curry Leaves, Coconut Oil, Salt",89.3,3.4,9.6,4.2,2.7,1.9,179.4,240.0,28.0,1.3,7.5
+211,Olan,South Indian,hotel_style,ash_gourd;cowpeas;coconut_milk;green_chilli;curry_leaves;coconut_oil;salt,"Ash Gourd, Cowpeas, Coconut Milk, Green Chilli, Curry Leaves, Coconut Oil, Salt",108.1,3.2,10.3,6.1,2.7,1.9,218.4,240.0,28.0,1.3,7.5
+212,Keerai poriyal,South Indian,home_style,spinach;amaranth_leaves;fresh_grated_coconut;garlic;urad_dal;mustard_seeds;dry_red_chilli;coconut_oil;salt,"Spinach, Amaranth Leaves, Fresh Grated Coconut, Garlic, Urad Dal, Mustard Seeds, Dry Red Chilli, Coconut Oil, Salt",81.7,3.9,6.3,4.3,3.6,0.9,197.8,420.0,138.0,3.4,24.0
+212,Keerai poriyal,South Indian,hotel_style,spinach;amaranth_leaves;fresh_grated_coconut;garlic;urad_dal;mustard_seeds;dry_red_chilli;coconut_oil;salt,"Spinach, Amaranth Leaves, Fresh Grated Coconut, Garlic, Urad Dal, Mustard Seeds, Dry Red Chilli, Coconut Oil, Salt",98.9,3.7,6.7,6.4,3.6,0.9,240.8,420.0,138.0,3.4,24.0
+213,Potato poriyal,South Indian,home_style,potato;onion;oil;urad_dal;mustard_seeds;turmeric;dry_red_chilli;curry_leaves;salt,"Potato, Onion, Oil, Urad Dal, Mustard Seeds, Turmeric, Dry Red Chilli, Curry Leaves, Salt",134.9,2.4,20.6,4.8,2.6,1.4,239.2,385.0,22.0,1.1,14.0
+213,Potato poriyal,South Indian,hotel_style,potato;onion;oil;urad_dal;mustard_seeds;turmeric;dry_red_chilli;curry_leaves;salt,"Potato, Onion, Oil, Urad Dal, Mustard Seeds, Turmeric, Dry Red Chilli, Curry Leaves, Salt",163.3,2.4,22.1,7.0,2.6,1.4,291.2,385.0,22.0,1.1,14.0
+214,Vazhakkai varuval,South Indian,home_style,raw_banana;oil;garlic;fennel;turmeric;dry_red_chilli;curry_leaves;salt,"Raw Banana, Oil, Garlic, Fennel, Turmeric, Dry Red Chilli, Curry Leaves, Salt",172.9,2.0,24.0,7.5,3.2,1.6,262.2,410.0,24.0,1.3,12.0
+214,Vazhakkai varuval,South Indian,hotel_style,raw_banana;oil;garlic;fennel;turmeric;dry_red_chilli;curry_leaves;salt,"Raw Banana, Oil, Garlic, Fennel, Turmeric, Dry Red Chilli, Curry Leaves, Salt",209.3,2.0,25.7,11.0,3.2,1.6,319.2,410.0,24.0,1.3,12.0
+215,Podi,South Indian,home_style,urad_dal;chana_dal;sesame_seeds;dry_red_chilli;sesame_oil;garlic;curry_leaves;asafoetida;salt,"Urad Dal, Chana Dal, Sesame Seeds, Dry Red Chilli, Sesame Oil, Garlic, Curry Leaves, Asafoetida, Salt",397.1,16.7,37.7,18.7,8.4,2.2,680.8,560.0,145.0,5.2,1.5
+215,Podi,South Indian,hotel_style,urad_dal;chana_dal;sesame_seeds;dry_red_chilli;sesame_oil;garlic;curry_leaves;asafoetida;salt,"Urad Dal, Chana Dal, Sesame Seeds, Dry Red Chilli, Sesame Oil, Garlic, Curry Leaves, Asafoetida, Salt",480.7,16.1,40.4,27.5,8.4,2.2,828.8,560.0,145.0,5.2,1.5
+216,Uttapam,South Indian,home_style,dosa_batter;onion;tomato;green_chilli;coriander;curry_leaves;oil;salt,"Dosa Batter, Onion, Tomato, Green Chilli, Coriander, Curry Leaves, Oil, Salt",174.8,4.7,29.9,4.1,2.1,2.4,266.8,185.0,34.0,1.7,7.5
+216,Uttapam,South Indian,hotel_style,dosa_batter;onion;tomato;green_chilli;coriander;curry_leaves;oil;salt,"Dosa Batter, Onion, Tomato, Green Chilli, Coriander, Curry Leaves, Oil, Salt",211.6,4.5,32.0,6.0,2.1,2.4,324.8,185.0,34.0,1.7,7.5
+217,Paniyaram,South Indian,home_style,dosa_batter;onion;chana_dal;urad_dal;mustard_seeds;green_chilli;curry_leaves;oil;salt,"Dosa Batter, Onion, Chana Dal, Urad Dal, Mustard Seeds, Green Chilli, Curry Leaves, Oil, Salt",193.8,5.2,30.4,5.4,2.0,1.5,285.2,165.0,36.0,1.8,3.0
+217,Paniyaram,South Indian,hotel_style,dosa_batter;onion;chana_dal;urad_dal;mustard_seeds;green_chilli;curry_leaves;oil;salt,"Dosa Batter, Onion, Chana Dal, Urad Dal, Mustard Seeds, Green Chilli, Curry Leaves, Oil, Salt",234.6,5.0,32.6,8.0,2.0,1.5,347.2,165.0,36.0,1.8,3.0
+218,Rava dosa,South Indian,home_style,roasted_semolina;rice_flour;maida_refined_flour;curd;onion;cumin;black_pepper;green_chilli;curry_leaves;ghee;oil;salt,"Roasted Semolina, Rice Flour, Maida Refined Flour, Curd, Onion, Cumin, Black Pepper, Green Chilli, Curry Leaves, Ghee, Oil, Salt",226.1,5.0,35.5,7.0,1.8,1.4,312.8,130.0,32.0,1.5,2.5
+218,Rava dosa,South Indian,hotel_style,roasted_semolina;rice_flour;maida_refined_flour;curd;onion;cumin;black_pepper;green_chilli;curry_leaves;ghee;oil;salt,"Roasted Semolina, Rice Flour, Maida Refined Flour, Curd, Onion, Cumin, Black Pepper, Green Chilli, Curry Leaves, Ghee, Oil, Salt",273.7,4.8,38.0,10.2,1.8,1.4,380.8,130.0,32.0,1.5,2.5
+219,Pesarattu,South Indian,home_style,green_moong_dal;raw_rice;onion;ginger;green_chilli;cumin;oil;salt,"Green Moong Dal, Raw Rice, Onion, Ginger, Green Chilli, Cumin, Oil, Salt",159.6,8.7,23.5,3.6,4.8,1.5,262.2,310.0,42.0,2.1,2.5
+219,Pesarattu,South Indian,hotel_style,green_moong_dal;raw_rice;onion;ginger;green_chilli;cumin;oil;salt,"Green Moong Dal, Raw Rice, Onion, Ginger, Green Chilli, Cumin, Oil, Salt",193.2,8.3,25.2,5.2,4.8,1.5,319.2,310.0,42.0,2.1,2.5
+220,Tamarind rice,South Indian,home_style,cooked_rice;tamarind;peanuts;sesame_oil;chana_dal;urad_dal;jaggery;mustard_seeds;dry_red_chilli;turmeric;fenugreek_seeds;asafoetida;curry_leaves;salt,"Cooked Rice, Tamarind, Peanuts, Sesame Oil, Chana Dal, Urad Dal, Jaggery, Mustard Seeds, Dry Red Chilli, Turmeric, Fenugreek Seeds, Asafoetida, Curry Leaves, Salt",207.1,4.5,33.8,5.8,2.3,2.6,331.2,175.0,36.0,1.9,1.8
+220,Tamarind rice,South Indian,hotel_style,cooked_rice;tamarind;peanuts;sesame_oil;chana_dal;urad_dal;jaggery;mustard_seeds;dry_red_chilli;turmeric;fenugreek_seeds;asafoetida;curry_leaves;salt,"Cooked Rice, Tamarind, Peanuts, Sesame Oil, Chana Dal, Urad Dal, Jaggery, Mustard Seeds, Dry Red Chilli, Turmeric, Fenugreek Seeds, Asafoetida, Curry Leaves, Salt",250.7,4.3,36.2,8.5,2.3,2.6,403.2,175.0,36.0,1.9,1.8
+221,Coconut rice,South Indian,home_style,cooked_rice;fresh_grated_coconut;coconut_oil;cashews;chana_dal;urad_dal;mustard_seeds;dry_red_chilli;green_chilli;curry_leaves;asafoetida;salt,"Cooked Rice, Fresh Grated Coconut, Coconut Oil, Cashews, Chana Dal, Urad Dal, Mustard Seeds, Dry Red Chilli, Green Chilli, Curry Leaves, Asafoetida, Salt",222.3,4.2,30.2,9.0,2.8,1.5,220.8,190.0,28.0,1.4,2.0
+221,Coconut rice,South Indian,hotel_style,cooked_rice;fresh_grated_coconut;coconut_oil;cashews;chana_dal;urad_dal;mustard_seeds;dry_red_chilli;green_chilli;curry_leaves;asafoetida;salt,"Cooked Rice, Fresh Grated Coconut, Coconut Oil, Cashews, Chana Dal, Urad Dal, Mustard Seeds, Dry Red Chilli, Green Chilli, Curry Leaves, Asafoetida, Salt",269.1,4.0,32.3,13.2,2.8,1.5,268.8,190.0,28.0,1.4,2.0
+222,Bisibelebath,South Indian,home_style,raw_rice;toor_dal;mixed_vegetables;tamarind;bisibelebath_masala;ghee;cashews;boondi;mustard_seeds;curry_leaves;salt,"Raw Rice, Toor Dal, Mixed Vegetables, Tamarind, Bisibelebath Masala, Ghee, Cashews, Boondi, Mustard Seeds, Curry Leaves, Salt",178.6,5.5,26.3,5.6,3.4,2.6,312.8,250.0,42.0,1.8,8.5
+222,Bisibelebath,South Indian,hotel_style,raw_rice;toor_dal;mixed_vegetables;tamarind;bisibelebath_masala;ghee;cashews;boondi;mustard_seeds;curry_leaves;salt,"Raw Rice, Toor Dal, Mixed Vegetables, Tamarind, Bisibelebath Masala, Ghee, Cashews, Boondi, Mustard Seeds, Curry Leaves, Salt",216.2,5.3,28.1,8.2,3.4,2.6,380.8,250.0,42.0,1.8,8.5
+223,Kothu parotta,South Indian,home_style,parotta;egg;onion;tomato;salna_gravy;ginger_garlic_paste;green_chilli;curry_leaves;oil;salt,"Parotta, Egg, Onion, Tomato, Salna Gravy, Ginger Garlic Paste, Green Chilli, Curry Leaves, Oil, Salt",248.9,8.0,30.8,9.9,2.2,2.1,423.2,185.0,38.0,1.9,5.5
+223,Kothu parotta,South Indian,hotel_style,parotta;egg;onion;tomato;salna_gravy;ginger_garlic_paste;green_chilli;curry_leaves;oil;salt,"Parotta, Egg, Onion, Tomato, Salna Gravy, Ginger Garlic Paste, Green Chilli, Curry Leaves, Oil, Salt",301.3,7.6,33.0,14.5,2.2,2.1,515.2,185.0,38.0,1.9,5.5
+224,Curd vada,South Indian,home_style,curd;urad_dal;boondi;ginger;green_chilli;coriander;curry_leaves;mustard_seeds;oil;salt,"Curd, Urad Dal, Boondi, Ginger, Green Chilli, Coriander, Curry Leaves, Mustard Seeds, Oil, Salt",169.1,7.0,17.8,7.3,2.4,4.1,303.6,215.0,108.0,1.6,3.0
+224,Curd vada,South Indian,hotel_style,curd;urad_dal;boondi;ginger;green_chilli;coriander;curry_leaves;mustard_seeds;oil;salt,"Curd, Urad Dal, Boondi, Ginger, Green Chilli, Coriander, Curry Leaves, Mustard Seeds, Oil, Salt",204.7,6.8,19.1,10.8,2.4,4.1,369.6,215.0,108.0,1.6,3.0
+225,Set dosa,South Indian,home_style,parboiled_rice;urad_dal;flattened_rice_poha;fenugreek_seeds;oil;salt,"Parboiled Rice, Urad Dal, Flattened Rice Poha, Fenugreek Seeds, Oil, Salt",165.3,4.6,30.6,2.9,1.5,0.9,230.0,145.0,32.0,1.7,0.5
+225,Set dosa,South Indian,hotel_style,parboiled_rice;urad_dal;flattened_rice_poha;fenugreek_seeds;oil;salt,"Parboiled Rice, Urad Dal, Flattened Rice Poha, Fenugreek Seeds, Oil, Salt",200.1,4.4,32.8,4.2,1.5,0.9,280.0,145.0,32.0,1.7,0.5
+226,Mirchi bajji,South Indian,home_style,green_chilli;besan;rice_flour;oil;ajwain;turmeric;asafoetida;salt,"Green Chilli, Besan, Rice Flour, Oil, Ajwain, Turmeric, Asafoetida, Salt",254.6,6.5,24.0,13.8,4.1,2.2,349.6,290.0,34.0,2.1,28.0
+226,Mirchi bajji,South Indian,hotel_style,green_chilli;besan;rice_flour;oil;ajwain;turmeric;asafoetida;salt,"Green Chilli, Besan, Rice Flour, Oil, Ajwain, Turmeric, Asafoetida, Salt",308.2,6.3,25.7,20.2,4.1,2.2,425.6,290.0,34.0,2.1,28.0
+227,Punugulu,South Indian,home_style,dosa_batter;rice_flour;onion;green_chilli;cumin;curry_leaves;oil;salt,"Dosa Batter, Rice Flour, Onion, Green Chilli, Cumin, Curry Leaves, Oil, Salt",250.8,5.3,32.7,10.3,1.9,1.1,308.2,150.0,28.0,1.5,2.0
+227,Punugulu,South Indian,hotel_style,dosa_batter;rice_flour;onion;green_chilli;cumin;curry_leaves;oil;salt,"Dosa Batter, Rice Flour, Onion, Green Chilli, Cumin, Curry Leaves, Oil, Salt",303.6,5.1,35.1,15.1,1.9,1.1,375.2,150.0,28.0,1.5,2.0
+228,Pappu,South Indian,home_style,toor_dal;tomato;spinach;tamarind;garlic;ghee;mustard_seeds;cumin;dry_red_chilli;turmeric;curry_leaves;salt,"Toor Dal, Tomato, Spinach, Tamarind, Garlic, Ghee, Mustard Seeds, Cumin, Dry Red Chilli, Turmeric, Curry Leaves, Salt",121.6,6.9,17.2,2.9,4.4,2.2,220.8,325.0,54.0,2.5,11.0
+228,Pappu,South Indian,hotel_style,toor_dal;tomato;spinach;tamarind;garlic;ghee;mustard_seeds;cumin;dry_red_chilli;turmeric;curry_leaves;salt,"Toor Dal, Tomato, Spinach, Tamarind, Garlic, Ghee, Mustard Seeds, Cumin, Dry Red Chilli, Turmeric, Curry Leaves, Salt",147.2,6.7,18.5,4.2,4.4,2.2,268.8,325.0,54.0,2.5,11.0
+229,Rava kesari,South Indian,home_style,roasted_semolina;sugar;water;ghee;cashews;raisins;cardamom;saffron,"Roasted Semolina, Sugar, Water, Ghee, Cashews, Raisins, Cardamom, Saffron",305.9,4.1,48.5,10.4,1.1,28.5,32.2,82.0,18.0,0.9,0.0
+229,Rava kesari,South Indian,hotel_style,roasted_semolina;sugar;water;ghee;cashews;raisins;cardamom;saffron,"Roasted Semolina, Sugar, Water, Ghee, Cashews, Raisins, Cardamom, Saffron",370.3,3.9,52.0,15.2,1.1,28.5,39.2,82.0,18.0,0.9,0.0
+230,Mysore pak,South Indian,home_style,besan;sugar;ghee;water;cardamom,"Besan, Sugar, Ghee, Water, Cardamom",452.2,6.3,45.9,25.0,2.8,36.0,23.0,195.0,24.0,1.8,0.0
+230,Mysore pak,South Indian,hotel_style,besan;sugar;ghee;water;cardamom,"Besan, Sugar, Ghee, Water, Cardamom",547.4,6.1,49.1,36.8,2.8,36.0,28.0,195.0,24.0,1.8,0.0
+231,Unniyappam,South Indian,home_style,raw_rice;banana;jaggery;fresh_grated_coconut;ghee;coconut_oil;sesame_seeds;cardamom,"Raw Rice, Banana, Jaggery, Fresh Grated Coconut, Ghee, Coconut Oil, Sesame Seeds, Cardamom",290.7,3.5,47.2,9.7,2.2,22.0,41.4,210.0,32.0,1.9,2.5
+231,Unniyappam,South Indian,hotel_style,raw_rice;banana;jaggery;fresh_grated_coconut;ghee;coconut_oil;sesame_seeds;cardamom,"Raw Rice, Banana, Jaggery, Fresh Grated Coconut, Ghee, Coconut Oil, Sesame Seeds, Cardamom",351.9,3.3,50.6,14.2,2.2,22.0,50.4,210.0,32.0,1.9,2.5
+232,Kozhukattai,South Indian,home_style,rice_flour;fresh_grated_coconut;jaggery;water;ghee;cardamom;salt,"Rice Flour, Fresh Grated Coconut, Jaggery, Water, Ghee, Cardamom, Salt",229.9,3.3,42.1,5.8,2.6,16.5,101.2,145.0,28.0,1.5,0.5
+232,Kozhukattai,South Indian,hotel_style,rice_flour;fresh_grated_coconut;jaggery;water;ghee;cardamom;salt,"Rice Flour, Fresh Grated Coconut, Jaggery, Water, Ghee, Cardamom, Salt",278.3,3.1,45.1,8.5,2.6,16.5,123.2,145.0,28.0,1.5,0.5

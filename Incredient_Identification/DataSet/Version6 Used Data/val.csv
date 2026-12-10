@@ -1,0 +1,234 @@
+food_id,food_name,category,recipe_type,ingredients_tokens,ingredients_display,calories_kcal,protein_g,carbohydrates_g,fat_g,fiber_g,sugar_g,sodium_mg,potassium_mg,calcium_mg,iron_mg,vitamin_c_mg
+0,Idli,South Indian,healthy_choice,parboiled_rice;urad_dal;fenugreek_seeds;salt,"Parboiled Rice, Urad Dal, Fenugreek Seeds, Salt",106.6,4.6,23.8,0.3,1.5,0.6,168.0,140.0,30.0,1.6,2.0
+1,Dosa,South Indian,healthy_choice,raw_rice;urad_dal;oil;salt,"Raw Rice, Urad Dal, Oil, Salt",137.8,4.5,24.6,2.4,1.4,0.6,168.0,140.0,30.0,1.6,2.0
+2,Masala dosa,South Indian,healthy_choice,dosa_batter;potato;onion;mustard_seeds;green_chilli;turmeric;oil,"Dosa Batter, Potato, Onion, Mustard Seeds, Green Chilli, Turmeric, Oil",180.4,5.5,28.9,4.7,3.0,0.6,168.0,140.0,30.0,1.6,2.0
+3,Ragi dosa,South Indian,healthy_choice,finger_millet_flour;rice_flour;curd;cumin;green_chilli;oil,"Finger Millet Flour, Rice Flour, Curd, Cumin, Green Chilli, Oil",127.1,4.8,25.5,1.4,4.8,0.6,168.0,140.0,344.0,3.9,2.0
+4,Ragi koozh,South Indian,healthy_choice,ragi_flour;broken_raw_rice;shallots;salt,"Ragi Flour, Broken Raw Rice, Shallots, Salt",90.2,3.2,18.7,0.7,4.0,0.6,168.0,140.0,344.0,3.9,2.0
+5,Pongal,South Indian,healthy_choice,raw_rice;yellow_moong_dal;ghee;black_pepper;cumin;ginger;cashews;curry_leaves,"Raw Rice, Yellow Moong Dal, Ghee, Black Pepper, Cumin, Ginger, Cashews, Curry Leaves",159.9,6.0,26.3,3.8,2.2,0.6,168.0,140.0,30.0,1.6,2.0
+6,Upma,South Indian,healthy_choice,roasted_semolina;mustard_seeds;urad_dal;ginger;green_chilli;curry_leaves;vegetables;oil,"Roasted Semolina, Mustard Seeds, Urad Dal, Ginger, Green Chilli, Curry Leaves, Vegetables, Oil",139.4,4.7,23.8,2.9,2.5,0.6,168.0,140.0,30.0,1.6,2.0
+7,Appam,South Indian,healthy_choice,raw_rice;coconut_milk;yeast;salt,"Raw Rice, Coconut Milk, Yeast, Salt",131.2,3.2,27.2,1.5,1.5,0.6,168.0,140.0,30.0,1.6,2.0
+8,Puttu,South Indian,healthy_choice,coarse_rice_flour;fresh_grated_coconut;water;salt,"Coarse Rice Flour, Fresh Grated Coconut, Water, Salt",147.6,4.1,32.3,1.0,3.1,0.6,168.0,140.0,30.0,1.6,2.0
+9,Idiyappam,South Indian,healthy_choice,roasted_rice_flour;water;salt;grated_coconut,"Roasted Rice Flour, Water, Salt, Grated Coconut",114.8,2.9,26.3,0.3,1.2,0.6,168.0,140.0,30.0,1.6,2.0
+10,Adai,South Indian,healthy_choice,raw_rice;toor_dal;chana_dal;urad_dal;dry_red_chilli;asafoetida;oil,"Raw Rice, Toor Dal, Chana Dal, Urad Dal, Dry Red Chilli, Asafoetida, Oil",172.2,9.8,28.9,2.9,5.6,0.6,168.0,140.0,30.0,1.6,2.0
+11,Chapati,South Indian,healthy_choice,whole_wheat_flour;water;salt;oil,"Whole Wheat Flour, Water, Salt, Oil",213.2,9.4,44.2,1.3,8.8,0.6,168.0,140.0,30.0,1.6,2.0
+12,Parotta,South Indian,healthy_choice,maida_refined_flour;oil;salt;water,"Maida Refined Flour, Oil, Salt, Water",266.5,7.8,40.8,7.8,2.2,0.6,168.0,140.0,30.0,1.6,2.0
+13,Rice,South Indian,healthy_choice,boiled_white_rice;water,"Boiled White Rice, Water",106.6,3.1,23.8,0.2,0.5,0.6,168.0,140.0,30.0,1.6,2.0
+14,Lemon rice,South Indian,healthy_choice,cooked_rice;fresh_lemon_juice;peanuts;mustard_seeds;turmeric;curry_leaves;oil,"Cooked Rice, Fresh Lemon Juice, Peanuts, Mustard Seeds, Turmeric, Curry Leaves, Oil",151.7,3.7,27.2,3.2,1.5,0.6,168.0,140.0,30.0,1.6,2.0
+15,Curd rice,South Indian,healthy_choice,cooked_rice;fresh_curd;milk;mustard_seeds;green_chilli;ginger;pomegranate;oil,"Cooked Rice, Fresh Curd, Milk, Mustard Seeds, Green Chilli, Ginger, Pomegranate, Oil",135.3,5.2,20.4,3.6,1.0,10.8,35.0,160.0,150.0,1.0,2.0
+16,Tomato rice,South Indian,healthy_choice,cooked_rice;ripe_tomatoes;onion;garlic;sambar_powder;spices;oil,"Cooked Rice, Ripe Tomatoes, Onion, Garlic, Sambar Powder, Spices, Oil",143.5,3.9,25.5,3.1,2.0,0.6,168.0,140.0,30.0,1.6,2.0
+17,Sambar rice,South Indian,healthy_choice,cooked_rice;toor_dal;mixed_vegetables;tamarind;sambar_powder;ghee,"Cooked Rice, Toor Dal, Mixed Vegetables, Tamarind, Sambar Powder, Ghee",131.2,5.5,24.6,2.1,3.5,1.2,126.0,380.0,55.0,3.2,2.0
+18,Rasam rice,South Indian,healthy_choice,cooked_rice;tomato_rasam;black_pepper;cumin;garlic;ghee,"Cooked Rice, Tomato Rasam, Black Pepper, Cumin, Garlic, Ghee",114.8,3.7,22.9,1.3,1.8,0.6,168.0,140.0,30.0,1.6,2.0
+19,Pulao,South Indian,healthy_choice,basmati_rice;mixed_vegetables;onion;whole_spices;ghee;mint,"Basmati Rice, Mixed Vegetables, Onion, Whole Spices, Ghee, Mint",155.8,4.8,28.1,3.2,2.8,0.6,168.0,140.0,30.0,1.6,2.0
+20,Kichadi,South Indian,healthy_choice,rice;moong_dal;cumin;black_pepper;ginger;ghee,"Rice, Moong Dal, Cumin, Black Pepper, Ginger, Ghee",123.0,5.8,22.1,1.8,2.5,0.6,168.0,140.0,30.0,1.6,2.0
+21,Sambar,Vegetarian Curries & Sides,healthy_choice,toor_dal;shallots;drumstick;tomato;tamarind;sambar_powder;oil,"Toor Dal, Shallots, Drumstick, Tomato, Tamarind, Sambar Powder, Oil",77.9,4.4,12.3,1.6,4.0,2.5,21.0,280.0,40.0,1.2,14.0
+22,Rasam,Vegetarian Curries & Sides,healthy_choice,tomato;tamarind_water;crushed_black_pepper;cumin;garlic;coriander;ghee,"Tomato, Tamarind Water, Crushed Black Pepper, Cumin, Garlic, Coriander, Ghee",36.9,1.4,6.0,0.8,1.0,1.2,21.0,280.0,40.0,1.2,14.0
+23,Dal,Vegetarian Curries & Sides,healthy_choice,yellow_lentils;tomato;onion;garlic;turmeric;cumin;ghee,"Yellow Lentils, Tomato, Onion, Garlic, Turmeric, Cumin, Ghee",98.4,7.5,14.4,2.0,4.4,3.0,21.0,280.0,40.0,1.2,14.0
+24,Kootu,Vegetarian Curries & Sides,healthy_choice,chana_dal;cabbage;chow_chow;coconut_paste;cumin;curry_leaves,"Chana Dal, Cabbage, Chow Chow, Coconut Paste, Cumin, Curry Leaves",86.1,5.2,12.8,2.0,4.8,2.6,21.0,280.0,40.0,1.2,14.0
+25,Poriyal,Vegetarian Curries & Sides,healthy_choice,beans;carrot;grated_coconut;mustard_seeds;urad_dal;curry_leaves;oil,"Beans, Carrot, Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Oil",69.7,2.8,10.2,2.0,4.4,2.1,21.0,280.0,40.0,1.2,14.0
+26,Avial,Vegetarian Curries & Sides,healthy_choice,raw_banana;carrot;drumstick;yam;coconut_curd_paste;coconut_oil;curry_leaves,"Raw Banana, Carrot, Drumstick, Yam, Coconut Curd Paste, Coconut Oil, Curry Leaves",94.3,3.2,11.9,3.4,4.8,2.5,21.0,280.0,40.0,1.2,14.0
+27,Kurma,Vegetarian Curries & Sides,healthy_choice,mixed_vegetables;coconut_cashew_paste;poppy_seeds;onion;garlic;spices;oil,"Mixed Vegetables, Coconut Cashew Paste, Poppy Seeds, Onion, Garlic, Spices, Oil",114.8,4.0,13.6,4.5,4.0,2.8,21.0,280.0,40.0,1.2,14.0
+28,Paneer butter masala,Vegetarian Curries & Sides,healthy_choice,paneer_cottage_cheese;cream;tomato_puree;cashew_paste;kasuri_methi;spices,"Paneer Cottage Cheese, Cream, Tomato Puree, Cashew Paste, Kasuri Methi, Spices",196.8,10.9,10.2,11.4,2.2,0.2,399.0,150.0,5.0,1.0,2.0
+29,Palak paneer,Vegetarian Curries & Sides,healthy_choice,fresh_spinach;paneer;garlic;onion;green_chilli;cream;ghee,"Fresh Spinach, Paneer, Garlic, Onion, Green Chilli, Cream, Ghee",151.7,10.3,6.8,8.5,3.5,0.2,196.0,150.0,480.0,1.0,2.0
+30,Chana masala,Vegetarian Curries & Sides,healthy_choice,boiled_chickpeas;onion;tomato_puree;ginger_garlic;chana_masala_spice;oil,"Boiled Chickpeas, Onion, Tomato Puree, Ginger Garlic, Chana Masala Spice, Oil",131.2,8.3,18.7,3.1,6.9,3.9,21.0,280.0,40.0,1.2,14.0
+31,Rajma,Vegetarian Curries & Sides,healthy_choice,red_kidney_beans;onion_tomato_gravy;ginger_garlic;coriander;spices;oil,"Red Kidney Beans, Onion Tomato Gravy, Ginger Garlic, Coriander, Spices, Oil",127.1,8.6,19.6,2.5,7.5,4.0,21.0,280.0,40.0,1.2,14.0
+32,Vegetable curry,Vegetarian Curries & Sides,healthy_choice,mixed_vegetables;onion;tomato;curry_powder;coriander;oil,"Mixed Vegetables, Onion, Tomato, Curry Powder, Coriander, Oil",90.2,3.4,12.8,2.9,3.8,2.6,21.0,280.0,40.0,1.2,14.0
+33,Mushroom curry,Vegetarian Curries & Sides,healthy_choice,button_mushrooms;onion;tomato;garlic;coconut_milk;spices;oil,"Button Mushrooms, Onion, Tomato, Garlic, Coconut Milk, Spices, Oil",77.9,4.4,7.6,3.2,2.5,1.6,21.0,280.0,40.0,1.2,14.0
+34,Vegetable pulao,Vegetarian Curries & Sides,healthy_choice,basmati_rice;carrot;peas;french_beans;whole_garam_masala;ghee,"Basmati Rice, Carrot, Peas, French Beans, Whole Garam Masala, Ghee",151.7,4.4,27.2,3.1,2.8,5.6,21.0,280.0,40.0,1.2,14.0
+35,Vegetable fried rice,Vegetarian Curries & Sides,healthy_choice,cooked_rice;cabbage;carrot;spring_onion;soy_sauce;pepper;oil,"Cooked Rice, Cabbage, Carrot, Spring Onion, Soy Sauce, Pepper, Oil",155.8,4.0,28.9,2.9,2.2,6.0,21.0,280.0,40.0,1.2,14.0
+36,Mixed vegetable salad,Salads,healthy_choice,mixed_vegetable_salad,Mixed Vegetable Salad,123.0,5.8,18.7,2.6,2.5,0.2,84.0,150.0,25.0,1.0,2.0
+37,Mixed sprouts,Sprouts & Legumes,healthy_choice,boiled_mixed_sprouts,Boiled Mixed Sprouts,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+38,Chickpea salad,Salads,healthy_choice,chickpea_salad,Chickpea Salad,123.0,5.8,18.7,2.6,2.5,0.2,84.0,150.0,25.0,1.0,2.0
+39,Protein salad,Salads,healthy_choice,protein_salad,Protein Salad,123.0,5.8,18.7,2.6,2.5,0.2,84.0,150.0,25.0,1.0,2.0
+40,Black chana,Sprouts & Legumes,healthy_choice,boiled_black_chana,Boiled Black Chana,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+41,Horse gram,Sprouts & Legumes,healthy_choice,boiled_horse_gram,Boiled Horse Gram,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+42,Boiled chickpeas,Sprouts & Legumes,healthy_choice,boiled_boiled_chickpeas,Boiled Boiled Chickpeas,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+43,Kidney beans,Sprouts & Legumes,healthy_choice,boiled_kidney_beans,Boiled Kidney Beans,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+44,Lentils,Sprouts & Legumes,healthy_choice,boiled_lentils,Boiled Lentils,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+45,Soybeans,Sprouts & Legumes,healthy_choice,boiled_soybeans,Boiled Soybeans,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+46,Green peas,Sprouts & Legumes,healthy_choice,boiled_green_peas,Boiled Green Peas,114.8,10.9,18.7,0.8,8.1,1.2,126.0,380.0,55.0,3.2,2.0
+47,Sundal,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,1.2,126.0,380.0,55.0,3.2,2.0
+48,Chicken curry,Non-Vegetarian,healthy_choice,chicken_pieces;onion;tomato;ginger_garlic;curry_powder;coriander;oil,"Chicken Pieces, Onion, Tomato, Ginger Garlic, Curry Powder, Coriander, Oil",143.5,19.0,4.2,6.5,1.5,0.2,154.0,280.0,25.0,1.3,2.0
+49,Chicken 65,Non-Vegetarian,healthy_choice,boneless_chicken;curd;kashmiri_chilli;corn_flour;ginger_garlic;curry_leaves;oil,"Boneless Chicken, Curd, Kashmiri Chilli, Corn Flour, Ginger Garlic, Curry Leaves, Oil",213.2,25.3,7.6,9.8,1.0,0.2,154.0,280.0,25.0,1.3,2.0
+50,Chicken fry,Non-Vegetarian,healthy_choice,chicken;shallots;black_pepper;garlic;curry_leaves;oil,"Chicken, Shallots, Black Pepper, Garlic, Curry Leaves, Oil",205.0,24.1,5.1,10.4,0.6,0.2,154.0,280.0,25.0,1.3,2.0
+51,Chicken biryani,Non-Vegetarian,healthy_choice,basmati_rice;chicken;yogurt;fried_onions;biryani_masala;mint;ghee,"Basmati Rice, Chicken, Yogurt, Fried Onions, Biryani Masala, Mint, Ghee",176.3,16.7,20.4,4.4,1.5,0.2,154.0,280.0,25.0,1.3,2.0
+52,Tandoori chicken,Non-Vegetarian,healthy_choice,chicken_leg_breast;hung_curd;lemon_juice;tandoori_spices;mustard_oil,"Chicken Leg Breast, Hung Curd, Lemon Juice, Tandoori Spices, Mustard Oil",159.9,27.6,2.5,6.2,0.6,0.2,154.0,280.0,25.0,1.3,2.0
+53,Chicken tikka,Non-Vegetarian,healthy_choice,boneless_chicken_cubes;yogurt;garlic;kashmiri_mirch;lemon,"Boneless Chicken Cubes, Yogurt, Garlic, Kashmiri Mirch, Lemon",151.7,27.0,3.0,5.5,0.5,0.2,154.0,280.0,25.0,1.3,2.0
+54,Grilled chicken,Non-Vegetarian,healthy_choice,chicken_breast;olive_oil;black_pepper;herbs;lemon_juice;salt,"Chicken Breast, Olive Oil, Black Pepper, Herbs, Lemon Juice, Salt",135.3,32.2,0.0,3.6,0.0,0.2,154.0,280.0,25.0,1.3,2.0
+55,Chicken kebab,Non-Vegetarian,healthy_choice,minced_chicken;onion;egg;green_chilli;garam_masala;coriander,"Minced Chicken, Onion, Egg, Green Chilli, Garam Masala, Coriander",168.1,25.3,4.2,7.2,0.8,0.2,154.0,280.0,25.0,1.3,2.0
+56,Burger,Fast Foods & International,healthy_choice,bun;patty;lettuce;onion;tomato;sauce,"Bun, Patty, Lettuce, Onion, Tomato, Sauce",213.2,13.8,23.8,7.5,2.0,2.2,336.0,210.0,85.0,1.8,2.0
+57,Pizza,Fast Foods & International,healthy_choice,flour_crust;pizza_sauce;mozzarella_cheese;olive_oil;herbs,"Flour Crust, Pizza Sauce, Mozzarella Cheese, Olive Oil, Herbs",217.3,12.6,27.2,6.5,2.5,2.2,336.0,210.0,85.0,1.8,2.0
+58,Mutton curry,Non-Vegetarian,healthy_choice,mutton_goat_meat;onion;tomato;ginger_garlic;spices;oil,"Mutton Goat Meat, Onion, Tomato, Ginger Garlic, Spices, Oil",188.6,20.7,3.8,10.1,1.2,0.2,154.0,280.0,25.0,2.4,2.0
+59,Mutton biryani,Non-Vegetarian,healthy_choice,seeraga_samba_rice;tender_mutton;ghee;curd;spices;mint;coriander,"Seeraga Samba Rice, Tender Mutton, Ghee, Curd, Spices, Mint, Coriander",200.9,15.5,21.2,6.8,1.4,0.2,154.0,280.0,25.0,2.4,2.0
+60,Fish curry,Non-Vegetarian,healthy_choice,fresh_fish;tamarind_extract;shallots;tomato;fenugreek;curry_powder;oil,"Fresh Fish, Tamarind Extract, Shallots, Tomato, Fenugreek, Curry Powder, Oil",114.8,17.2,3.4,4.5,1.0,0.2,154.0,280.0,25.0,1.2,2.0
+61,Fish fry,Non-Vegetarian,healthy_choice,fish_slice;red_chilli_paste;lemon_juice;turmeric;rice_flour;oil,"Fish Slice, Red Chilli Paste, Lemon Juice, Turmeric, Rice Flour, Oil",184.5,22.4,4.7,9.1,0.6,0.2,154.0,280.0,25.0,1.2,2.0
+62,Grilled fish,Non-Vegetarian,healthy_choice,fish_fillet;olive_oil;lemon;garlic;herbs;black_pepper,"Fish Fillet, Olive Oil, Lemon, Garlic, Herbs, Black Pepper",123.0,25.3,0.4,4.2,0.0,0.2,154.0,280.0,25.0,1.2,2.0
+63,Prawn masala,Non-Vegetarian,healthy_choice,prawns;onion;tomato;ginger_garlic;curry_powder;fennel;oil,"Prawns, Onion, Tomato, Ginger Garlic, Curry Powder, Fennel, Oil",127.1,20.1,4.2,4.9,1.2,0.2,154.0,280.0,25.0,1.2,2.0
+64,Prawn fry,Non-Vegetarian,healthy_choice,prawns;kashmiri_chilli;pepper;curry_leaves;coconut_oil,"Prawns, Kashmiri Chilli, Pepper, Curry Leaves, Coconut Oil",172.2,23.0,5.1,7.8,0.6,0.2,154.0,280.0,25.0,1.2,2.0
+65,Crab curry,Non-Vegetarian,healthy_choice,crab;shallots;coconut_paste;fennel;garlic;curry_powder;oil,"Crab, Shallots, Coconut Paste, Fennel, Garlic, Curry Powder, Oil",106.6,18.4,3.6,3.6,1.0,0.2,154.0,280.0,25.0,1.2,2.0
+66,Egg boiled,Non-Vegetarian,healthy_choice,whole_hen_egg;water,"Whole Hen Egg, Water",127.1,14.5,0.9,6.9,0.0,0.4,98.0,138.0,56.0,1.75,0.0
+67,Egg omelette,Non-Vegetarian,healthy_choice,eggs;onion;green_chilli;black_pepper;salt;oil,"Eggs, Onion, Green Chilli, Black Pepper, Salt, Oil",151.7,13.8,2.1,9.1,0.5,0.4,98.0,138.0,56.0,1.75,0.0
+68,Egg bhurji,Non-Vegetarian,healthy_choice,eggs;onion;tomato;green_chilli;coriander,"Eggs, Onion, Tomato, Green Chilli, Coriander",155.8,13.6,3.2,9.2,0.8,0.4,98.0,138.0,56.0,1.75,0.0
+69,Egg dosa,Non-Vegetarian,healthy_choice,dosa_batter;whole_egg;pepper_powder;oil,"Dosa Batter, Whole Egg, Pepper Powder, Oil",159.9,8.6,20.4,5.1,1.2,0.4,98.0,138.0,56.0,1.75,0.0
+70,Sandwich,Fast Foods & International,healthy_choice,bread_slices;cucumber;tomato;chutney,"Bread Slices, Cucumber, Tomato, Chutney",172.2,8.0,25.5,4.5,2.5,2.2,336.0,210.0,85.0,1.8,2.0
+71,Wraps,Fast Foods & International,healthy_choice,tortilla_flatbread;filling;sauce;greens,"Tortilla Flatbread, Filling, Sauce, Greens",180.4,9.2,25.5,5.2,3.1,2.2,336.0,210.0,85.0,1.8,2.0
+72,Shawarma,Fast Foods & International,healthy_choice,pita_flatbread;marinated_meat;tahini_garlic_sauce;pickles,"Pita Flatbread, Marinated Meat, Tahini Garlic Sauce, Pickles",196.8,16.1,18.7,7.2,1.9,2.2,336.0,210.0,85.0,1.8,2.0
+73,Tacos,Fast Foods & International,healthy_choice,corn_tortilla;seasoned_filling;lettuce;cheese;salsa,"Corn Tortilla, Seasoned Filling, Lettuce, Cheese, Salsa",172.2,10.9,17.8,6.5,3.0,2.2,336.0,210.0,85.0,1.8,2.0
+74,Pasta,Fast Foods & International,healthy_choice,durum_wheat_pasta;tomato_sauce;garlic;herbs;olive_oil,"Durum Wheat Pasta, Tomato Sauce, Garlic, Herbs, Olive Oil",131.2,6.3,23.8,2.0,2.2,2.2,336.0,210.0,85.0,1.8,2.0
+75,Macaroni,Fast Foods & International,healthy_choice,macaroni_elbows;cheese_sauce;milk,"Macaroni Elbows, Cheese Sauce, Milk",143.5,6.9,24.6,2.6,1.9,2.2,336.0,210.0,85.0,1.8,2.0
+76,Noodles,Fast Foods & International,healthy_choice,wheat_noodles;shredded_veggies;soy_sauce;chilli_oil,"Wheat Noodles, Shredded Veggies, Soy Sauce, Chilli Oil",147.6,5.2,27.2,2.6,1.9,2.2,336.0,210.0,85.0,1.8,2.0
+77,Fried rice,Fast Foods & International,healthy_choice,steamed_rice;egg_or_vegetables;soy_sauce;scallions;oil,"Steamed Rice, Egg Or Vegetables, Soy Sauce, Scallions, Oil",159.9,4.6,28.9,3.2,1.8,2.2,336.0,210.0,85.0,1.8,2.0
+78,French fries,Fast Foods & International,healthy_choice,potato_strips;vegetable_oil;salt,"Potato Strips, Vegetable Oil, Salt",254.2,3.9,34.9,9.8,4.8,2.2,336.0,210.0,85.0,1.8,2.0
+79,Nachos,Fast Foods & International,healthy_choice,corn_tortilla_chips;melted_cheese;jalapenos;salsa,"Corn Tortilla Chips, Melted Cheese, Jalapenos, Salsa",250.1,5.8,32.3,9.8,3.8,2.2,336.0,210.0,85.0,1.8,2.0
+80,Hot dogs,Fast Foods & International,healthy_choice,hot_dog_bun;frankfurter_sausage;mustard;ketchup,"Hot Dog Bun, Frankfurter Sausage, Mustard, Ketchup",221.4,11.5,20.4,9.8,1.2,2.2,336.0,210.0,85.0,1.8,2.0
+81,Carrot,Vegetables,healthy_choice,fresh_carrot,Fresh Carrot,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+82,Beetroot,Vegetables,healthy_choice,fresh_beetroot,Fresh Beetroot,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+83,Cucumber,Vegetables,healthy_choice,fresh_cucumber,Fresh Cucumber,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+84,Tomato,Vegetables,healthy_choice,fresh_tomato,Fresh Tomato,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+85,Onion,Vegetables,healthy_choice,fresh_onion,Fresh Onion,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+86,Potato,Vegetables,healthy_choice,fresh_potato,Fresh Potato,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+87,Sweet potato,Vegetables,healthy_choice,fresh_sweet_potato,Fresh Sweet Potato,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+88,Broccoli,Vegetables,healthy_choice,fresh_broccoli,Fresh Broccoli,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,89.0
+89,Cauliflower,Vegetables,healthy_choice,fresh_cauliflower,Fresh Cauliflower,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+90,Spinach,Vegetables,healthy_choice,fresh_spinach,Fresh Spinach,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,99.0,2.71,14.0
+91,Amaranth leaves,Vegetables,healthy_choice,fresh_amaranth_leaves,Fresh Amaranth Leaves,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+92,Cabbage,Vegetables,healthy_choice,fresh_cabbage,Fresh Cabbage,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,48.0
+93,Beans,Vegetables,healthy_choice,fresh_beans,Fresh Beans,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+94,Capsicum,Vegetables,healthy_choice,fresh_capsicum,Fresh Capsicum,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+95,Pumpkin,Vegetables,healthy_choice,fresh_pumpkin,Fresh Pumpkin,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+96,Bottle gourd,Vegetables,healthy_choice,fresh_bottle_gourd,Fresh Bottle Gourd,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+97,Bitter gourd,Vegetables,healthy_choice,fresh_bitter_gourd,Fresh Bitter Gourd,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+98,Drumstick,Vegetables,healthy_choice,fresh_drumstick,Fresh Drumstick,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+99,Brinjal,Vegetables,healthy_choice,fresh_brinjal,Fresh Brinjal,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+100,Mushroom,Vegetables,healthy_choice,fresh_mushroom,Fresh Mushroom,28.7,2.1,6.0,0.1,3.5,1.2,21.0,280.0,40.0,1.2,14.0
+101,Apple,Fruits,healthy_choice,fresh_apple,Fresh Apple,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+102,Banana,Fruits,healthy_choice,fresh_banana,Fresh Banana,42.6,0.7,11.5,0.1,3.0,5.2,1.4,358.0,18.0,0.4,18.0
+103,Mango,Fruits,healthy_choice,fresh_mango,Fresh Mango,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+104,Orange,Fruits,healthy_choice,fresh_orange,Fresh Orange,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,53.0
+105,Papaya,Fruits,healthy_choice,fresh_papaya,Fresh Papaya,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+106,Pineapple,Fruits,healthy_choice,fresh_pineapple,Fresh Pineapple,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+107,Watermelon,Fruits,healthy_choice,fresh_watermelon,Fresh Watermelon,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+108,Muskmelon,Fruits,healthy_choice,fresh_muskmelon,Fresh Muskmelon,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+109,Guava,Fruits,healthy_choice,fresh_guava,Fresh Guava,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,228.0
+110,Grapes,Fruits,healthy_choice,fresh_grapes,Fresh Grapes,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+111,Pomegranate,Fruits,healthy_choice,fresh_pomegranate,Fresh Pomegranate,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+112,Kiwi,Fruits,healthy_choice,fresh_kiwi,Fresh Kiwi,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+113,Dragon fruit,Fruits,healthy_choice,fresh_dragon_fruit,Fresh Dragon Fruit,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+114,Strawberry,Fruits,healthy_choice,fresh_strawberry,Fresh Strawberry,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+115,Blueberry,Fruits,healthy_choice,fresh_blueberry,Fresh Blueberry,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+116,Avocado,Fruits,healthy_choice,fresh_avocado,Fresh Avocado,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+117,Jackfruit,Fruits,healthy_choice,fresh_jackfruit,Fresh Jackfruit,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+118,Dates,Fruits,healthy_choice,fresh_dates,Fresh Dates,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+119,Fig,Fruits,healthy_choice,fresh_fig,Fresh Fig,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+120,Sapota,Fruits,healthy_choice,fresh_sapota,Fresh Sapota,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+121,Custard apple,Fruits,healthy_choice,fresh_custard_apple,Fresh Custard Apple,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+122,Coconut,Fruits,healthy_choice,fresh_coconut,Fresh Coconut,42.6,0.7,11.5,0.1,3.0,5.2,1.4,220.0,18.0,0.4,18.0
+123,Mixed fruit salad,Salads,healthy_choice,mixed_fruit_salad,Mixed Fruit Salad,123.0,5.8,18.7,2.6,2.5,0.2,84.0,150.0,25.0,1.0,2.0
+124,Almonds,Nuts,healthy_choice,whole_almonds,Whole Almonds,474.8,24.4,18.4,32.4,15.6,2.1,3.5,680.0,160.0,4.5,2.0
+125,Cashews,Nuts,healthy_choice,whole_cashews,Whole Cashews,453.5,20.9,25.7,28.5,4.1,2.1,3.5,680.0,160.0,4.5,2.0
+126,Walnuts,Nuts,healthy_choice,shelled_walnuts,Shelled Walnuts,536.3,17.5,11.6,42.4,8.4,2.1,3.5,680.0,160.0,4.5,2.0
+127,Pistachios,Nuts,healthy_choice,pistachio_nuts,Pistachio Nuts,460.8,23.2,23.4,29.4,13.2,2.1,3.5,680.0,160.0,4.5,2.0
+128,Peanuts,Nuts,healthy_choice,roasted_peanuts,Roasted Peanuts,464.9,29.7,13.7,32.0,10.6,2.1,3.5,680.0,160.0,4.5,2.0
+129,Hazelnuts,Nuts,healthy_choice,hazelnuts,Hazelnuts,515.0,17.2,14.2,39.5,12.1,2.1,3.5,680.0,160.0,4.5,2.0
+130,Brazil nuts,Nuts,healthy_choice,brazil_nuts,Brazil Nuts,540.4,16.4,10.5,43.6,9.4,2.1,3.5,680.0,160.0,4.5,2.0
+131,Macadamia nuts,Nuts,healthy_choice,macadamia_nuts,Macadamia Nuts,588.8,9.1,11.7,49.3,10.8,2.1,3.5,680.0,160.0,4.5,2.0
+132,Pecans,Nuts,healthy_choice,pecan_nuts,Pecan Nuts,566.6,10.6,11.8,46.8,12.0,2.1,3.5,680.0,160.0,4.5,2.0
+133,Chia seeds,Seeds,healthy_choice,whole_chia_seeds,Whole Chia Seeds,398.5,19.0,35.8,20.0,43.0,2.1,3.5,680.0,631.0,4.5,2.0
+134,Flax seeds,Seeds,healthy_choice,whole_flax_seeds,Whole Flax Seeds,437.9,21.0,24.6,27.4,34.1,2.1,3.5,680.0,160.0,4.5,2.0
+135,Pumpkin seeds,Seeds,healthy_choice,pepita_pumpkin_seeds,Pepita Pumpkin Seeds,458.4,34.7,9.1,31.9,7.5,2.1,3.5,680.0,160.0,4.5,2.0
+136,Sunflower seeds,Seeds,healthy_choice,hulled_sunflower_seeds,Hulled Sunflower Seeds,478.9,23.9,17.0,33.5,10.8,2.1,3.5,680.0,160.0,4.5,2.0
+137,Sesame seeds,Seeds,healthy_choice,sesame_seeds,Sesame Seeds,469.9,20.4,19.9,32.3,14.8,2.1,3.5,680.0,160.0,4.5,2.0
+138,Watermelon seeds,Seeds,healthy_choice,dried_watermelon_seeds,Dried Watermelon Seeds,456.7,32.5,13.0,30.8,6.2,2.1,3.5,680.0,160.0,4.5,2.0
+139,Melon seeds,Seeds,healthy_choice,melon_seeds_magaz,Melon Seeds Magaz,451.0,29.9,15.3,29.9,7.5,2.1,3.5,680.0,160.0,4.5,2.0
+140,Hemp seeds,Seeds,healthy_choice,hulled_hemp_hearts,Hulled Hemp Hearts,453.5,36.3,7.4,31.7,5.0,2.1,3.5,680.0,160.0,4.5,2.0
+141,Basil seeds,Seeds,healthy_choice,sabja_sweet_basil_seeds,Sabja Sweet Basil Seeds,369.0,17.0,36.5,16.2,46.2,2.1,3.5,680.0,160.0,4.5,2.0
+142,Poppy seeds,Seeds,healthy_choice,khus_khus_poppy_seeds,Khus Khus Poppy Seeds,430.5,20.7,23.9,27.0,24.4,2.1,3.5,680.0,160.0,4.5,2.0
+143,Milk,Drinks & Beverages,healthy_choice,whole_cow_milk,Whole Cow Milk,50.8,3.7,4.1,2.3,0.0,2.1,35.0,160.0,130.0,1.0,2.0
+144,Curd,Dairy Products,healthy_choice,fermented_milk_cultures,Fermented Milk Cultures,49.2,4.6,3.8,2.1,0.0,2.0,35.0,160.0,150.0,1.0,2.0
+145,Paneer,Dairy Products,healthy_choice,coagulated_milk_curd,Coagulated Milk Curd,237.8,20.7,3.4,14.3,0.0,0.2,196.0,150.0,480.0,1.0,2.0
+146,Cheese,Dairy Products,healthy_choice,coagulated_milk_curd,Coagulated Milk Curd,237.8,20.7,3.4,14.3,0.0,0.2,196.0,150.0,480.0,1.0,2.0
+147,Butter,Dairy Products,healthy_choice,clarified_butterfat,Clarified Butterfat,721.6,0.6,0.0,64.4,0.0,0.2,399.0,150.0,5.0,1.0,2.0
+148,Ghee,Dairy Products,healthy_choice,clarified_butterfat,Clarified Butterfat,721.6,0.6,0.0,64.4,0.0,0.2,7.0,150.0,5.0,1.0,2.0
+149,Oatmeal,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+150,Cornflakes,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+151,Muesli,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+152,Granola,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+153,Peanut butter,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,399.0,150.0,5.0,1.0,2.0
+154,Boiled corn,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+155,Popcorn,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+156,Samosa,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+157,Vada,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+158,Bajji,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+159,Bonda,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+160,Murukku,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+161,Biscuits,Breakfast & Snacks,healthy_choice,gram_flour_or_cereal;spices;oil,"Gram Flour Or Cereal, Spices, Oil",229.6,6.9,35.7,7.2,3.8,0.2,84.0,150.0,25.0,1.0,2.0
+162,Payasam,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+163,Halwa,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+164,Laddu,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+165,Gulab jamun,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+166,Rasgulla,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+167,Kheer,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+168,Ice cream,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+169,Cake,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+170,Brownies,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+171,Dark chocolate,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+172,Dates-based sweets,Desserts & Sweets,healthy_choice,milk_solid_or_flour;ghee;cardamom,"Milk Solid Or Flour, Ghee, Cardamom",262.4,4.6,46.8,6.5,1.2,0.2,84.0,150.0,25.0,1.0,2.0
+173,Water,Drinks & Beverages,healthy_choice,pure_water,Pure Water,0.0,0.0,0.0,0.0,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+174,Tender coconut water,Drinks & Beverages,healthy_choice,tender_coconut_water,Tender Coconut Water,32.8,0.6,8.1,0.1,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+175,Buttermilk,Drinks & Beverages,healthy_choice,buttermilk,Buttermilk,32.8,0.6,8.1,0.1,0.0,0.2,399.0,150.0,5.0,1.0,2.0
+176,Lassi,Drinks & Beverages,healthy_choice,lassi,Lassi,32.8,0.6,8.1,0.1,0.0,4.3,35.0,160.0,150.0,1.0,2.0
+177,Filter coffee,Drinks & Beverages,healthy_choice,filter_coffee,Filter Coffee,32.8,0.6,8.1,0.1,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+178,Tea,Drinks & Beverages,healthy_choice,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",1.6,0.2,0.3,0.0,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+179,Green tea,Drinks & Beverages,healthy_choice,brewed_tea_leaves;water,"Brewed Tea Leaves, Water",1.6,0.2,0.3,0.0,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+180,Lemon juice,Drinks & Beverages,healthy_choice,fresh_lemon_juice,Fresh Lemon Juice,36.9,0.8,8.9,0.1,0.5,0.2,84.0,150.0,25.0,1.0,2.0
+181,Fresh fruit juices,Drinks & Beverages,healthy_choice,fresh_fresh_fruit_juices,Fresh Fresh Fruit Juices,36.9,0.8,8.9,0.1,0.5,0.2,84.0,150.0,25.0,1.0,2.0
+182,Sugarcane juice,Drinks & Beverages,healthy_choice,fresh_sugarcane_juice,Fresh Sugarcane Juice,36.9,0.8,8.9,0.1,0.5,0.2,84.0,150.0,25.0,1.0,2.0
+183,Soft drinks,Drinks & Beverages,healthy_choice,soft_drinks,Soft Drinks,32.8,0.6,8.1,0.1,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+184,Energy drinks,Drinks & Beverages,healthy_choice,energy_drinks,Energy Drinks,32.8,0.6,8.1,0.1,0.0,0.2,84.0,150.0,25.0,1.0,2.0
+185,Creatine,Gym & Sports Nutrition,healthy_choice,creatine_monohydrate_powder,Creatine Monohydrate Powder,0.0,0.0,0.0,0.0,0.0,2.1,3.5,680.0,160.0,4.5,2.0
+186,Protein bars,Gym & Sports Nutrition,healthy_choice,protein_blend;dates_or_maltitol;oats;almonds;cocoa,"Protein Blend, Dates Or Maltitol, Oats, Almonds, Cocoa",315.7,34.5,32.3,7.8,10.0,2.1,3.5,680.0,160.0,4.5,2.0
+187,Poori,Indian Breads,healthy_choice,whole_wheat_flour;oil;salt;water,"Whole Wheat Flour, Oil, Salt, Water",251.6,7.6,36.9,8.0,4.1,0.6,157.5,135.0,18.0,1.9,0.0
+188,Chutney,South Indian,healthy_choice,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",157.2,4.7,9.9,9.8,5.4,1.8,240.0,210.0,28.0,1.4,4.5
+189,Momos,Snacks & Street Food,healthy_choice,maida_refined_flour;cabbage;carrot;onion;garlic;ginger;soy_sauce;black_pepper;oil;salt,"Maida Refined Flour, Cabbage, Carrot, Onion, Garlic, Ginger, Soy Sauce, Black Pepper, Oil, Salt",148.8,5.8,24.8,3.4,2.6,1.6,307.5,165.0,24.0,1.3,8.0
+190,Pani puri,Snacks & Street Food,healthy_choice,roasted_semolina;maida_refined_flour;potato;boiled_chickpeas;tamarind;mint;coriander;green_chilli;cumin;salt,"Roasted Semolina, Maida Refined Flour, Potato, Boiled Chickpeas, Tamarind, Mint, Coriander, Green Chilli, Cumin, Salt",154.7,4.6,27.9,3.1,3.6,2.8,367.5,220.0,26.0,1.7,7.5
+191,Jalebi,Sweets & Desserts,healthy_choice,maida_refined_flour;curd;sugar;ghee;cardamom;saffron;water,"Maida Refined Flour, Curd, Sugar, Ghee, Cardamom, Saffron, Water",321.3,2.9,55.8,9.4,0.7,31.5,33.8,55.0,22.0,0.9,0.0
+192,Vada pav,Snacks & Street Food,healthy_choice,bun;potato;gram_flour_besan;garlic;green_chilli;mustard_seeds;curry_leaves;turmeric;oil;salt,"Bun, Potato, Gram Flour Besan, Garlic, Green Chilli, Mustard Seeds, Curry Leaves, Turmeric, Oil, Salt",227.8,6.9,34.6,6.9,3.4,2.0,345.0,240.0,34.0,1.8,5.0
+193,Pav,Indian Breads,healthy_choice,maida_refined_flour;yeast;milk;butter;sugar;salt;water,"Maida Refined Flour, Yeast, Milk, Butter, Sugar, Salt, Water",225.2,8.5,44.1,2.9,2.5,3.4,292.5,115.0,42.0,2.0,0.0
+194,Naan,Indian Breads,healthy_choice,maida_refined_flour;curd;butter;yeast;garlic;milk;sugar;salt,"Maida Refined Flour, Curd, Butter, Yeast, Garlic, Milk, Sugar, Salt",246.5,9.4,43.2,4.8,2.6,2.5,307.5,130.0,58.0,2.1,0.5
+195,Cutlet,Snacks & Street Food,healthy_choice,potato;carrot;green_peas;beans;onion;bread_crumbs;garam_masala;ginger;coriander;oil;salt,"Potato, Carrot, Green Peas, Beans, Onion, Bread Crumbs, Garam Masala, Ginger, Coriander, Oil, Salt",197.2,6.0,26.1,7.4,4.3,2.1,285.0,270.0,28.0,1.6,9.0
+196,Poha,Breakfast,healthy_choice,flattened_rice_poha;onion;peanuts;mustard_seeds;curry_leaves;turmeric;green_chilli;lemon_juice;coriander;oil;salt,"Flattened Rice Poha, Onion, Peanuts, Mustard Seeds, Curry Leaves, Turmeric, Green Chilli, Lemon Juice, Coriander, Oil, Salt",134.3,3.9,24.8,2.7,2.5,1.0,210.0,145.0,20.0,2.4,6.0
+197,Appalam,South Indian,healthy_choice,urad_dal;rice_flour;asafoetida;oil;salt,"Urad Dal, Rice Flour, Asafoetida, Oil, Salt",315.3,20.4,45.0,8.8,6.0,1.2,850.0,420.0,70.0,3.5,0.0
+198,Beetroot poriyal,South Indian,healthy_choice,beetroot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Beetroot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",74.8,2.6,12.5,2.4,3.5,6.5,240.0,310.0,26.0,1.1,6.5
+199,Carrot poriyal,South Indian,healthy_choice,carrot;fresh_grated_coconut;mustard_seeds;urad_dal;curry_leaves;green_chilli;oil;salt,"Carrot, Fresh Grated Coconut, Mustard Seeds, Urad Dal, Curry Leaves, Green Chilli, Oil, Salt",72.2,2.1,11.8,2.4,3.4,4.8,230.0,295.0,34.0,0.7,5.5
+200,Coconut chutney,South Indian,healthy_choice,fresh_grated_coconut;chana_dal;green_chilli;ginger;curry_leaves;mustard_seeds;oil;salt,"Fresh Grated Coconut, Chana Dal, Green Chilli, Ginger, Curry Leaves, Mustard Seeds, Oil, Salt",165.8,4.4,9.5,11.2,4.8,2.2,310.0,215.0,24.0,1.3,3.0
+201,Tomato chutney,South Indian,healthy_choice,tomato;onion;dry_red_chilli;garlic;urad_dal;mustard_seeds;curry_leaves;oil;salt,"Tomato, Onion, Dry Red Chilli, Garlic, Urad Dal, Mustard Seeds, Curry Leaves, Oil, Salt",95.2,2.6,11.5,4.5,2.3,4.8,360.0,265.0,22.0,1.0,16.0
+202,Mint chutney,South Indian,healthy_choice,mint;coriander;green_chilli;ginger;lemon_juice;cumin;salt,"Mint, Coriander, Green Chilli, Ginger, Lemon Juice, Cumin, Salt",52.7,2.9,9.2,1.0,4.2,1.5,290.0,340.0,85.0,3.2,22.0
+203,Pickle,South Indian,healthy_choice,raw_mango;sesame_oil;chilli_powder;mustard_seeds;fenugreek_seeds;garlic;asafoetida;turmeric;salt,"Raw Mango, Sesame Oil, Chilli Powder, Mustard Seeds, Fenugreek Seeds, Garlic, Asafoetida, Turmeric, Salt",161.7,2.4,10.5,10.7,2.6,3.8,1287.0,210.0,38.0,2.1,12.0
+204,Inji puli,South Indian,healthy_choice,ginger;tamarind;jaggery;green_chilli;coconut_oil;curry_leaves;mustard_seeds;fenugreek_seeds;salt,"Ginger, Tamarind, Jaggery, Green Chilli, Coconut Oil, Curry Leaves, Mustard Seeds, Fenugreek Seeds, Salt",184.9,2.1,33.1,5.2,2.8,24.5,452.4,340.0,52.0,2.4,6.5
+205,Banana chips,South Indian,healthy_choice,raw_banana;coconut_oil;turmeric;salt,"Raw Banana, Coconut Oil, Turmeric, Salt",446.3,2.5,53.7,22.8,4.9,1.8,249.6,536.0,18.0,1.3,7.0
+206,Sharkara varatti,South Indian,healthy_choice,raw_banana;jaggery;coconut_oil;rice_flour;ginger;cardamom;cumin,"Raw Banana, Jaggery, Coconut Oil, Rice Flour, Ginger, Cardamom, Cumin",402.5,2.3,63.0,15.0,3.6,26.0,66.3,440.0,34.0,2.2,4.5
+207,Pachadi,South Indian,healthy_choice,curd;cucumber;fresh_grated_coconut;pineapple;green_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Curd, Cucumber, Fresh Grated Coconut, Pineapple, Green Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",84.3,3.5,7.0,4.5,1.8,4.4,163.8,195.0,86.0,0.7,9.5
+208,Pulissery,South Indian,healthy_choice,buttermilk;curd;ash_gourd;fresh_grated_coconut;green_chilli;cumin;turmeric;mustard_seeds;fenugreek_seeds;curry_leaves;coconut_oil;salt,"Buttermilk, Curd, Ash Gourd, Fresh Grated Coconut, Green Chilli, Cumin, Turmeric, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Coconut Oil, Salt",79.1,3.1,5.7,4.6,1.4,3.1,191.1,185.0,82.0,0.8,5.2
+209,Vathal kuzhambu,South Indian,healthy_choice,tamarind;shallots;sun_dried_turkey_berry;sambar_powder;sesame_oil;jaggery;mustard_seeds;fenugreek_seeds;curry_leaves;asafoetida;salt,"Tamarind, Shallots, Sun Dried Turkey Berry, Sambar Powder, Sesame Oil, Jaggery, Mustard Seeds, Fenugreek Seeds, Curry Leaves, Asafoetida, Salt",149.6,3.0,15.2,8.1,3.6,6.4,405.6,295.0,46.0,2.3,6.0
+210,Erissery,South Indian,healthy_choice,pumpkin;cowpeas;fresh_grated_coconut;cumin;turmeric;dry_red_chilli;mustard_seeds;curry_leaves;coconut_oil;salt,"Pumpkin, Cowpeas, Fresh Grated Coconut, Cumin, Turmeric, Dry Red Chilli, Mustard Seeds, Curry Leaves, Coconut Oil, Salt",118.7,4.8,13.1,5.3,4.1,2.8,175.5,315.0,36.0,1.8,6.5
+211,Olan,South Indian,healthy_choice,ash_gourd;cowpeas;coconut_milk;green_chilli;curry_leaves;coconut_oil;salt,"Ash Gourd, Cowpeas, Coconut Milk, Green Chilli, Curry Leaves, Coconut Oil, Salt",80.8,3.6,9.0,3.5,2.7,1.9,152.1,240.0,28.0,1.3,7.5
+212,Keerai poriyal,South Indian,healthy_choice,spinach;amaranth_leaves;fresh_grated_coconut;garlic;urad_dal;mustard_seeds;dry_red_chilli;coconut_oil;salt,"Spinach, Amaranth Leaves, Fresh Grated Coconut, Garlic, Urad Dal, Mustard Seeds, Dry Red Chilli, Coconut Oil, Salt",74.0,4.1,5.9,3.7,3.6,0.9,167.7,420.0,138.0,3.4,24.0
+213,Potato poriyal,South Indian,healthy_choice,potato;onion;oil;urad_dal;mustard_seeds;turmeric;dry_red_chilli;curry_leaves;salt,"Potato, Onion, Oil, Urad Dal, Mustard Seeds, Turmeric, Dry Red Chilli, Curry Leaves, Salt",122.1,2.6,19.3,4.0,2.6,1.4,202.8,385.0,22.0,1.1,14.0
+214,Vazhakkai varuval,South Indian,healthy_choice,raw_banana;oil;garlic;fennel;turmeric;dry_red_chilli;curry_leaves;salt,"Raw Banana, Oil, Garlic, Fennel, Turmeric, Dry Red Chilli, Curry Leaves, Salt",156.5,2.2,22.5,6.3,3.2,1.6,222.3,410.0,24.0,1.3,12.0
+215,Podi,South Indian,healthy_choice,urad_dal;chana_dal;sesame_seeds;dry_red_chilli;sesame_oil;garlic;curry_leaves;asafoetida;salt,"Urad Dal, Chana Dal, Sesame Seeds, Dry Red Chilli, Sesame Oil, Garlic, Curry Leaves, Asafoetida, Salt",359.5,17.7,35.4,15.8,8.4,2.2,577.2,560.0,145.0,5.2,1.5
+216,Uttapam,South Indian,healthy_choice,dosa_batter;onion;tomato;green_chilli;coriander;curry_leaves;oil;salt,"Dosa Batter, Onion, Tomato, Green Chilli, Coriander, Curry Leaves, Oil, Salt",158.2,5.0,28.1,3.5,2.1,2.4,226.2,185.0,34.0,1.7,7.5
+217,Paniyaram,South Indian,healthy_choice,dosa_batter;onion;chana_dal;urad_dal;mustard_seeds;green_chilli;curry_leaves;oil;salt,"Dosa Batter, Onion, Chana Dal, Urad Dal, Mustard Seeds, Green Chilli, Curry Leaves, Oil, Salt",175.4,5.5,28.5,4.6,2.0,1.5,241.8,165.0,36.0,1.8,3.0
+218,Rava dosa,South Indian,healthy_choice,roasted_semolina;rice_flour;maida_refined_flour;curd;onion;cumin;black_pepper;green_chilli;curry_leaves;ghee;oil;salt,"Roasted Semolina, Rice Flour, Maida Refined Flour, Curd, Onion, Cumin, Black Pepper, Green Chilli, Curry Leaves, Ghee, Oil, Salt",204.7,5.3,33.3,5.9,1.8,1.4,265.2,130.0,32.0,1.5,2.5
+219,Pesarattu,South Indian,healthy_choice,green_moong_dal;raw_rice;onion;ginger;green_chilli;cumin;oil;salt,"Green Moong Dal, Raw Rice, Onion, Ginger, Green Chilli, Cumin, Oil, Salt",144.5,9.2,22.1,3.0,4.8,1.5,222.3,310.0,42.0,2.1,2.5
+220,Tamarind rice,South Indian,healthy_choice,cooked_rice;tamarind;peanuts;sesame_oil;chana_dal;urad_dal;jaggery;mustard_seeds;dry_red_chilli;turmeric;fenugreek_seeds;asafoetida;curry_leaves;salt,"Cooked Rice, Tamarind, Peanuts, Sesame Oil, Chana Dal, Urad Dal, Jaggery, Mustard Seeds, Dry Red Chilli, Turmeric, Fenugreek Seeds, Asafoetida, Curry Leaves, Salt",187.5,4.8,31.7,4.9,2.3,2.6,280.8,175.0,36.0,1.9,1.8
+221,Coconut rice,South Indian,healthy_choice,cooked_rice;fresh_grated_coconut;coconut_oil;cashews;chana_dal;urad_dal;mustard_seeds;dry_red_chilli;green_chilli;curry_leaves;asafoetida;salt,"Cooked Rice, Fresh Grated Coconut, Coconut Oil, Cashews, Chana Dal, Urad Dal, Mustard Seeds, Dry Red Chilli, Green Chilli, Curry Leaves, Asafoetida, Salt",201.2,4.4,28.3,7.6,2.8,1.5,187.2,190.0,28.0,1.4,2.0
+222,Bisibelebath,South Indian,healthy_choice,raw_rice;toor_dal;mixed_vegetables;tamarind;bisibelebath_masala;ghee;cashews;boondi;mustard_seeds;curry_leaves;salt,"Raw Rice, Toor Dal, Mixed Vegetables, Tamarind, Bisibelebath Masala, Ghee, Cashews, Boondi, Mustard Seeds, Curry Leaves, Salt",161.7,5.8,24.7,4.8,3.4,2.6,265.2,250.0,42.0,1.8,8.5
+223,Kothu parotta,South Indian,healthy_choice,parotta;egg;onion;tomato;salna_gravy;ginger_garlic_paste;green_chilli;curry_leaves;oil;salt,"Parotta, Egg, Onion, Tomato, Salna Gravy, Ginger Garlic Paste, Green Chilli, Curry Leaves, Oil, Salt",225.3,8.4,28.9,8.4,2.2,2.1,358.8,185.0,38.0,1.9,5.5
+224,Curd vada,South Indian,healthy_choice,curd;urad_dal;boondi;ginger;green_chilli;coriander;curry_leaves;mustard_seeds;oil;salt,"Curd, Urad Dal, Boondi, Ginger, Green Chilli, Coriander, Curry Leaves, Mustard Seeds, Oil, Salt",153.1,7.5,16.7,6.2,2.4,4.1,257.4,215.0,108.0,1.6,3.0
+225,Set dosa,South Indian,healthy_choice,parboiled_rice;urad_dal;flattened_rice_poha;fenugreek_seeds;oil;salt,"Parboiled Rice, Urad Dal, Flattened Rice Poha, Fenugreek Seeds, Oil, Salt",149.6,4.9,28.7,2.4,1.5,0.9,195.0,145.0,32.0,1.7,0.5
+226,Mirchi bajji,South Indian,healthy_choice,green_chilli;besan;rice_flour;oil;ajwain;turmeric;asafoetida;salt,"Green Chilli, Besan, Rice Flour, Oil, Ajwain, Turmeric, Asafoetida, Salt",230.5,6.9,22.5,11.7,4.1,2.2,296.4,290.0,34.0,2.1,28.0
+227,Punugulu,South Indian,healthy_choice,dosa_batter;rice_flour;onion;green_chilli;cumin;curry_leaves;oil;salt,"Dosa Batter, Rice Flour, Onion, Green Chilli, Cumin, Curry Leaves, Oil, Salt",227.0,5.6,30.7,8.7,1.9,1.1,261.3,150.0,28.0,1.5,2.0
+228,Pappu,South Indian,healthy_choice,toor_dal;tomato;spinach;tamarind;garlic;ghee;mustard_seeds;cumin;dry_red_chilli;turmeric;curry_leaves;salt,"Toor Dal, Tomato, Spinach, Tamarind, Garlic, Ghee, Mustard Seeds, Cumin, Dry Red Chilli, Turmeric, Curry Leaves, Salt",110.1,7.3,16.2,2.4,4.4,2.2,187.2,325.0,54.0,2.5,11.0
+229,Rava kesari,South Indian,healthy_choice,roasted_semolina;sugar;water;ghee;cashews;raisins;cardamom;saffron,"Roasted Semolina, Sugar, Water, Ghee, Cashews, Raisins, Cardamom, Saffron",276.9,4.3,45.5,8.8,1.1,28.5,27.3,82.0,18.0,0.9,0.0
+230,Mysore pak,South Indian,healthy_choice,besan;sugar;ghee;water;cardamom,"Besan, Sugar, Ghee, Water, Cardamom",409.4,6.7,43.1,21.2,2.8,36.0,19.5,195.0,24.0,1.8,0.0
+231,Unniyappam,South Indian,healthy_choice,raw_rice;banana;jaggery;fresh_grated_coconut;ghee;coconut_oil;sesame_seeds;cardamom,"Raw Rice, Banana, Jaggery, Fresh Grated Coconut, Ghee, Coconut Oil, Sesame Seeds, Cardamom",263.2,3.7,44.3,8.2,2.2,22.0,35.1,210.0,32.0,1.9,2.5
+232,Kozhukattai,South Indian,healthy_choice,rice_flour;fresh_grated_coconut;jaggery;water;ghee;cardamom;salt,"Rice Flour, Fresh Grated Coconut, Jaggery, Water, Ghee, Cardamom, Salt",208.1,3.5,39.6,4.9,2.6,16.5,85.8,145.0,28.0,1.5,0.5

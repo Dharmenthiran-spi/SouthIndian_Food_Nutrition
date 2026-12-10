@@ -1,0 +1,300 @@
+ingredient_id,ingredient_key,display_name
+0,ajwain,Ajwain
+1,almonds,Almonds
+2,amaranth_leaves,Amaranth Leaves
+3,asafoetida,Asafoetida
+4,ash_gourd,Ash Gourd
+5,banana,Banana
+6,basmati_rice,Basmati Rice
+7,beans,Beans
+8,beetroot,Beetroot
+9,besan,Besan
+10,biryani_masala,Biryani Masala
+11,bisibelebath_masala,Bisibelebath Masala
+12,black_pepper,Black Pepper
+13,boiled_black_chana,Boiled Black Chana
+14,boiled_boiled_chickpeas,Boiled Boiled Chickpeas
+15,boiled_chickpeas,Boiled Chickpeas
+16,boiled_green_peas,Boiled Green Peas
+17,boiled_horse_gram,Boiled Horse Gram
+18,boiled_kidney_beans,Boiled Kidney Beans
+19,boiled_lentils,Boiled Lentils
+20,boiled_mixed_sprouts,Boiled Mixed Sprouts
+21,boiled_soybeans,Boiled Soybeans
+22,boiled_white_rice,Boiled White Rice
+23,boneless_chicken,Boneless Chicken
+24,boneless_chicken_cubes,Boneless Chicken Cubes
+25,boondi,Boondi
+26,brazil_nuts,Brazil Nuts
+27,bread_crumbs,Bread Crumbs
+28,bread_slices,Bread Slices
+29,brewed_tea_leaves,Brewed Tea Leaves
+30,broken_raw_rice,Broken Raw Rice
+31,bun,Bun
+32,butter,Butter
+33,butter_oil,Butter Oil
+34,buttermilk,Buttermilk
+35,button_mushrooms,Button Mushrooms
+36,cabbage,Cabbage
+37,cardamom,Cardamom
+38,carrot,Carrot
+39,cashew_paste,Cashew Paste
+40,cashews,Cashews
+41,chana_dal,Chana Dal
+42,chana_masala_spice,Chana Masala Spice
+43,cheese,Cheese
+44,cheese_sauce,Cheese Sauce
+45,chicken,Chicken
+46,chicken_breast,Chicken Breast
+47,chicken_leg_breast,Chicken Leg Breast
+48,chicken_pieces,Chicken Pieces
+49,chickpea_salad,Chickpea Salad
+50,chilli_oil,Chilli Oil
+51,chilli_powder,Chilli Powder
+52,chow_chow,Chow Chow
+53,chutney,Chutney
+54,clarified_butterfat,Clarified Butterfat
+55,coagulated_milk_curd,Coagulated Milk Curd
+56,coarse_rice_flour,Coarse Rice Flour
+57,cocoa,Cocoa
+58,coconut_cashew_paste,Coconut Cashew Paste
+59,coconut_curd_paste,Coconut Curd Paste
+60,coconut_milk,Coconut Milk
+61,coconut_oil,Coconut Oil
+62,coconut_paste,Coconut Paste
+63,cooked_rice,Cooked Rice
+64,coriander,Coriander
+65,corn_flour,Corn Flour
+66,corn_tortilla,Corn Tortilla
+67,corn_tortilla_chips,Corn Tortilla Chips
+68,cowpeas,Cowpeas
+69,crab,Crab
+70,cream,Cream
+71,creatine_monohydrate_powder,Creatine Monohydrate Powder
+72,crushed_black_pepper,Crushed Black Pepper
+73,cucumber,Cucumber
+74,cumin,Cumin
+75,curd,Curd
+76,curry_leaves,Curry Leaves
+77,curry_powder,Curry Powder
+78,dates_or_maltitol,Dates Or Maltitol
+79,dosa_batter,Dosa Batter
+80,dried_watermelon_seeds,Dried Watermelon Seeds
+81,drumstick,Drumstick
+82,dry_red_chilli,Dry Red Chilli
+83,durum_wheat_pasta,Durum Wheat Pasta
+84,egg,Egg
+85,egg_or_vegetables,Egg Or Vegetables
+86,eggs,Eggs
+87,energy_drinks,Energy Drinks
+88,fennel,Fennel
+89,fenugreek,Fenugreek
+90,fenugreek_seeds,Fenugreek Seeds
+91,fermented_milk_cultures,Fermented Milk Cultures
+92,filling,Filling
+93,filter_coffee,Filter Coffee
+94,finger_millet_flour,Finger Millet Flour
+95,fish_fillet,Fish Fillet
+96,fish_slice,Fish Slice
+97,flattened_rice_poha,Flattened Rice Poha
+98,flour_crust,Flour Crust
+99,frankfurter_sausage,Frankfurter Sausage
+100,french_beans,French Beans
+101,fresh_amaranth_leaves,Fresh Amaranth Leaves
+102,fresh_apple,Fresh Apple
+103,fresh_avocado,Fresh Avocado
+104,fresh_banana,Fresh Banana
+105,fresh_beans,Fresh Beans
+106,fresh_beetroot,Fresh Beetroot
+107,fresh_bitter_gourd,Fresh Bitter Gourd
+108,fresh_blueberry,Fresh Blueberry
+109,fresh_bottle_gourd,Fresh Bottle Gourd
+110,fresh_brinjal,Fresh Brinjal
+111,fresh_broccoli,Fresh Broccoli
+112,fresh_cabbage,Fresh Cabbage
+113,fresh_capsicum,Fresh Capsicum
+114,fresh_carrot,Fresh Carrot
+115,fresh_cauliflower,Fresh Cauliflower
+116,fresh_coconut,Fresh Coconut
+117,fresh_cucumber,Fresh Cucumber
+118,fresh_curd,Fresh Curd
+119,fresh_custard_apple,Fresh Custard Apple
+120,fresh_dates,Fresh Dates
+121,fresh_dragon_fruit,Fresh Dragon Fruit
+122,fresh_drumstick,Fresh Drumstick
+123,fresh_fig,Fresh Fig
+124,fresh_fish,Fresh Fish
+125,fresh_fresh_fruit_juices,Fresh Fresh Fruit Juices
+126,fresh_grapes,Fresh Grapes
+127,fresh_grated_coconut,Fresh Grated Coconut
+128,fresh_guava,Fresh Guava
+129,fresh_jackfruit,Fresh Jackfruit
+130,fresh_kiwi,Fresh Kiwi
+131,fresh_lemon_juice,Fresh Lemon Juice
+132,fresh_mango,Fresh Mango
+133,fresh_mushroom,Fresh Mushroom
+134,fresh_muskmelon,Fresh Muskmelon
+135,fresh_onion,Fresh Onion
+136,fresh_orange,Fresh Orange
+137,fresh_papaya,Fresh Papaya
+138,fresh_pineapple,Fresh Pineapple
+139,fresh_pomegranate,Fresh Pomegranate
+140,fresh_potato,Fresh Potato
+141,fresh_pumpkin,Fresh Pumpkin
+142,fresh_sapota,Fresh Sapota
+143,fresh_spinach,Fresh Spinach
+144,fresh_strawberry,Fresh Strawberry
+145,fresh_sugarcane_juice,Fresh Sugarcane Juice
+146,fresh_sweet_potato,Fresh Sweet Potato
+147,fresh_tomato,Fresh Tomato
+148,fresh_watermelon,Fresh Watermelon
+149,fried_onions,Fried Onions
+150,garam_masala,Garam Masala
+151,garlic,Garlic
+152,ghee,Ghee
+153,ginger,Ginger
+154,ginger_garlic,Ginger Garlic
+155,ginger_garlic_paste,Ginger Garlic Paste
+156,gram_flour_besan,Gram Flour Besan
+157,gram_flour_or_cereal,Gram Flour Or Cereal
+158,grated_coconut,Grated Coconut
+159,green_chilli,Green Chilli
+160,green_moong_dal,Green Moong Dal
+161,green_peas,Green Peas
+162,greens,Greens
+163,hazelnuts,Hazelnuts
+164,herbs,Herbs
+165,hot_dog_bun,Hot Dog Bun
+166,hulled_hemp_hearts,Hulled Hemp Hearts
+167,hulled_sunflower_seeds,Hulled Sunflower Seeds
+168,hung_curd,Hung Curd
+169,jaggery,Jaggery
+170,jalapenos,Jalapenos
+171,kashmiri_chilli,Kashmiri Chilli
+172,kashmiri_mirch,Kashmiri Mirch
+173,kasuri_methi,Kasuri Methi
+174,ketchup,Ketchup
+175,khus_khus_poppy_seeds,Khus Khus Poppy Seeds
+176,lassi,Lassi
+177,lemon,Lemon
+178,lemon_juice,Lemon Juice
+179,lettuce,Lettuce
+180,macadamia_nuts,Macadamia Nuts
+181,macaroni_elbows,Macaroni Elbows
+182,maida_refined_flour,Maida Refined Flour
+183,marinated_meat,Marinated Meat
+184,melon_seeds_magaz,Melon Seeds Magaz
+185,melted_cheese,Melted Cheese
+186,milk,Milk
+187,milk_solid_or_flour,Milk Solid Or Flour
+188,minced_chicken,Minced Chicken
+189,mint,Mint
+190,mixed_fruit_salad,Mixed Fruit Salad
+191,mixed_vegetable_salad,Mixed Vegetable Salad
+192,mixed_vegetables,Mixed Vegetables
+193,moong_dal,Moong Dal
+194,mozzarella_cheese,Mozzarella Cheese
+195,mustard,Mustard
+196,mustard_oil,Mustard Oil
+197,mustard_seeds,Mustard Seeds
+198,mutton_goat_meat,Mutton Goat Meat
+199,oats,Oats
+200,oil,Oil
+201,olive_oil,Olive Oil
+202,onion,Onion
+203,onion_tomato_gravy,Onion Tomato Gravy
+204,paneer,Paneer
+205,paneer_cottage_cheese,Paneer Cottage Cheese
+206,parboiled_rice,Parboiled Rice
+207,parotta,Parotta
+208,patty,Patty
+209,peanuts,Peanuts
+210,peas,Peas
+211,pecan_nuts,Pecan Nuts
+212,pepita_pumpkin_seeds,Pepita Pumpkin Seeds
+213,pepper,Pepper
+214,pepper_powder,Pepper Powder
+215,pickles,Pickles
+216,pineapple,Pineapple
+217,pistachio_nuts,Pistachio Nuts
+218,pita_flatbread,Pita Flatbread
+219,pizza_sauce,Pizza Sauce
+220,pomegranate,Pomegranate
+221,poppy_seeds,Poppy Seeds
+222,potato,Potato
+223,potato_strips,Potato Strips
+224,prawns,Prawns
+225,protein_blend,Protein Blend
+226,protein_salad,Protein Salad
+227,pumpkin,Pumpkin
+228,pure_water,Pure Water
+229,ragi_flour,Ragi Flour
+230,raisins,Raisins
+231,raw_banana,Raw Banana
+232,raw_mango,Raw Mango
+233,raw_rice,Raw Rice
+234,red_chilli_paste,Red Chilli Paste
+235,red_kidney_beans,Red Kidney Beans
+236,rice,Rice
+237,rice_flour,Rice Flour
+238,ripe_tomatoes,Ripe Tomatoes
+239,roasted_peanuts,Roasted Peanuts
+240,roasted_rice_flour,Roasted Rice Flour
+241,roasted_semolina,Roasted Semolina
+242,sabja_sweet_basil_seeds,Sabja Sweet Basil Seeds
+243,saffron,Saffron
+244,salna_gravy,Salna Gravy
+245,salsa,Salsa
+246,salt,Salt
+247,sambar_powder,Sambar Powder
+248,sauce,Sauce
+249,scallions,Scallions
+250,seasoned_filling,Seasoned Filling
+251,seeraga_samba_rice,Seeraga Samba Rice
+252,sesame_oil,Sesame Oil
+253,sesame_seeds,Sesame Seeds
+254,shallots,Shallots
+255,shelled_walnuts,Shelled Walnuts
+256,shredded_veggies,Shredded Veggies
+257,soft_drinks,Soft Drinks
+258,soy_sauce,Soy Sauce
+259,spices,Spices
+260,spinach,Spinach
+261,spring_onion,Spring Onion
+262,steamed_rice,Steamed Rice
+263,sugar,Sugar
+264,sun_dried_turkey_berry,Sun Dried Turkey Berry
+265,tahini_garlic_sauce,Tahini Garlic Sauce
+266,tamarind,Tamarind
+267,tamarind_extract,Tamarind Extract
+268,tamarind_water,Tamarind Water
+269,tandoori_spices,Tandoori Spices
+270,tender_coconut_water,Tender Coconut Water
+271,tender_mutton,Tender Mutton
+272,tomato,Tomato
+273,tomato_puree,Tomato Puree
+274,tomato_rasam,Tomato Rasam
+275,tomato_sauce,Tomato Sauce
+276,toor_dal,Toor Dal
+277,tortilla_flatbread,Tortilla Flatbread
+278,turmeric,Turmeric
+279,urad_dal,Urad Dal
+280,vegetable_oil,Vegetable Oil
+281,vegetables,Vegetables
+282,water,Water
+283,wheat_noodles,Wheat Noodles
+284,whole_almonds,Whole Almonds
+285,whole_cashews,Whole Cashews
+286,whole_chia_seeds,Whole Chia Seeds
+287,whole_cow_milk,Whole Cow Milk
+288,whole_egg,Whole Egg
+289,whole_flax_seeds,Whole Flax Seeds
+290,whole_garam_masala,Whole Garam Masala
+291,whole_hen_egg,Whole Hen Egg
+292,whole_spices,Whole Spices
+293,whole_wheat_flour,Whole Wheat Flour
+294,yam,Yam
+295,yeast,Yeast
+296,yellow_lentils,Yellow Lentils
+297,yellow_moong_dal,Yellow Moong Dal
+298,yogurt,Yogurt

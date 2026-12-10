@@ -18,20 +18,24 @@ import numpy as np
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Prioritize Version 4 datasets (203 classes), fallback to Version 3 (231), Version 2 (221) and Version 1 (31)
+# Prioritize Version 6 datasets (233 classes), fallback to Version 4 (220), Version 3 (231), Version 2 (221) and Version 1 (31)
+V6_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version6 Used Data", "dishes_ingredients_map_v6.json")
 V4_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "dishes_ingredients_map_v4.json")
 V3_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "dishes_ingredients_map_v3.json")
 V2_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "dishes_ingredients_map_v2.json")
 V1_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "dishes_ingredients_map.json")
-JSON_PATH = next((p for p in (V4_JSON_PATH, V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
+JSON_PATH = next((p for p in (V6_JSON_PATH, V4_JSON_PATH, V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
 
+V6_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version6 Used Data", "home_hotel_recipes_v6.json")
 V4_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "home_hotel_recipes_v4.json")
 V3_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "home_hotel_recipes_v3.json")
 V2_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "home_hotel_recipes_v2.json")
 V1_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "home_hotel_recipes.json")
-HOME_HOTEL_PATH = next((p for p in (V4_HOME_HOTEL, V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
+HOME_HOTEL_PATH = next((p for p in (V6_HOME_HOTEL, V4_HOME_HOTEL, V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
 
 MODEL_PATHS = [
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version6", "ingredient_identification_v6_best.pt"),
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version6", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version4", "ingredient_identification_v4_best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version4", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version3", "ingredient_identification_v3_best.pt"),
@@ -100,13 +104,17 @@ class SouthIndianIngredientNutritionModel(nn.Module):
         return self.ingredient_head(shared), self.nutrition_head(shared)
 
 class IngredientNutritionPredictor:
-    def __init__(self, data_path=None):
+    def __init__(self, data_path=None, home_hotel_path=None, model_paths=None):
         path = data_path or JSON_PATH
         if not os.path.exists(path):
             raise FileNotFoundError(f"Ingredient nutrition database not found at: {path}")
+        self.data_path = path
         with open(path, "r", encoding="utf-8") as f:
             self.database = json.load(f)
-        
+
+        self.home_hotel_path = home_hotel_path or HOME_HOTEL_PATH
+        self.model_paths = list(model_paths) if model_paths is not None else MODEL_PATHS
+
         alias_pairs = [
             ("briyani", "biryani"), ("biryani", "briyani"),
             ("idly", "idli"), ("idli", "idly"),
@@ -115,6 +123,17 @@ class IngredientNutritionPredictor:
             ("venpongal", "pongal"), ("pongal", "venpongal"),
             ("chappathi", "chapati"), ("chapati", "chappathi"),
             ("puri", "poori"), ("poori", "puri"),
+            # Version 6 South Indian aliases
+            ("morkuzhambu", "pulissery"), ("pulissery", "morkuzhambu"),
+            ("upperi", "bananachips"), ("bananachips", "upperi"),
+            ("puliyodharai", "tamarindrice"), ("tamarindrice", "puliyodharai"),
+            ("pulihora", "tamarindrice"), ("tamarindrice", "pulihora"),
+            ("thengaisadam", "coconutrice"), ("coconutrice", "thengaisadam"),
+            ("thayirvadai", "curdvada"), ("curdvada", "thayirvadai"),
+            ("kuzhipaniyaram", "paniyaram"), ("paniyaram", "kuzhipaniyaram"),
+            ("modak", "kozhukattai"), ("kozhukattai", "modak"),
+            ("kesari", "ravakesari"), ("ravakesari", "kesari"),
+            ("avakkai", "pickle"), ("pickle", "avakkai"),
         ]
 
         # Build normalized index with bidirectional aliases
@@ -123,7 +142,9 @@ class IngredientNutritionPredictor:
             norm_key = self._normalize(key)
             self.normalized_index[norm_key] = val
             for a, b in alias_pairs:
-                if a in norm_key:
+                if norm_key == a:
+                    self.normalized_index[b] = val
+                elif a in norm_key and b not in norm_key:
                     self.normalized_index[norm_key.replace(a, b)] = val
 
         # Lazy load PyTorch Model 2
@@ -134,14 +155,16 @@ class IngredientNutritionPredictor:
         # Load Home vs Hotel Recipe Database
         self.home_hotel_db = {}
         self.home_hotel_index = {}
-        if os.path.exists(HOME_HOTEL_PATH):
-            with open(HOME_HOTEL_PATH, "r", encoding="utf-8") as f:
+        if self.home_hotel_path and os.path.exists(self.home_hotel_path):
+            with open(self.home_hotel_path, "r", encoding="utf-8") as f:
                 self.home_hotel_db = json.load(f)
             for k, v in self.home_hotel_db.items():
                 nk = self._normalize(k)
                 self.home_hotel_index[nk] = v
                 for a, b in alias_pairs:
-                    if a in nk:
+                    if nk == a:
+                        self.home_hotel_index[b] = v
+                    elif a in nk and b not in nk:
                         self.home_hotel_index[nk.replace(a, b)] = v
 
     def _normalize(self, text):
@@ -151,7 +174,7 @@ class IngredientNutritionPredictor:
 
     def _load_model(self):
         chosen_path = None
-        for p in MODEL_PATHS:
+        for p in self.model_paths:
             if os.path.exists(p):
                 chosen_path = p
                 break
@@ -240,8 +263,9 @@ class IngredientNutritionPredictor:
         cook_meth = info.get("cooking_method", info.get("food_state", "Traditional Preparation"))
         portion_sz = info.get("portion_size", f"1 serving (~{est_total_weight}g)")
 
-        if self.model is None or canonical_name not in self.checkpoint["food2idx"]:
-            # Fallback to database if model not yet trained
+        if self.model is None or not self.checkpoint or canonical_name not in self.checkpoint.get("food2idx", {}):
+            # Fallback to database if model not yet trained or dish not in checkpoint
+            fallback_ings = info.get("main_ingredients") or info.get("ingredients") or []
             return {
                 "source": "Knowledge Database",
                 "food_name": canonical_name,
@@ -250,7 +274,7 @@ class IngredientNutritionPredictor:
                 "portion_size": portion_sz,
                 "estimated_weight_g": est_total_weight,
                 "weight_range_desc": f"~{est_total_weight}g (Home) to ~{hotel_total_weight}g (Hotel)",
-                "predicted_ingredients": [(ing.replace('_', ' ').title(), 1.0, self._estimate_ingredient_weight(ing, recipe_ings)) for ing in info.get("main_ingredients", [])],
+                "predicted_ingredients": [(ing.replace('_', ' ').title(), 1.0, self._estimate_ingredient_weight(ing, recipe_ings)) for ing in fallback_ings],
                 "nutrition": info.get("nutrition", {}),
                 "health_benefits": health_ben,
                 "cooking_method": cook_meth
@@ -278,9 +302,10 @@ class IngredientNutritionPredictor:
 
         # If too few predicted, fallback to ground truth ingredients
         if len(ing_tuples) < 2:
+            fallback_ings = info.get("main_ingredients") or info.get("ingredients") or []
             ing_tuples = [
                 (ing.replace('_', ' ').title(), 1.0, self._estimate_ingredient_weight(ing, recipe_ings))
-                for ing in info.get("main_ingredients", [])
+                for ing in fallback_ings
             ]
 
         merged_nut = dict(info.get("nutrition", {}))
@@ -293,7 +318,7 @@ class IngredientNutritionPredictor:
         })
 
         return {
-            "source": f"Neural Network ({getattr(self, 'model_name', 'ingredient_identification_v4_best.pt')})",
+            "source": f"Neural Network ({getattr(self, 'model_name', 'ingredient_identification_v6_best.pt')})",
             "food_name": canonical_name,
             "regional_name": reg_name,
             "category": info.get("category", "South Indian"),

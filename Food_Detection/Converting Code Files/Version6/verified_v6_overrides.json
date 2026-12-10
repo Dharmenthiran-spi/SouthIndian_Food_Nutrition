@@ -1,0 +1,327 @@
+{
+  "version": "6.0",
+  "description": "Visually verified multi-dish overrides for Version 6 R2 re-annotation. Keys are '{split}/{stem}'.",
+  "overrides": {
+    "test/v3_bananaleaf_0219": {
+      "relabel": {
+        "1": "Pickle"
+      }
+    },
+    "val/v3_bananaleaf_0230": {
+      "relabel": {
+        "5": "Rava kesari",
+        "7": "Vathal kuzhambu",
+        "8": "Potato poriyal",
+        "9": "Keerai poriyal"
+      }
+    },
+    "val/v3_bananaleaf_0250": {
+      "relabel": {
+        "2": "Pulissery",
+        "4": "Vazhakkai varuval",
+        "5": "Erissery",
+        "6": "Pickle",
+        "7": "Inji puli",
+        "8": "Potato poriyal",
+        "9": "Banana chips",
+        "10": "Sharkara varatti",
+        "11": "Olan",
+        "12": "Poriyal"
+      }
+    },
+    "test/v3_bananaleaf_0237": {
+      "relabel": {
+        "1": "Erissery",
+        "4": "Potato poriyal",
+        "5": "Vazhakkai varuval"
+      }
+    },
+    "test/v3_bananaleaf_0242": {
+      "relabel": {
+        "7": "Pachadi",
+        "9": "Pickle",
+        "13": "Pulissery",
+        "14": "Potato poriyal"
+      },
+      "add": [
+        {"label": "Inji puli", "box_2d": [265, 760, 385, 842]},
+        {"label": "Banana chips", "box_2d": [395, 755, 530, 845]},
+        {"label": "Sharkara varatti", "box_2d": [525, 795, 622, 858]}
+      ]
+    },
+    "val/v3_bananaleaf_0238": {
+      "relabel": {
+        "1": "Inji puli"
+      },
+      "add": [
+        {"label": "Podi", "box_2d": [210, 425, 340, 620]}
+      ]
+    },
+    "train/v3_bananaleaf_0220": {
+      "relabel": {
+        "2": "Keerai poriyal"
+      }
+    },
+    "val/v3_bananaleaf_0312": {
+      "relabel": {
+        "1": "Dal",
+        "3": "Banana chips",
+        "4": "Pickle",
+        "5": "Pickle",
+        "7": "Inji puli",
+        "8": "Pickle",
+        "9": "Pachadi",
+        "10": "Olan",
+        "12": "Sharkara varatti",
+        "13": "Pulissery",
+        "16": "Erissery"
+      }
+    },
+    "test/v3_bananaleaf_0387": {
+      "relabel": {
+        "3": "Pachadi",
+        "5": "Pachadi",
+        "7": "Erissery",
+        "17": "Pickle",
+        "18": "Inji puli"
+      },
+      "add": [
+        {"label": "Sharkara varatti", "box_2d": [355, 80, 430, 165]},
+        {"label": "Banana chips", "box_2d": [350, 175, 415, 250]}
+      ]
+    },
+    "val/v3_bananaleaf_0345": {
+      "relabel": {
+        "4": "Pickle",
+        "15": "Pickle",
+        "16": "Appalam",
+        "17": "Pickle",
+        "20": "Pickle"
+      }
+    },
+    "val/v3_bananaleaf_0437": {
+      "relabel": {
+        "1": "Olan",
+        "5": "Pachadi",
+        "6": "Pulissery",
+        "7": "Pickle",
+        "10": "Keerai poriyal",
+        "11": "Potato poriyal",
+        "14": "Paniyaram",
+        "15": "Unniyappam",
+        "17": "Banana chips"
+      }
+    },
+    "train/v3_bananaleaf_0304": {
+      "relabel": {
+        "7": "Sharkara varatti",
+        "8": "Sharkara varatti",
+        "10": "Pachadi",
+        "11": "Olan",
+        "14": "Pulissery",
+        "15": "Erissery"
+      },
+      "add": [
+        {"label": "Banana chips", "box_2d": [295, 75, 395, 175]},
+        {"label": "Pickle", "box_2d": [435, 178, 502, 255]},
+        {"label": "Inji puli", "box_2d": [362, 250, 458, 330]},
+        {"label": "Rava kesari", "box_2d": [415, 332, 520, 445]}
+      ]
+    },
+    "train/v3_bananaleaf_0560": {
+      "relabel": {
+        "6": "Inji puli"
+      }
+    },
+    "val/v3_bananaleaf_0584": {
+      "relabel": {
+        "5": "Pickle",
+        "8": "Sambar",
+        "9": "Potato poriyal",
+        "10": "Erissery",
+        "11": "Inji puli"
+      },
+      "add": [
+        {"label": "Rava kesari", "box_2d": [195, 750, 422, 912]},
+        {"label": "Poriyal", "box_2d": [515, 95, 705, 232]}
+      ]
+    },
+    "test/v3_bananaleaf_0428": {
+      "relabel": {
+        "3": "Pickle",
+        "7": "Puttu",
+        "11": "Kozhukattai"
+      }
+    },
+    "test/v3_bananaleaf_0791": {
+      "relabel": {
+        "11": "Rava kesari"
+      }
+    },
+    "test/v3_bananaleaf_0245": {
+      "relabel": {
+        "1": "Bisibelebath",
+        "2": "Sambar rice",
+        "3": "Coconut rice",
+        "6": "Vada",
+        "7": "Tamarind rice"
+      }
+    },
+    "test/v3_bananaleaf_0497": {
+      "relabel": {
+        "12": "Unniyappam",
+        "13": "Chicken curry"
+      },
+      "add": [
+        {"label": "Curd", "box_2d": [0, 322, 128, 418]}
+      ]
+    },
+    "val/v3_platter_0003": {
+      "relabel": {
+        "4": "Potato poriyal"
+      }
+    },
+    "val/v3_platter_0024": {
+      "relabel": {
+        "7": "Rava kesari",
+        "10": "Rice"
+      }
+    },
+    "val/v3_platter_0399": {
+      "relabel": {
+        "7": "Pickle"
+      }
+    },
+    "test/v3_platter_0347": {
+      "relabel": {
+        "3": "Paneer butter masala",
+        "6": "Pickle",
+        "11": "Curd"
+      },
+      "add": [
+        {"label": "Dal", "box_2d": [415, 265, 610, 398]},
+        {"label": "Mixed vegetable salad", "box_2d": [485, 395, 630, 508]}
+      ]
+    },
+    "train/v3_platter_0253": {
+      "relabel": {
+        "2": "Rava kesari",
+        "11": "Chicken curry",
+        "12": "Cutlet"
+      }
+    },
+    "train/v3_huggig_0209": {
+      "relabel": {
+        "0": "Buttermilk",
+        "5": "Poori",
+        "11": "Kozhukattai",
+        "12": "Unniyappam",
+        "13": "Kozhukattai",
+        "14": "Kozhukattai"
+      },
+      "remove": [15]
+    },
+    "train/v3_huggig_0210": {
+      "relabel": {
+        "0": "Buttermilk",
+        "5": "Poori",
+        "11": "Kozhukattai",
+        "12": "Unniyappam",
+        "13": "Kozhukattai",
+        "14": "Kozhukattai"
+      },
+      "remove": [15]
+    },
+    "train/v3_huggig_0211": {
+      "relabel": {
+        "0": "Buttermilk",
+        "5": "Poori",
+        "11": "Kozhukattai",
+        "12": "Unniyappam",
+        "13": "Kozhukattai",
+        "14": "Kozhukattai"
+      },
+      "remove": [15]
+    },
+    "train/v3_huggig_0260": {
+      "relabel": {
+        "2": "Potato poriyal"
+      }
+    },
+    "train/v3_huggig_0261": {
+      "relabel": {
+        "2": "Potato poriyal"
+      }
+    },
+    "train/v3_huggig_0262": {
+      "relabel": {
+        "2": "Potato poriyal"
+      }
+    },
+    "test/v3_huggig_0340": {
+      "relabel": {
+        "0": "Chutney",
+        "1": "Pizza"
+      }
+    },
+    "test/v3_huggig_0361": {
+      "relabel": {
+        "0": "Vegetable curry",
+        "1": "Mixed sprouts",
+        "2": "Chapati"
+      }
+    },
+    "test/v3_huggig_0368": {
+      "relabel": {
+        "0": "Dosa",
+        "1": "Chutney",
+        "2": "Curd"
+      }
+    },
+    "test/v3_huggig_0369": {
+      "relabel": {
+        "0": "Dosa",
+        "1": "Chutney",
+        "2": "Curd"
+      }
+    },
+    "test/v3_huggig_0370": {
+      "relabel": {
+        "0": "Dosa",
+        "1": "Chutney",
+        "2": "Curd"
+      }
+    },
+    "train/v3_huggig_0095": {
+      "relabel": {
+        "0": "Chutney",
+        "1": "Chapati"
+      }
+    },
+    "train/v3_huggig_0096": {
+      "relabel": {
+        "0": "Chutney",
+        "1": "Chapati"
+      }
+    },
+    "train/v3_huggig_0129": {
+      "relabel": {
+        "0": "Halwa",
+        "1": "Halwa",
+        "2": "Halwa"
+      }
+    },
+    "train/v3_bananaleaf_0525": {
+      "relabel": {
+        "0": "Idli",
+        "1": "Idli",
+        "2": "Idli",
+        "3": "Poriyal",
+        "4": "Rice",
+        "5": "Sambar",
+        "6": "Mutton curry",
+        "7": "Rice"
+      }
+    }
+  }
+}
