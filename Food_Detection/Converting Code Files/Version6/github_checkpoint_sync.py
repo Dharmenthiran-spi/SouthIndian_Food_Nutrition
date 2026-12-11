@@ -1,14 +1,14 @@
-"""Centralized GitHub Releases checkpoint sync & auto-resume for Colab V6 notebooks.
+"""Centralized GitHub Releases checkpoint sync & auto-resume for Colab V6/V7 notebooks.
 
 Replaces Google Drive mounting so any Colab account can resume checkpoints from
-and back up checkpoints to GitHub Releases (`v6-checkpoints` tag, supports up
-to 2 GB per asset).
+and back up checkpoints to GitHub Releases (supports up to 2 GB per asset).
 """
 
 from __future__ import annotations
 
 import os
 import shutil
+import time
 import requests
 
 DEFAULT_REPO = "Dharmenthiran-spi/SouthIndian_Food_Nutrition"
@@ -59,8 +59,8 @@ def ensure_github_release(repo: str = DEFAULT_REPO, tag: str = DEFAULT_TAG, toke
             headers=_gh_headers(token),
             json={
                 "tag_name": tag,
-                "name": "Version 6 Training Checkpoints",
-                "body": "Centralized V6 training checkpoints for cross-account Colab resume.",
+                "name": f"Training Checkpoints ({tag})",
+                "body": "Centralized training checkpoints for cross-account Colab resume.",
                 "draft": False,
                 "prerelease": True,
             },
@@ -68,7 +68,32 @@ def ensure_github_release(repo: str = DEFAULT_REPO, tag: str = DEFAULT_TAG, toke
         )
         if cr.status_code in (200, 201):
             return cr.json()
+        print(f"⚠️ [GitHub Sync] Failed to create release {tag}: HTTP {cr.status_code} {cr.text[:200]}")
+    elif r.status_code not in (200, 404):
+        print(f"⚠️ [GitHub Sync] Release lookup {tag} returned HTTP {r.status_code}: {r.text[:200]}")
     return None
+
+
+def verify_github_write_access(repo: str = DEFAULT_REPO, tag: str = DEFAULT_TAG, token: str = "") -> bool:
+    """Verify token validity and release access before training starts."""
+    tok = token or get_github_token()
+    if not tok:
+        print("⚠️ [GitHub Sync] No GITHUB_TOKEN found — checkpoints will NOT be backed up to GitHub!")
+        return False
+    r = requests.get(f"https://api.github.com/repos/{repo}", headers=_gh_headers(tok), timeout=20)
+    if r.status_code != 200:
+        print(f"❌ [GitHub Sync] Token check failed for {repo}: HTTP {r.status_code} {r.text[:200]}")
+        return False
+    perms = r.json().get("permissions") or {}
+    if perms and not perms.get("push", False):
+        print(f"❌ [GitHub Sync] Token lacks push/write permission on {repo} (permissions={perms}).")
+        return False
+    rel = ensure_github_release(repo=repo, tag=tag, token=tok)
+    if not rel:
+        print(f"❌ [GitHub Sync] Could not access or create release '{tag}'.")
+        return False
+    print(f"✅ [GitHub Sync] Verified write access to {repo} release '{tag}'.")
+    return True
 
 
 def upload_to_github_release(
@@ -78,34 +103,47 @@ def upload_to_github_release(
     tag: str = DEFAULT_TAG,
     token: str = "",
 ) -> bool:
-    """Upload/replace a single asset in GitHub Releases."""
-    if not token or not os.path.exists(local_path) or os.path.getsize(local_path) == 0:
+    """Upload/replace a single asset in GitHub Releases with retry and error logging."""
+    if not token:
         return False
-    rel = ensure_github_release(repo=repo, tag=tag, token=token)
-    if not rel:
+    if not os.path.exists(local_path) or os.path.getsize(local_path) == 0:
         return False
 
-    for asset in rel.get("assets", []):
-        if asset.get("name") == asset_name:
-            requests.delete(
-                f"https://api.github.com/repos/{repo}/releases/assets/{asset['id']}",
-                headers=_gh_headers(token),
-                timeout=30,
-            )
+    for attempt in range(2):
+        rel = ensure_github_release(repo=repo, tag=tag, token=token)
+        if not rel:
+            return False
 
-    upload_url = rel["upload_url"].split("{")[0]
-    with open(local_path, "rb") as fh:
-        up = requests.post(
-            upload_url,
-            params={"name": asset_name},
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/octet-stream",
-            },
-            data=fh,
-            timeout=300,
-        )
-    return up.status_code in (200, 201)
+        for asset in rel.get("assets", []):
+            if asset.get("name") == asset_name:
+                dr = requests.delete(
+                    f"https://api.github.com/repos/{repo}/releases/assets/{asset['id']}",
+                    headers=_gh_headers(token),
+                    timeout=30,
+                )
+                if dr.status_code not in (200, 204, 404):
+                    print(f"⚠️ [GitHub Sync] Delete old {asset_name} failed: HTTP {dr.status_code} {dr.text[:150]}")
+
+        upload_url = rel["upload_url"].split("{")[0]
+        try:
+            with open(local_path, "rb") as fh:
+                up = requests.post(
+                    upload_url,
+                    params={"name": asset_name},
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Content-Type": "application/octet-stream",
+                    },
+                    data=fh,
+                    timeout=300,
+                )
+            if up.status_code in (200, 201):
+                return True
+            print(f"❌ [GitHub Sync] Upload {asset_name} failed (attempt {attempt+1}): HTTP {up.status_code} {up.text[:200]}")
+        except Exception as exc:
+            print(f"⚠️ [GitHub Sync] Upload {asset_name} error (attempt {attempt+1}): {exc}")
+        time.sleep(2)
+    return False
 
 
 def sync_files_to_github(
@@ -117,6 +155,7 @@ def sync_files_to_github(
     """Upload `{asset_name: local_path}` to GitHub Releases. Returns uploaded asset names."""
     tok = token or get_github_token()
     if not tok:
+        print("⚠️ [GitHub Sync] Skipped upload — GITHUB_TOKEN is not set!")
         return []
     uploaded = []
     for asset_name, local_path in file_map.items():
@@ -160,6 +199,6 @@ def download_from_github_release(
             return True
         if os.path.exists(tmp):
             os.remove(tmp)
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"⚠️ [GitHub Sync] Download {asset_name} failed: {exc}")
     return False
