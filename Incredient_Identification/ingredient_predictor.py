@@ -18,22 +18,26 @@ import numpy as np
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Prioritize Version 6 datasets (233 classes), fallback to Version 4 (220), Version 3 (231), Version 2 (221) and Version 1 (31)
+# Prioritize Version 7 datasets (258 classes), fallback to Version 6 (233), Version 4 (220), Version 3 (231), Version 2 (221) and Version 1 (31)
+V7_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version7 Used Data", "dishes_ingredients_map_v7.json")
 V6_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version6 Used Data", "dishes_ingredients_map_v6.json")
 V4_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "dishes_ingredients_map_v4.json")
 V3_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "dishes_ingredients_map_v3.json")
 V2_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "dishes_ingredients_map_v2.json")
 V1_JSON_PATH = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "dishes_ingredients_map.json")
-JSON_PATH = next((p for p in (V6_JSON_PATH, V4_JSON_PATH, V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
+JSON_PATH = next((p for p in (V7_JSON_PATH, V6_JSON_PATH, V4_JSON_PATH, V3_JSON_PATH, V2_JSON_PATH, V1_JSON_PATH) if os.path.exists(p)), V1_JSON_PATH)
 
+V7_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version7 Used Data", "home_hotel_recipes_v7.json")
 V6_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version6 Used Data", "home_hotel_recipes_v6.json")
 V4_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version4 Used Data", "home_hotel_recipes_v4.json")
 V3_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version3 Used Data", "home_hotel_recipes_v3.json")
 V2_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version2 Used Data", "home_hotel_recipes_v2.json")
 V1_HOME_HOTEL = os.path.join(CURRENT_DIR, "DataSet", "Version1 Used Data", "home_hotel_recipes.json")
-HOME_HOTEL_PATH = next((p for p in (V6_HOME_HOTEL, V4_HOME_HOTEL, V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
+HOME_HOTEL_PATH = next((p for p in (V7_HOME_HOTEL, V6_HOME_HOTEL, V4_HOME_HOTEL, V3_HOME_HOTEL, V2_HOME_HOTEL, V1_HOME_HOTEL) if os.path.exists(p)), V1_HOME_HOTEL)
 
 MODEL_PATHS = [
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version7", "ingredient_identification_v7_best.pt"),
+    os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version7", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version6", "ingredient_identification_v6_best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version6", "best.pt"),
     os.path.join(CURRENT_DIR, "Models", "Ingredient Identification", "Version4", "ingredient_identification_v4_best.pt"),

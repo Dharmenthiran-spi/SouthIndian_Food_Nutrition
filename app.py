@@ -63,6 +63,11 @@ def load_crop_classifier(model_path=None):
 def resolve_stage2_candidates_for_yolo(yolo_model_path: str) -> list[str]:
     """Return version-matched Stage-2 candidate paths for the selected YOLO model."""
     path_str = str(yolo_model_path or "")
+    if "Version7" in path_str:
+        return [
+            "Food_Detection/Models/Food Detection/Version7/food_crop_classifier_v7_best.pt",
+            "food_crop_classifier_v7_best.pt",
+        ]
     if "Version6" in path_str:
         return [
             "Food_Detection/Models/Food Detection/Version6/food_crop_classifier_v6_best.pt",
@@ -81,9 +86,11 @@ def load_stage2_for_yolo(yolo_model_path: str):
     path_str = str(yolo_model_path or "")
     candidates = resolve_stage2_candidates_for_yolo(path_str)
     if not candidates:
-        return None, "disabled", "Stage-2 Crop Classifier is only paired with Version 6 or Version 4 YOLO."
+        return None, "disabled", "Stage-2 Crop Classifier is only paired with Version 7, Version 6, or Version 4 YOLO."
     existing = next((p for p in candidates if os.path.exists(p)), None)
     if existing is None:
+        if "Version7" in path_str:
+            return None, "absent_v7", "Stage-2 Crop Classifier weights for Version 7 not found."
         if "Version6" in path_str:
             return None, "absent_v6", "Stage-2 Crop Classifier weights for Version 6 not found."
         return None, "absent", "Stage-2 Crop Classifier weights file not found."
@@ -153,8 +160,10 @@ st.markdown("""
 # ==========================================
 st.sidebar.title("⚙️ AI Model Settings")
 
-# Model paths to search (prioritize Version 6, then Version 4, Version 3, Version 2, Version 1)
+# Model paths to search (prioritize Version 7, then Version 6, Version 4, Version 3, Version 2, Version 1)
 candidate_models = [
+    "Food_Detection/Models/Food Detection/Version7/food_detection_v7_best.pt",
+    "Food_Detection/Models/Food Detection/Version7/best.pt",
     "Food_Detection/Models/Food Detection/Version6/food_detection_v6_best.pt",
     "Food_Detection/Models/Food Detection/Version6/best.pt",
     "Food_Detection/Models/Food Detection/Version4/food_detection_v4_best.pt",
@@ -181,7 +190,9 @@ selected_model_path = st.sidebar.selectbox(
     help="Select the trained Food Detection model."
 )
 
-if "Version6" in selected_model_path:
+if "Version7" in selected_model_path:
+    st.sidebar.caption("🚀 Version 7 active: YOLO11m @ 800px across 258 classes (South Indian + Chinese/Indo-Chinese).")
+elif "Version6" in selected_model_path:
     st.sidebar.caption("🚀 Version 6 active: YOLO11m @ 800px across 233 classes (South Indian & banana-leaf expanded).")
 elif "Version4" in selected_model_path:
     st.sidebar.caption("🚀 Version 4 active: YOLO11m @ 800px across 203 visually-distinct classes (multi-dish leaf/thali boosted).")
@@ -208,6 +219,8 @@ if s2_status == "loaded":
     )
 elif s2_status == "error":
     st.sidebar.warning(f"⚠️ Stage-2 Crop Classifier load error ({s2_msg}) — using single-stage YOLO.")
+elif s2_status == "absent_v7":
+    st.sidebar.info("ℹ️ Stage-2 Crop Classifier weights for Version 7 not found — using single-stage YOLO.")
 elif s2_status == "absent_v6":
     st.sidebar.info("ℹ️ Stage-2 Crop Classifier weights for Version 6 not found — using single-stage YOLO.")
 elif s2_status == "disabled":
@@ -248,6 +261,8 @@ IOU_THRESHOLD = st.sidebar.slider(
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🥗 Model 2 Checkpoint Status")
 candidate_m2 = [
+    "Incredient_Identification/Models/Ingredient Identification/Version7/ingredient_identification_v7_best.pt",
+    "Incredient_Identification/Models/Ingredient Identification/Version7/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version6/ingredient_identification_v6_best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version6/best.pt",
     "Incredient_Identification/Models/Ingredient Identification/Version4/ingredient_identification_v4_best.pt",
@@ -260,7 +275,9 @@ candidate_m2 = [
 ]
 loaded_m2 = next((p for p in candidate_m2 if os.path.exists(p)), None)
 if loaded_m2:
-    if "Version6" in loaded_m2:
+    if "Version7" in loaded_m2:
+        v_tag = "Version 7 (258 classes)"
+    elif "Version6" in loaded_m2:
         v_tag = "Version 6 (233 classes)"
     elif "Version4" in loaded_m2:
         v_tag = "Version 4 (203 classes)"
@@ -865,8 +882,9 @@ POPULAR_DISHES = [
     "Poorna kolukattai", "Pidi kolukattai", "Satham"
 ]
 
-# Dynamic Dishes List: Prioritize all 233 classes from Version 6, fallback to Version 4 / Version 3 / Version 2
+# Dynamic Dishes List: Prioritize all 258 classes from Version 7, fallback to Version 6 / Version 4 / Version 3 / Version 2
 dish_map_candidates = [
+    "Incredient_Identification/DataSet/Version7 Used Data/dishes_ingredients_map_v7.json",
     "Incredient_Identification/DataSet/Version6 Used Data/dishes_ingredients_map_v6.json",
     "Incredient_Identification/DataSet/Version4 Used Data/dishes_ingredients_map_v4.json",
     "Incredient_Identification/DataSet/Version3 Used Data/dishes_ingredients_map_v3.json",
@@ -902,8 +920,9 @@ with tab_image:
         st.error(f"Error loading YOLO model: {e}")
         yolo_model = None
 
-    # Sample Images Selector (Prioritize Version 6 / Version 5 / Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
+    # Sample Images Selector (Prioritize Version 7 / Version 6 / Version 5 / Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
     sample_dirs = [
+        "Food_Detection/DataSet/Version7 Used Data/images/test",
         "Food_Detection/DataSet/Version6 Used Data/images/test",
         "Food_Detection/DataSet/Version5 Used Data/images/test",
         "Food_Detection/DataSet/Version4 Used Data/images/test",
@@ -945,8 +964,8 @@ with tab_image:
     if image_to_process is not None and yolo_model is not None:
         st.markdown("---")
         with st.spinner("🔍 Scanning plate for single & multiple food items..."):
-            infer_imgsz = 800 if ("Version6" in selected_model_path or "Version4" in selected_model_path) else 640
-            if "Version6" in selected_model_path:
+            infer_imgsz = 800 if ("Version7" in selected_model_path or "Version6" in selected_model_path or "Version4" in selected_model_path) else 640
+            if "Version7" in selected_model_path or "Version6" in selected_model_path:
                 annotated_rgb, detected_items = run_food_detection(
                     yolo_model,
                     image_to_process,

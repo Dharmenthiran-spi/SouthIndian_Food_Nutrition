@@ -22,6 +22,8 @@ logger = logging.getLogger(__name__)
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
 CROP_CLASSIFIER_CANDIDATES: list[str] = [
+    "Food_Detection/Models/Food Detection/Version7/food_crop_classifier_v7_best.pt",
+    "food_crop_classifier_v7_best.pt",
     "Food_Detection/Models/Food Detection/Version6/food_crop_classifier_v6_best.pt",
     "food_crop_classifier_v6_best.pt",
     "Food_Detection/Models/Food Detection/Version4/food_crop_classifier_v4_best.pt",
