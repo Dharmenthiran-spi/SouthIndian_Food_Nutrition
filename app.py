@@ -594,9 +594,9 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
                 all_scores.append(float(b.conf[0].cpu()))
                 all_clses.append(int(b.cls[0].cpu()))
 
-    # 2. Overlapping quadrant + center tiles for Multi-Food Plates
-    #    Require slightly higher confidence on zoomed tiles to prevent false positives on empty leaf/table edges
-    tile_conf = max(conf_thresh + 0.10, 0.40) if imgsz >= 800 else conf_thresh
+    # 2. Overlapping quadrant + center tiles (plus 3x2 grid on wide plates/leaves) for Multi-Food Plates
+    #    _valid_box() + _is_empty_surface() already filter empty leaf/table edges, so keep tile_conf responsive
+    tile_conf = max(conf_thresh, 0.22) if imgsz >= 800 else conf_thresh
     if multi_food and w >= 120 and h >= 120:
         crop_specs = [
             (0, 0, int(w * 0.60), int(h * 0.60)),                  # Top-Left
@@ -605,6 +605,10 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
             (int(w * 0.40), int(h * 0.40), w, h),                  # Bottom-Right
             (int(w * 0.20), int(h * 0.20), int(w * 0.80), int(h * 0.80)),  # Center
         ]
+        if w >= 1.25 * h:
+            for ry1, ry2 in ((0.0, 0.58), (0.38, 1.0)):
+                for cx1, cx2 in ((0.0, 0.40), (0.28, 0.70), (0.58, 1.0)):
+                    crop_specs.append((int(w * cx1), int(h * ry1), int(w * cx2), int(h * ry2)))
         crops = [pil_img.crop(box) for box in crop_specs]
         tile_results = yolo_model.predict(source=crops, conf=tile_conf, iou=iou_thresh, imgsz=imgsz, verbose=False)
         for res, (ox, oy, cx2, cy2) in zip(tile_results, crop_specs):
@@ -668,7 +672,7 @@ def run_food_detection(yolo_model, pil_img, conf_thresh, iou_thresh, multi_food=
                 if int(cls_t[j].item()) == cid_i and overlap_min >= 0.55:
                     contained = True
                     break
-                if int(cls_t[j].item()) != cid_i and overlap_min >= 0.70 and area_ratio <= 5.0:
+                if int(cls_t[j].item()) != cid_i and overlap_min >= 0.70 and area_ratio <= 3.5 and k_area <= 0.40 * w * h:
                     contained = True
                     break
         if not contained:
@@ -922,6 +926,7 @@ with tab_image:
 
     # Sample Images Selector (Prioritize Version 7 / Version 6 / Version 5 / Version 4 / Version 3 multi-dish & test images, fallback to V2/V1)
     sample_dirs = [
+        "Food_Detection/DataSet/Version7_Final_Training_Data/images/test",
         "Food_Detection/DataSet/Version7 Used Data/images/test",
         "Food_Detection/DataSet/Version6 Used Data/images/test",
         "Food_Detection/DataSet/Version5 Used Data/images/test",

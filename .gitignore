@@ -38,6 +38,7 @@ Food_Detection/DataSet/Version4 Used Data/
 Food_Detection/DataSet/Version4 Crop Classifier Data/
 Food_Detection/DataSet/Version5 Used Data/
 Food_Detection/DataSet/Version7*/
+Food_Detection/DataSet/Version8*/
 Incredient_Identification/DataSet/Version1 Used Data/
 Incredient_Identification/DataSet/Version2 Used Data/
 Incredient_Identification/DataSet/Version3 Used Data/
@@ -57,6 +58,7 @@ Food_Detection/Models/Food Detection/Version4/
 Food_Detection/Models/Food Detection/Version5/
 Food_Detection/Models/Food Detection/Version6/
 Food_Detection/Models/Food Detection/Version7/
+Food_Detection/Models/Food Detection/Version8/
 Incredient_Identification/Models/Ingredient Identification/Version3/
 Incredient_Identification/Models/Ingredient Identification/Version4/
 Incredient_Identification/Models/Ingredient Identification/Version5/
