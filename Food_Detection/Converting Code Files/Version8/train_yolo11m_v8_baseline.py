@@ -45,6 +45,9 @@ def verify_dataset(ds_dir: Path) -> dict[str, Any]:
     if not yaml_path.exists():
         raise FileNotFoundError(f"Missing dataset.yaml at {yaml_path}")
     cfg = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    if str(cfg.get("path", "")).strip() in ("", "."):
+        cfg["path"] = str(ds_dir.resolve())
+        yaml_path.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
     nc = int(cfg["nc"])
     names = {int(k): str(v) for k, v in cfg["names"].items()}
     assert nc == 233 and len(names) == 233, f"Expected 233 classes, got nc={nc}"
