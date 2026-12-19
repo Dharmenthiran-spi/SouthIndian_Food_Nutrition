@@ -201,7 +201,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=str, default=str(DEFAULT_DATASET))
     parser.add_argument("--base-model", type=str, default="yolo11m.pt")
-    parser.add_argument("--epochs", type=int, default=150)
+    parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--imgsz", type=int, default=800)
     parser.add_argument("--batch", type=int, default=0, help="0 = auto-select from GPU VRAM")
     parser.add_argument("--seed", type=int, default=42)
