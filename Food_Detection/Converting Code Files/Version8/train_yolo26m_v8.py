@@ -25,7 +25,7 @@ if str(THIS_DIR) not in sys.path:
 
 import train_yolo11m_v8_baseline as base
 
-YOLO26M_DATASET = ROOT / "Food_Detection" / "DataSet" / "Version8_YOLO26m_Training_Data"
+YOLO26M_DATASET = ROOT / "Food_Detection" / "DataSet" / "Version8_Improved" / "yolo_detection"
 YOLO26M_RUN_NAME = "yolo26m_v8_800"
 YOLO26M_MODEL_OUT = ROOT / "Food_Detection" / "Models" / "Version8_YOLO26m"
 YOLO26M_REPORT_DIR = ROOT / "Audits" / "audit_v8_yolo26m"
@@ -119,3 +119,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
