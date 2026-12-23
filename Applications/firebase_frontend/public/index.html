@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff5722" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>South Indian Food &amp; Nutrition AI</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --sidebar-bg: #f0f2f6;
+      --card-bg: #f8f9fa;
+      --border: #e2e8f0;
+      --text: #212121;
+      --muted: #607d8b;
+      --accent: #ff5722;
+      --accent-dark: #e64a19;
+      --badge-bg: #ffe0b2;
+      --badge-text: #e65100;
+      --ing-bg: #e8f5e9;
+      --ing-text: #2e7d32;
+      --ing-border: #c8e6c9;
+      --ing-wt-text: #1b5e20;
+      --ok-bg: #e8f5e9;
+      --ok-text: #1b5e20;
+      --warn-bg: #fff8e1;
+      --warn-text: #8d6e00;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
+
+    .sidebar {
+      width: 315px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .close-sidebar {
+      display: none;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .side-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .side-help {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: -4px;
+      line-height: 1.35;
+    }
+
+    .side-val { color: var(--accent); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .api-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; flex-shrink: 0; }
+    .dot.ok { background: #2e7d32; }
+    .dot.err { background: #d32f2f; }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) calc(32px + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(32px + env(safe-area-inset-left, 0px));
+      max-width: 1320px;
+    }
+
+    .topbar-mobile {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.2rem;
+      line-height: 1.2;
+    }
+
+    .sub-title {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+    }
+
+    /* Input mode tabs (Upload vs Camera) */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--sidebar-bg);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .upload-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dropzone {
+      display: block;
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: #fff5f2;
+    }
+    .dropzone input { display: none; }
+
+    .camera-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .camera-box video {
+      width: 100%;
+      max-width: 560px;
+      max-height: 360px;
+      border-radius: 10px;
+      background: #0f172a;
+      object-fit: cover;
+    }
+    .cam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sec {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .banner {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .banner.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ing-border); }
+    .banner.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #ffe082; }
+    .banner.info { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+
+    .images-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .img-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .img-card h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--text); }
+    .img-card img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      display: block;
+    }
+
+    hr.sep { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+    h2.sec-title { font-size: 1.25rem; margin: 0 0 12px; color: var(--text); }
+
+    .food-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .food-card {
+      background-color: var(--card-bg);
+      border-left: 5px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 12px 0 8px;
+    }
+    .metric-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .metric-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .metric-val { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-top: 3px; }
+    .metric-delta { font-size: 0.78rem; font-weight: 600; color: #2e7d32; margin-top: 2px; }
+
+    details.dish-expander {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.dish-expander summary {
+      background: var(--card-bg);
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-body { padding: 16px; }
+
+    .portion-row {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .wt-input-wrap label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .wt-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .ing-wrap { margin: 8px 0 14px; }
+    .ing-chip {
+      display: inline-block;
+      background: var(--ing-bg);
+      color: var(--ing-text);
+      padding: 5px 12px;
+      margin: 4px 4px 4px 0;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--ing-border);
+    }
+    .ing-weight {
+      font-weight: 700;
+      color: var(--ing-wt-text);
+      background: var(--ing-border);
+      padding: 1px 7px;
+      margin-left: 5px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .ing-x, .chip-x {
+      background: none;
+      border: none;
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 6px;
+      padding: 0 3px;
+      font-size: 0.88rem;
+      opacity: 0.75;
+    }
+    .ing-x:hover, .chip-x:hover { opacity: 1; color: #c62828; }
+
+    .plate-adjust-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .plate-add-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .plate-add-row .wt-input { flex: 1; }
+    .plate-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .plate-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .style-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .style-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .style-btn.active {
+      background: #e8f5e9;
+      border-color: #2e7d32;
+      color: #1b5e20;
+    }
+    .hotel-box {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: #5d4037;
+    }
+    .add-ing-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0 12px;
+    }
+    .add-ing-row input[type="text"] { flex: 1; min-width: 160px; }
+    .add-ing-row input[type="number"] { width: 105px; }
+
+    .hidden { display: none !important; }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 40;
+    }
+
+    /* TABLET (640px - 1023px) */
+    @media (max-width: 1023px) {
+      .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.14);
+        overflow-y: auto;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .close-sidebar { display: inline-block; }
+      .topbar-mobile { display: flex; }
+      .main {
+        padding: calc(18px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+      }
+      .food-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+      .portion-row { grid-template-columns: 1fr; }
+    }
+
+    /* MOBILE (< 640px) */
+    @media (max-width: 639px) {
+      .main {
+        padding: calc(14px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(36px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+      }
+      .plate-add-row { flex-wrap: wrap; }
+      .plate-add-row .wt-input { min-width: 0; width: 100%; }
+      .plate-add-row .btn-primary { width: 100%; }
+      .main-title { font-size: 1.5rem; }
+      .sub-title { font-size: 0.94rem; }
+      .images-grid { grid-template-columns: 1fr; }
+      .food-cards-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .mode-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .cam-actions { width: 100%; }
+      .cam-actions button, .cam-actions label { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="app-shell">
+    <!-- Left Sidebar matching Streamlit app.py -->
+    <aside class="sidebar" id="sidebar">
+      <h2>
+        <span>⚙️ Inspection Settings</span>
+        <button class="close-sidebar" id="closeSidebar" type="button">✕</button>
+      </h2>
+
+      <div class="api-pill">
+        <span class="dot" id="apiDot"></span>
+        <span id="apiText">Checking Cloud API...</span>
+      </div>
+
+      <div class="side-box">
+        <div class="side-label"><span>🤖 Detection &amp; Nutrition Engine</span></div>
+        <label class="toggle-row">
+          <input type="checkbox" id="chkTrained" checked />
+          <span>Our Trained Model (Default)</span>
+        </label>
+        <div style="margin:6px 0 8px 22px;">
+          <label for="yoloModelSelect" style="display:block;font-size:0.78rem;color:#607d8b;font-weight:600;margin-bottom:4px;">YOLO Architecture</label>
+          <select id="yoloModelSelect" style="width:100%;padding:6px 8px;border:1px solid #d5dbe0;border-radius:8px;font-size:0.86rem;background:#fff;color:#212121;">
+            <option value="v8_yolo26m" selected>🚀 YOLO26m (V8 Improved — Default)</option>
+            <option value="v8">⚡ YOLO11m (V8)</option>
+          </select>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="chkGemini" />
+          <span>Gemini AI Vision (Optional)</span>
+        </label>
+        <div class="side-help">
+          Switch between <strong>YOLO26m</strong> and <strong>YOLO11m</strong> anytime. Select <strong>both</strong> Trained + Gemini to compare side-by-side with a % difference report.
+        </div>
+      </div>
+
+      <div class="side-box">
+        <label class="toggle-row">
+          <input type="checkbox" id="multiFood" checked />
+          <span>🍱 Multi-Food Plate Mode</span>
+        </label>
+        <div class="side-help">
+          When ON, scans overlapping zoomed plate regions so smaller bowls, chutneys, poriyal, and side dishes on banana leaves/thalis are detected. Turn OFF for faster single-dish scans.
+        </div>
+
+        <label class="toggle-row" style="margin-top:6px;">
+          <input type="checkbox" id="shapeSeg" checked />
+          <span>🎯 Food Shape Segmentation</span>
+        </label>
+        <div class="side-help">
+          Draws exact food contour outlines and tinted shape fills (MobileSAM) instead of plain rectangles.
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-label">
+          <span>Confidence Threshold</span>
+          <span class="side-val" id="confVal">0.25</span>
+        </div>
+        <input type="range" id="confRange" min="0.10" max="0.75" step="0.05" value="0.25" />
+        <div class="side-help">Lower this (e.g. 0.15–0.20) to catch faint or small side bowls; raise to reduce false positives.</div>
+
+        <div class="side-label">
+          <span>Overlap (IoU) Threshold</span>
+          <span class="side-val" id="iouVal">0.45</span>
+        </div>
+        <input type="range" id="iouRange" min="0.10" max="0.90" step="0.05" value="0.45" />
+        <div class="side-help">Controls duplicate box merging across overlapping dishes.</div>
+      </div>
+
+      <div class="side-box" style="font-size:0.83rem;color:#607d8b;">
+        <strong style="color:#212121;">Active Cloud Pipeline</strong>
+        <div id="pipelineStage1Text">• Stage-1: YOLO26m (800px)</div>
+        <div>• Stage-2: ConvNeXt-Small Crop Refinement</div>
+        <div>• Stage-3: Ingredient &amp; Nutrition NN</div>
+        <div style="margin-top:4px;font-size:0.77rem;">Changes to settings automatically re-scan the current photo.</div>
+      </div>
+
+      <button class="btn-primary hidden" id="installAppBtn" type="button" style="width:100%;">📲 Install App (APK Mode)</button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <div class="topbar-mobile">
+        <button class="menu-btn" id="openSidebar" type="button">⚙️ Settings &amp; Multi-Food</button>
+        <span style="font-size:0.84rem;color:#607d8b;font-weight:600;" id="mobileApiBadge">Cloud API</span>
+      </div>
+
+      <h1 class="main-title">🍛 South Indian Food &amp; Nutrition AI</h1>
+      <p class="sub-title">Upload or capture a food photo — detection, ingredients, and nutrition start automatically</p>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabUpload" type="button">📁 Upload Photo</button>
+        <button class="mode-tab" id="tabCamera" type="button">📸 Camera Capture</button>
+      </div>
+
+      <div class="upload-panel">
+        <!-- Upload Mode -->
+        <div id="uploadPane">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" />
+            <div id="fileLabel">
+              <strong>📷 Click or Drop a Food Photo Here</strong><br />
+              <span style="color:#607d8b;font-size:0.86rem;">Auto-scans immediately after upload (JPG, PNG, WEBP)</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Camera Mode -->
+        <div id="cameraPane" class="hidden">
+          <div class="camera-box">
+            <video id="videoEl" autoplay playsinline muted class="hidden"></video>
+            <div id="camHint" style="color:#607d8b;font-size:0.9rem;text-align:center;">
+              Tap <strong>Start Camera</strong> to capture a live meal photo, or use your phone's native camera app.
+            </div>
+            <div class="cam-actions">
+              <button class="btn-primary" id="startCamBtn" type="button">🎥 Start Camera</button>
+              <button class="btn-primary hidden" id="snapBtn" type="button">📸 Capture &amp; Analyze</button>
+              <button class="btn-sec hidden" id="flipCamBtn" type="button">🔄 Flip Camera</button>
+              <label class="btn-sec" style="cursor:pointer;">
+                📁 Phone Files
+                <input type="file" id="nativeCamInput" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="banner info hidden"></div>
+
+      <!-- Original vs Annotated (2 or 3 cols when Both selected) -->
+      <div class="images-grid hidden" id="imagesSection">
+        <div class="img-card">
+          <h3>📷 Original Image</h3>
+          <img id="origImg" alt="Original uploaded food" />
+        </div>
+        <div class="img-card">
+          <h3 id="annTitle">🎯 Detected Food Items</h3>
+          <img id="annImg" alt="Detected food annotations" />
+        </div>
+        <div class="img-card hidden" id="geminiImgCard">
+          <h3>✨ Gemini AI Vision Detections</h3>
+          <img id="geminiAnnImg" alt="Gemini food annotations" />
+        </div>
+      </div>
+
+      <!-- Comparison & Percentage Report (only when Both selected) -->
+      <div id="compareSection" class="hidden">
+        <hr class="sep" />
+        <h2 class="sec-title">📊 Trained Model vs Gemini AI — Difference &amp; Percentage Report</h2>
+        <div id="compareSummaryBanner" class="banner info"></div>
+        <div class="metrics-grid" id="compareMetricsGrid"></div>
+        <div id="compareDishDetails" class="banner ok" style="margin-top:10px;background:#f8f9fa;color:#212121;border-color:#e2e8f0;"></div>
+      </div>
+
+      <!-- Detection Results -->
+      <div id="resultsSection" class="hidden">
+        <hr class="sep" />
+        <h2 class="sec-title">🍽️ Detection Results</h2>
+        <div id="detectBanner" class="banner ok"></div>
+        <div class="food-cards-grid" id="foodCardsGrid"></div>
+
+        <div class="plate-adjust-box" id="plateAdjustBox">
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">✏️ Adjust Plate Items (Add Missed Foods / Remove Unwanted)</div>
+          <div class="plate-add-row">
+            <input type="text" id="addDishInput" list="dishesDatalist" placeholder="Type dish name to add (e.g. Idli, Dosa, Sambar)..." class="wt-input" />
+            <datalist id="dishesDatalist"></datalist>
+            <button type="button" class="btn-primary" id="addDishBtn" style="white-space:nowrap;">+ Add Dish</button>
+          </div>
+          <div class="plate-chips" id="activePlateChips"></div>
+        </div>
+        <datalist id="ingsDatalist"></datalist>
+
+        <div id="totalsSection" class="hidden">
+          <hr class="sep" />
+          <h2 class="sec-title" id="totalsTitle">🍱 Total Plate Nutrition Summary</h2>
+          <div class="metrics-grid" id="totalsGrid"></div>
+        </div>
+
+        <hr class="sep" />
+        <h2 class="sec-title">🥗 Step 2 &amp; 3: Ingredient Breakdown &amp; Portion Scaling</h2>
+        <div id="expandersContainer"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = "https://spi-aftersales.com/food-api";
+
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    document.getElementById("openSidebar").onclick = () => { sidebar.classList.add("open"); backdrop.classList.add("open"); };
+    const closeMenu = () => { sidebar.classList.remove("open"); backdrop.classList.remove("open"); };
+    document.getElementById("closeSidebar").onclick = closeMenu;
+    backdrop.onclick = closeMenu;
+
+    const apiDot = document.getElementById("apiDot");
+    const apiText = document.getElementById("apiText");
+    const mobileApiBadge = document.getElementById("mobileApiBadge");
+    const tabUpload = document.getElementById("tabUpload");
+    const tabCamera = document.getElementById("tabCamera");
+    const uploadPane = document.getElementById("uploadPane");
+    const cameraPane = document.getElementById("cameraPane");
+
+    const fileInput = document.getElementById("fileInput");
+    const nativeCamInput = document.getElementById("nativeCamInput");
+    const dropzone = document.getElementById("dropzone");
+    const fileLabel = document.getElementById("fileLabel");
+
+    const videoEl = document.getElementById("videoEl");
+    const camHint = document.getElementById("camHint");
+    const startCamBtn = document.getElementById("startCamBtn");
+    const snapBtn = document.getElementById("snapBtn");
+    const flipCamBtn = document.getElementById("flipCamBtn");
+
+    const confRange = document.getElementById("confRange");
+    const confVal = document.getElementById("confVal");
+    const iouRange = document.getElementById("iouRange");
+    const iouVal = document.getElementById("iouVal");
+    const multiFood = document.getElementById("multiFood");
+    const shapeSeg = document.getElementById("shapeSeg");
+    const chkTrained = document.getElementById("chkTrained");
+    const chkGemini = document.getElementById("chkGemini");
+    const yoloModelSelect = document.getElementById("yoloModelSelect");
+    const pipelineStage1Text = document.getElementById("pipelineStage1Text");
+
+    const statusBanner = document.getElementById("statusBanner");
+    const imagesSection = document.getElementById("imagesSection");
+    const origImg = document.getElementById("origImg");
+    const annImg = document.getElementById("annImg");
+    const annTitle = document.getElementById("annTitle");
+    const geminiImgCard = document.getElementById("geminiImgCard");
+    const geminiAnnImg = document.getElementById("geminiAnnImg");
+    const compareSection = document.getElementById("compareSection");
+    const compareSummaryBanner = document.getElementById("compareSummaryBanner");
+    const compareMetricsGrid = document.getElementById("compareMetricsGrid");
+    const compareDishDetails = document.getElementById("compareDishDetails");
+    const resultsSection = document.getElementById("resultsSection");
+    const detectBanner = document.getElementById("detectBanner");
+    const foodCardsGrid = document.getElementById("foodCardsGrid");
+    const totalsSection = document.getElementById("totalsSection");
+    const totalsTitle = document.getElementById("totalsTitle");
+    const totalsGrid = document.getElementById("totalsGrid");
+    const expandersContainer = document.getElementById("expandersContainer");
+    const addDishInput = document.getElementById("addDishInput");
+    const addDishBtn = document.getElementById("addDishBtn");
+    const dishesDatalist = document.getElementById("dishesDatalist");
+    const ingsDatalist = document.getElementById("ingsDatalist");
+    const activePlateChips = document.getElementById("activePlateChips");
+
+    let catalogDishes = [];
+    let catalogIngredients = [];
+    let activeDishes = [];
+
+    let selectedFile = null;
+    let camStream = null;
+    let facingMode = "environment";
+    let rescanTimer = null;
+
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        const data = await res.json();
+        if (res.ok && data.status === "ok") {
+          apiDot.className = "dot ok";
+          const txt = `${data.model_version.toUpperCase()} Ready (${data.num_classes} classes)`;
+          apiText.textContent = txt;
+          mobileApiBadge.textContent = `● ${txt}`;
+          mobileApiBadge.style.color = "#2e7d32";
+          return;
+        }
+      } catch (e) {}
+      apiDot.className = "dot err";
+      apiText.textContent = "Cloud API Offline";
+      mobileApiBadge.textContent = "● Offline";
+      mobileApiBadge.style.color = "#d32f2f";
+    }
+    checkHealth();
+
+    function stopCamera() {
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      videoEl.classList.add("hidden");
+      snapBtn.classList.add("hidden");
+      flipCamBtn.classList.add("hidden");
+      startCamBtn.classList.remove("hidden");
+      camHint.classList.remove("hidden");
+    }
+
+    tabUpload.onclick = () => {
+      tabUpload.classList.add("active");
+      tabCamera.classList.remove("active");
+      uploadPane.classList.remove("hidden");
+      cameraPane.classList.add("hidden");
+      stopCamera();
+    };
+
+    tabCamera.onclick = () => {
+      tabCamera.classList.add("active");
+      tabUpload.classList.remove("active");
+      cameraPane.classList.remove("hidden");
+      uploadPane.classList.add("hidden");
+    };
+
+    async function startCamera() {
+      stopCamera();
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        videoEl.srcObject = camStream;
+        videoEl.classList.remove("hidden");
+        camHint.classList.add("hidden");
+        startCamBtn.classList.add("hidden");
+        snapBtn.classList.remove("hidden");
+        flipCamBtn.classList.remove("hidden");
+      } catch (err) {
+        camHint.innerHTML = `<span style="color:#d32f2f;">Camera access denied or unavailable (${err.message}). Use <strong>Phone Files</strong> or <strong>Upload Photo</strong>.</span>`;
+      }
+    }
+
+    startCamBtn.onclick = startCamera;
+    flipCamBtn.onclick = () => {
+      facingMode = facingMode === "environment" ? "user" : "environment";
+      startCamera();
+    };
+
+    snapBtn.onclick = () => {
+      if (!camStream || !videoEl.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = videoEl.videoWidth;
+      canvas.height = videoEl.videoHeight;
+      canvas.getContext("2d").drawImage(videoEl, 0, 0);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], `camera_${Date.now()}.jpg`, { type: "image/jpeg" });
+        stopCamera();
+        handleAndScan(file);
+      }, "image/jpeg", 0.92);
+    };
+
+    function scheduleRescan() {
+      if (!selectedFile) return;
+      clearTimeout(rescanTimer);
+      rescanTimer = setTimeout(() => runScan(), 350);
+    }
+
+    confRange.oninput = () => { confVal.textContent = Number(confRange.value).toFixed(2); scheduleRescan(); };
+    iouRange.oninput = () => { iouVal.textContent = Number(iouRange.value).toFixed(2); scheduleRescan(); };
+    multiFood.onchange = () => { scheduleRescan(); };
+    shapeSeg.onchange = () => { scheduleRescan(); };
+    function getSelectedEngine() {
+      if (chkTrained.checked && chkGemini.checked) return "both";
+      if (chkGemini.checked) return "gemini";
+      return "trained";
+    }
+    function updatePipelineLabel() {
+      const is26 = yoloModelSelect.value === "v8_yolo26m";
+      pipelineStage1Text.textContent = is26 ? "• Stage-1: YOLO26m (800px)" : "• Stage-1: YOLO11m (800px)";
+    }
+    yoloModelSelect.onchange = () => {
+      updatePipelineLabel();
+      scheduleRescan();
+    };
+    updatePipelineLabel();
+    chkTrained.onchange = () => {
+      if (!chkTrained.checked && !chkGemini.checked) chkTrained.checked = true;
+      scheduleRescan();
+    };
+    chkGemini.onchange = () => {
+      if (!chkTrained.checked && !chkGemini.checked) chkTrained.checked = true;
+      scheduleRescan();
+    };
+
+    function compressImageIfLarge(file, maxSide = 1024) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.width, h = img.height;
+          if (Math.max(w, h) <= maxSide && file.size <= 500 * 1024) {
+            resolve(file);
+            return;
+          }
+          const scale = Math.min(1, maxSide / Math.max(w, h));
+          const c = document.createElement("canvas");
+          c.width = Math.round(w * scale);
+          c.height = Math.round(h * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob((blob) => {
+            resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file);
+          }, "image/jpeg", 0.88);
+        };
+        img.onerror = () => resolve(file);
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    function clearPreviousResults() {
+      annImg.removeAttribute("src");
+      geminiAnnImg.removeAttribute("src");
+      geminiImgCard.classList.add("hidden");
+      imagesSection.style.gridTemplateColumns = "";
+      compareSection.classList.add("hidden");
+      compareSummaryBanner.innerHTML = "";
+      compareMetricsGrid.innerHTML = "";
+      compareDishDetails.innerHTML = "";
+      resultsSection.classList.add("hidden");
+      foodCardsGrid.innerHTML = "";
+      activePlateChips.innerHTML = "";
+      totalsSection.classList.add("hidden");
+      totalsGrid.innerHTML = "";
+      expandersContainer.innerHTML = "";
+      activeDishes = [];
+    }
+
+    async function handleAndScan(file) {
+      if (!file) return;
+      clearPreviousResults();
+      origImg.src = URL.createObjectURL(file);
+      imagesSection.classList.remove("hidden");
+      fileLabel.innerHTML = `<strong>${file.name}</strong><br /><span style="color:#2e7d32;font-size:0.86rem;">Optimizing &amp; scanning...</span>`;
+      selectedFile = await compressImageIfLarge(file, 1024);
+      runScan();
+    }
+
+    fileInput.onchange = (e) => handleAndScan(e.target.files[0]);
+    nativeCamInput.onchange = (e) => handleAndScan(e.target.files[0]);
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("drag"); };
+    dropzone.ondragleave = () => dropzone.classList.remove("drag");
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      handleAndScan(e.dataTransfer.files[0]);
+    };
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch(`${API_BASE}/catalog`);
+        if (!res.ok) return;
+        const data = await res.json();
+        catalogDishes = data.dishes || [];
+        catalogIngredients = data.ingredients || [];
+        dishesDatalist.innerHTML = catalogDishes.map((d) => `<option value="${d}"></option>`).join("");
+        ingsDatalist.innerHTML = catalogIngredients.map((i) => `<option value="${i}"></option>`).join("");
+      } catch (_) {}
+    }
+    loadCatalog();
+
+    function buildDishState(it) {
+      const baseWt = Number(it.estimated_weight_g || 200);
+      const ingDict = {};
+      (it.ingredients || []).forEach((ing) => {
+        if (Array.isArray(ing)) {
+          const name = ing[0];
+          const wt = ing.length >= 3 ? Number(ing[2] || 0) : Number(ing[1] || 0);
+          if (name) ingDict[name] = wt > 0 ? Number(wt.toFixed(1)) : 20;
+        } else if (typeof ing === "string" && ing) {
+          ingDict[ing] = 20;
+        }
+      });
+      const hh = it.home_hotel_recipe || null;
+      const hotelDefaultWt = hh && hh.hotel_default_weight_g ? Number(hh.hotel_default_weight_g) : Math.round(baseWt);
+      return {
+        name: it.name,
+        confidence: Number(it.confidence ?? 100),
+        category: it.category || "Food",
+        portion_size: it.portion_size || `~${Math.round(baseWt)}g`,
+        estimated_weight_g: baseWt,
+        typed_weight: Math.round(baseWt),
+        hotel_weight: hotelDefaultWt,
+        style_mode: "home",
+        custom_modified: false,
+        base_ingredients_dict: { ...ingDict },
+        ingredients_dict: { ...ingDict },
+        split_ingredients: null,
+        base_nutrition: { ...(it.nutrition || {}) },
+        nutrition: { ...(it.nutrition || {}) },
+        home_hotel_recipe: hh,
+      };
+    }
+
+    function getDishCurrentNutrition(dish) {
+      const nut = dish.nutrition || {};
+      if (dish.style_mode === "hotel" || dish.custom_modified) {
+        return {
+          calories_kcal: Number(nut.calories_kcal || 0),
+          protein_g: Number(nut.protein_g || 0),
+          carbs_g: Number(nut.carbs_g ?? nut.carbohydrates_g ?? 0),
+          fat_g: Number(nut.fat_g || 0),
+          fiber_g: Number(nut.fiber_g || 0),
+        };
+      }
+      const baseWt = Number(dish.estimated_weight_g || 200);
+      const scale = baseWt > 0 ? Number(dish.typed_weight || baseWt) / baseWt : 1.0;
+      return {
+        calories_kcal: Number(nut.calories_kcal || 0) * scale,
+        protein_g: Number(nut.protein_g || 0) * scale,
+        carbs_g: Number(nut.carbs_g ?? nut.carbohydrates_g ?? 0) * scale,
+        fat_g: Number(nut.fat_g || 0) * scale,
+        fiber_g: Number(nut.fiber_g || 0) * scale,
+      };
+    }
+
+    function updateTotalsUI() {
+      if (activeDishes.length > 1) {
+        let tCal = 0, tProt = 0, tCarb = 0, tFat = 0, tFib = 0;
+        activeDishes.forEach((d) => {
+          const n = getDishCurrentNutrition(d);
+          tCal += n.calories_kcal;
+          tProt += n.protein_g;
+          tCarb += n.carbs_g;
+          tFat += n.fat_g;
+          tFib += n.fiber_g;
+        });
+        totalsTitle.textContent = `🍱 Total Plate Nutrition Summary (${activeDishes.length} Dishes Combined)`;
+        totalsGrid.innerHTML = `
+          <div class="metric-box"><div class="metric-label">🔥 Total Calories</div><div class="metric-val">${tCal.toFixed(1)} kcal</div></div>
+          <div class="metric-box"><div class="metric-label">🍗 Total Protein</div><div class="metric-val">${tProt.toFixed(1)} g</div></div>
+          <div class="metric-box"><div class="metric-label">🍚 Total Carbs</div><div class="metric-val">${tCarb.toFixed(1)} g</div></div>
+          <div class="metric-box"><div class="metric-label">🥑 Total Fat</div><div class="metric-val">${tFat.toFixed(1)} g</div></div>
+          <div class="metric-box"><div class="metric-label">🌾 Total Fiber</div><div class="metric-val">${tFib.toFixed(1)} g</div></div>
+        `;
+        totalsSection.classList.remove("hidden");
+      } else {
+        totalsSection.classList.add("hidden");
+      }
+    }
+
+    function renderDishCardContent(dish) {
+      const baseWt = Number(dish.estimated_weight_g || 200);
+      const isHotel = dish.style_mode === "hotel";
+      const currentWt = isHotel ? Number(dish.hotel_weight || baseWt) : Number(dish.typed_weight || baseWt);
+      const scale = (!isHotel && !dish.custom_modified && baseWt > 0) ? currentWt / baseWt : 1.0;
+
+      const cur = getDishCurrentNutrition(dish);
+      const base = dish.base_nutrition || {};
+      const bCal = Number(base.calories_kcal || 0);
+      const bProt = Number(base.protein_g || 0);
+      const bCarb = Number(base.carbs_g ?? base.carbohydrates_g ?? 0);
+      const bFat = Number(base.fat_g || 0);
+      const bFib = Number(base.fiber_g || 0);
+
+      const sCal = cur.calories_kcal.toFixed(1);
+      const sProt = cur.protein_g.toFixed(1);
+      const sCarb = cur.carbs_g.toFixed(1);
+      const sFat = cur.fat_g.toFixed(1);
+      const sFib = cur.fiber_g.toFixed(1);
+
+      const deltaHtml = (val, b, unit) => {
+        const d = Number((Number(val) - b).toFixed(1));
+        return d !== 0 ? `<div class="metric-delta">${d > 0 ? "+" : ""}${d} ${unit}</div>` : "";
+      };
+
+      let chipsHtml = "";
+      if (isHotel && dish.split_ingredients) {
+        chipsHtml = Object.entries(dish.split_ingredients).map(([name, wt]) =>
+          `<span class="ing-chip">🏨 ${name} <span class="ing-weight">${Number(wt).toFixed(1)}g</span></span>`
+        ).join("");
+      } else {
+        chipsHtml = Object.entries(dish.ingredients_dict || {}).map(([name, wt]) => {
+          const scaledWt = Number((Number(wt) * scale).toFixed(1));
+          return `<span class="ing-chip">🌱 ${name} <span class="ing-weight">${scaledWt}g</span><button type="button" class="ing-x" data-ing="${name.replace(/"/g, "&quot;")}" title="Remove ingredient">✕</button></span>`;
+        }).join("");
+      }
+
+      let scaleInfo = "";
+      if (isHotel) {
+        scaleInfo = `<div class="banner info" style="margin:0;">🏨 Hotel Style Active: <strong>${Math.round(currentWt)}g</strong> serving</div>`;
+      } else if (dish.custom_modified) {
+        scaleInfo = `<div class="banner info" style="margin:0;">🧪 Custom Ingredients Active (Recalculated via Nutrition NN)</div>`;
+      } else if (scale !== 1.0) {
+        scaleInfo = `<div class="banner info" style="margin:0;">⚡ Proportional Scaling Active: <strong>${scale.toFixed(2)}x</strong> from baseline (${Math.round(baseWt)}g)</div>`;
+      }
+
+      return {
+        currentWt,
+        scaleInfo,
+        chipsHtml: chipsHtml || `<span style="color:#607d8b;font-size:0.9rem;">No ingredients listed</span>`,
+        metricsHtml: `
+          <div class="metric-box"><div class="metric-label">🔥 Calories</div><div class="metric-val">${sCal} kcal</div>${deltaHtml(sCal, bCal, "kcal")}</div>
+          <div class="metric-box"><div class="metric-label">🍗 Protein</div><div class="metric-val">${sProt} g</div>${deltaHtml(sProt, bProt, "g")}</div>
+          <div class="metric-box"><div class="metric-label">🍚 Carbs</div><div class="metric-val">${sCarb} g</div>${deltaHtml(sCarb, bCarb, "g")}</div>
+          <div class="metric-box"><div class="metric-label">🥑 Fat</div><div class="metric-val">${sFat} g</div>${deltaHtml(sFat, bFat, "g")}</div>
+          <div class="metric-box"><div class="metric-label">🌾 Fiber</div><div class="metric-val">${sFib} g</div>${deltaHtml(sFib, bFib, "g")}</div>
+        `
+      };
+    }
+
+    async function recalcDishBackend(idx) {
+      const dish = activeDishes[idx];
+      if (!dish) return;
+      try {
+        const body = dish.style_mode === "hotel"
+          ? { mode: "hotel", food_name: dish.name, total_weight_g: dish.hotel_weight }
+          : { mode: "home", food_name: dish.name, total_weight_g: dish.typed_weight, ingredients: dish.ingredients_dict };
+        const res = await fetch(`${API_BASE}/recalculate-nutrition`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.nutrition) dish.nutrition = data.nutrition;
+        if (data.split_ingredients) dish.split_ingredients = data.split_ingredients;
+        refreshSingleExpander(idx);
+        updateTotalsUI();
+      } catch (_) {}
+    }
+
+    function refreshSingleExpander(idx) {
+      const dish = activeDishes[idx];
+      const details = expandersContainer.querySelector(`details[data-idx="${idx}"]`);
+      if (!dish || !details) return;
+      const view = renderDishCardContent(dish);
+      details.querySelector(`#wt_badge_${idx}`).textContent = `⚖️ ${Math.round(view.currentWt)}g`;
+      details.querySelector(`#wt_lbl_${idx}`).textContent = Math.round(view.currentWt);
+      details.querySelector(`#scale_info_${idx}`).innerHTML = view.scaleInfo;
+      const ingsEl = details.querySelector(`#ings_${idx}`);
+      ingsEl.innerHTML = view.chipsHtml;
+      ingsEl.querySelectorAll(".ing-x").forEach((btn) => {
+        btn.onclick = () => {
+          const ingName = btn.getAttribute("data-ing");
+          delete dish.ingredients_dict[ingName];
+          dish.custom_modified = true;
+          const totalIngWt = Object.values(dish.ingredients_dict).reduce((a, b) => a + Number(b || 0), 0);
+          if (totalIngWt > 0) dish.typed_weight = Math.round(totalIngWt);
+          recalcDishBackend(idx);
+        };
+      });
+      details.querySelector(`#mets_${idx}`).innerHTML = view.metricsHtml;
+    }
+
+    function renderActivePlate() {
+      if (activeDishes.length === 0) {
+        detectBanner.className = "banner warn";
+        detectBanner.textContent = "⚠️ No dishes on plate. Add a dish above or lower Confidence Threshold.";
+        foodCardsGrid.innerHTML = "";
+        activePlateChips.innerHTML = "";
+        totalsSection.classList.add("hidden");
+        expandersContainer.innerHTML = "";
+        return;
+      }
+
+      detectBanner.className = "banner ok";
+      detectBanner.innerHTML = `<strong>Active Plate (${activeDishes.length} dish(es)):</strong> ${activeDishes.map((d) => d.name).join(", ")}`;
+
+      foodCardsGrid.innerHTML = activeDishes.map((it) => `
+        <div class="food-card">
+          <span>🍽️ ${it.name}</span>
+          <span class="badge">${it.confidence >= 99.9 ? "Manual" : `${Number(it.confidence).toFixed(1)}%`}</span>
+        </div>
+      `).join("");
+
+      activePlateChips.innerHTML = activeDishes.map((d, idx) => `
+        <span class="plate-chip">
+          🍽️ ${d.name}
+          <button type="button" class="chip-x" data-rm-dish="${idx}" title="Remove dish">✕</button>
+        </span>
+      `).join("");
+      activePlateChips.querySelectorAll(".chip-x").forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.getAttribute("data-rm-dish"));
+          activeDishes.splice(idx, 1);
+          renderActivePlate();
+        };
+      });
+
+      updateTotalsUI();
+
+      expandersContainer.innerHTML = "";
+      activeDishes.forEach((dish, idx) => {
+        const view = renderDishCardContent(dish);
+        const isHotel = dish.style_mode === "hotel";
+        const hh = dish.home_hotel_recipe || {};
+        const hotelDesc = hh.hotel_note || hh.description || "Hotel / Restaurant style uses richer oil, ghee, butter, or coconut cream proportions.";
+
+        const details = document.createElement("details");
+        details.className = "dish-expander";
+        details.setAttribute("data-idx", idx);
+        details.open = true;
+        details.innerHTML = `
+          <summary>
+            <span>🍲 ${dish.name} <span style="font-weight:500;color:#607d8b;font-size:0.9rem;">(${dish.category || "Food"})</span></span>
+            <span class="badge" id="wt_badge_${idx}">⚖️ ${Math.round(view.currentWt)}g</span>
+          </summary>
+          <div class="exp-body">
+            <div class="style-toggle">
+              <button type="button" class="style-btn ${!isHotel ? "active" : ""}" id="btn_home_${idx}">🏠 Home Made Style</button>
+              <button type="button" class="style-btn ${isHotel ? "active" : ""}" id="btn_hotel_${idx}">🏨 Hotel / Restaurant Style</button>
+            </div>
+
+            ${isHotel ? `<div class="hotel-box">🏨 <strong>Hotel / Restaurant Style:</strong> ${hotelDesc}</div>` : ""}
+
+            <div class="portion-row">
+              <div class="wt-input-wrap">
+                <label for="wt_${idx}">${isHotel ? "🏨 Hotel Serving Weight (grams):" : "⚖️ Type Portion Weight (grams):"}</label>
+                <input class="wt-input" id="wt_${idx}" type="number" min="10" max="2500" step="10" value="${Math.round(view.currentWt)}" />
+              </div>
+              <div id="scale_info_${idx}">${view.scaleInfo}</div>
+            </div>
+
+            <div style="font-weight:700;font-size:0.94rem;">🌿 ${isHotel ? "Hotel Recipe" : "Predicted"} Ingredients &amp; Gram Weights (<span id="wt_lbl_${idx}">${Math.round(view.currentWt)}</span>g):</div>
+            <div class="ing-wrap" id="ings_${idx}">${view.chipsHtml}</div>
+
+            ${!isHotel ? `
+              <div class="add-ing-row">
+                <input type="text" id="add_ing_name_${idx}" list="ingsDatalist" placeholder="+ Add ingredient (e.g. Ghee, Paneer)..." class="wt-input" />
+                <input type="number" id="add_ing_wt_${idx}" min="1" max="1000" step="5" value="20" class="wt-input" title="Grams" />
+                <button type="button" class="btn-sec" id="add_ing_btn_${idx}">+ Add</button>
+              </div>
+            ` : ""}
+
+            <div class="metrics-grid" id="mets_${idx}">${view.metricsHtml}</div>
+          </div>
+        `;
+        expandersContainer.appendChild(details);
+
+        details.querySelector(`#btn_home_${idx}`).onclick = () => {
+          if (dish.style_mode === "home") return;
+          dish.style_mode = "home";
+          renderActivePlate();
+          if (dish.custom_modified) recalcDishBackend(idx);
+        };
+        details.querySelector(`#btn_hotel_${idx}`).onclick = () => {
+          if (dish.style_mode === "hotel") return;
+          dish.style_mode = "hotel";
+          renderActivePlate();
+          recalcDishBackend(idx);
+        };
+
+        const wtInput = details.querySelector(`#wt_${idx}`);
+        let wtTimer = null;
+        wtInput.oninput = () => {
+          const val = Math.max(10, Number(wtInput.value) || view.currentWt);
+          if (isHotel) {
+            dish.hotel_weight = val;
+            clearTimeout(wtTimer);
+            wtTimer = setTimeout(() => recalcDishBackend(idx), 250);
+          } else {
+            dish.typed_weight = val;
+            refreshSingleExpander(idx);
+            updateTotalsUI();
+          }
+        };
+
+        details.querySelectorAll(".ing-x").forEach((btn) => {
+          btn.onclick = () => {
+            const ingName = btn.getAttribute("data-ing");
+            delete dish.ingredients_dict[ingName];
+            dish.custom_modified = true;
+            const totalIngWt = Object.values(dish.ingredients_dict).reduce((a, b) => a + Number(b || 0), 0);
+            if (totalIngWt > 0) dish.typed_weight = Math.round(totalIngWt);
+            recalcDishBackend(idx);
+          };
+        });
+
+        const addIngBtn = details.querySelector(`#add_ing_btn_${idx}`);
+        if (addIngBtn) {
+          addIngBtn.onclick = () => {
+            const ingName = details.querySelector(`#add_ing_name_${idx}`).value.trim();
+            const ingWt = Math.max(1, Number(details.querySelector(`#add_ing_wt_${idx}`).value) || 20);
+            if (!ingName) return;
+            dish.ingredients_dict[ingName] = (Number(dish.ingredients_dict[ingName] || 0) + ingWt);
+            dish.custom_modified = true;
+            const totalIngWt = Object.values(dish.ingredients_dict).reduce((a, b) => a + Number(b || 0), 0);
+            if (totalIngWt > 0) dish.typed_weight = Math.round(totalIngWt);
+            recalcDishBackend(idx);
+          };
+        }
+      });
+    }
+
+    addDishBtn.onclick = async () => {
+      const name = addDishInput.value.trim();
+      if (!name) return;
+      addDishBtn.disabled = true;
+      addDishBtn.textContent = "Adding...";
+      try {
+        const res = await fetch(`${API_BASE}/dish-info`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name }),
+        });
+        if (!res.ok) throw new Error("Dish not found in catalog");
+        const info = await res.json();
+        activeDishes.push(buildDishState({ ...info, confidence: 100 }));
+        addDishInput.value = "";
+        renderActivePlate();
+      } catch (err) {
+        statusBanner.className = "banner warn";
+        statusBanner.textContent = `⚠️ ${err.message}`;
+        statusBanner.classList.remove("hidden");
+      } finally {
+        addDishBtn.disabled = false;
+        addDishBtn.textContent = "+ Add Dish";
+      }
+    };
+
+    async function runScan() {
+      if (!selectedFile) return;
+      statusBanner.className = "banner info";
+      statusBanner.textContent = "🔍 Scanning plate for single & multiple food items...";
+      statusBanner.classList.remove("hidden");
+      resultsSection.classList.add("hidden");
+
+      const fd = new FormData();
+      fd.append("file", selectedFile);
+      fd.append("conf", confRange.value);
+      fd.append("iou", iouRange.value);
+      fd.append("multi_food", multiFood.checked ? "true" : "false");
+      fd.append("shape_seg", shapeSeg.checked ? "true" : "false");
+      const eng = getSelectedEngine();
+      fd.append("engine", eng);
+      fd.append("yolo_model", yoloModelSelect.value);
+      fd.append("return_image", "true");
+
+      try {
+        const res = await fetch(`${API_BASE}/predict`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+        if (data.warning) {
+          statusBanner.className = "banner warn";
+          statusBanner.textContent = `⚠️ ${data.warning}`;
+          statusBanner.classList.remove("hidden");
+        } else {
+          statusBanner.classList.add("hidden");
+        }
+        if (data.annotated_image_base64) {
+          annImg.src = `data:image/jpeg;base64,${data.annotated_image_base64}`;
+        }
+        if (eng === "both" && data.gemini_annotated_image_base64 && !data.gemini_error) {
+          annTitle.textContent = "🎯 Our Trained Model Detections";
+          geminiAnnImg.src = `data:image/jpeg;base64,${data.gemini_annotated_image_base64}`;
+          geminiImgCard.classList.remove("hidden");
+          imagesSection.style.gridTemplateColumns = window.innerWidth >= 1024 ? "repeat(3, 1fr)" : "";
+        } else {
+          annTitle.textContent = eng === "gemini" ? "✨ Gemini AI Vision Detections" : "🎯 Detected Food Items";
+          geminiImgCard.classList.add("hidden");
+          imagesSection.style.gridTemplateColumns = "";
+        }
+
+        if (eng === "both" && data.comparison) {
+          const cmp = data.comparison;
+          const m = cmp.macros || {};
+          compareSummaryBanner.innerHTML =
+            `<strong>Dish Agreement: ${cmp.dish_agreement_pct}%</strong> &nbsp;|&nbsp; ` +
+            `Trained Model: <strong>${cmp.trained_count}</strong> dish(es) &nbsp;vs&nbsp; ` +
+            `Gemini AI: <strong>${cmp.gemini_count}</strong> dish(es)`;
+
+          const macroLabels = [
+            ["calories_kcal", "🔥 Calories", "kcal"],
+            ["protein_g", "🍗 Protein", "g"],
+            ["carbohydrates_g", "🍚 Carbs", "g"],
+            ["fat_g", "🥑 Fat", "g"],
+            ["fiber_g", "🌾 Fiber", "g"],
+          ];
+          compareMetricsGrid.innerHTML = macroLabels.map(([k, lbl, unit]) => {
+            const d = m[k] || { trained: 0, gemini: 0, diff: 0, diff_pct: 0 };
+            const sign = d.diff > 0 ? "+" : "";
+            return `
+              <div class="metric-box">
+                <div class="metric-label">${lbl} Diff</div>
+                <div class="metric-val">${d.diff_pct}%</div>
+                <div class="metric-delta" style="color:#607d8b;">T: ${d.trained} vs G: ${d.gemini} ${unit} (${sign}${d.diff})</div>
+              </div>
+            `;
+          }).join("");
+
+          compareDishDetails.innerHTML =
+            `<div><strong>✅ Matched Dishes:</strong> ${(cmp.matched_dishes || []).join(", ") || "None"}</div>` +
+            `<div><strong>🎯 Only in Trained Model:</strong> ${(cmp.only_trained || []).join(", ") || "None"}</div>` +
+            `<div><strong>✨ Only in Gemini AI:</strong> ${(cmp.only_gemini || []).join(", ") || "None"}</div>`;
+          compareSection.classList.remove("hidden");
+        } else {
+          compareSection.classList.add("hidden");
+        }
+
+        const items = data.items || [];
+        resultsSection.classList.remove("hidden");
+
+        const uniqueMap = new Map();
+        items.forEach((it) => {
+          if (!uniqueMap.has(it.name) || it.confidence > uniqueMap.get(it.name).confidence) {
+            uniqueMap.set(it.name, it);
+          }
+        });
+        const uniqueDishes = Array.from(uniqueMap.values()).sort((a, b) => b.confidence - a.confidence);
+        activeDishes = uniqueDishes.map(buildDishState);
+        renderActivePlate();
+      } catch (err) {
+        statusBanner.className = "banner warn";
+        statusBanner.textContent = `❌ Error: ${err.message}`;
+        statusBanner.classList.remove("hidden");
+      }
+    }
+
+    // PWA / APK-mode Install Support (always stays synced to Firebase URL)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+    let deferredPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installAppBtn.classList.remove("hidden");
+    });
+    installAppBtn.onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installAppBtn.classList.add("hidden");
+    };
+  </script>
+</body>
+</html>
